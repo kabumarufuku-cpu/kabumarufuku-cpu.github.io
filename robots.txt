@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kabumarufuku-cpu.github.io/sitemap.xml
