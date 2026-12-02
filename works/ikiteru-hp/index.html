@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja" data-phase="night" data-season="xmas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生きてる。ともに。｜アップメンテナンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、あたたかく、ちょっと魔法っぽい。お店の人に話しかけるトーン。
+   IDEA: 窓から見える小さな商店街。時間と季節で空と街の表情が変わる「生きている」ページ。
+   PICTURE: 空・太陽/月・星・街並み・ツリーが重なるヒーローの情景と、案内役のAIメイド「あかり」。
+   COLOUR/TYPE: 時間帯ごとに1つの空色を主役に、ロゴの青とオレンジを差し色。Kaisei Decol + Zen Maru Gothic。
+   LAYOUT: 全幅の情景ヒーロー → 特徴 → 1日の表情 → 季節 → サービス → 流れ → 相談。メイドは右下に常駐。 */
+:root{--bg:#0b1024;--ink:#eef2ff;--sub:#a9b4d6;--card:#151c38;--line:#ffffff1f;--accent:#8fb8ff;--hot:#ffd27a;--bld:#0a0f22;--win:#ffd27a;--winGlow:1}
+[data-phase=morning]{--bg:#f3f9ff;--ink:#12263a;--sub:#46627a;--card:#fff;--line:#12263a1a;--accent:#0a7fc4;--hot:#ff6a3d;--bld:#4f8fc4;--win:#e6f4ff;--winGlow:0}
+[data-phase=day]{--bg:#fff5ea;--ink:#3a2414;--sub:#7a5a40;--card:#fffaf3;--line:#3a24141a;--accent:#d9711c;--hot:#b5462a;--bld:#a2603a;--win:#ffe7c2;--winGlow:0}
+[data-phase=dusk]{--bg:#221838;--ink:#f6efff;--sub:#cdbde8;--card:#30244d;--line:#ffffff1f;--accent:#f09ad8;--hot:#ffb36b;--bld:#2a1840;--win:#ffc98a;--winGlow:1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;transition:background 1.2s,color 1.2s}
+a{color:inherit}
+h1,h2,h3{font-family:"Kaisei Decol","Zen Maru Gothic",serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+h3{font-size:20px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:auto}
+.lead{color:var(--sub);max-width:60ch;margin:0 0 32px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px);backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 55%,transparent);transition:background 1.2s}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:.02em}
+nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;color:var(--sub)}nav a:hover{color:var(--ink)}
+.garland{position:absolute;left:0;right:0;top:100%;height:18px;display:none;overflow:hidden}
+[data-season=xmas] .garland{display:block}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;overflow:hidden;color:#fff}
+.sky{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}
+.sky.m{background:linear-gradient(#4fb6ff,#9fdcff 55%,#e9f7ff)}
+.sky.d{background:linear-gradient(#f2a45a,#ffcf8f 55%,#fff0d8)}
+.sky.e{background:linear-gradient(#0e0a33,#2d1a63 22%,#7a2f86 45%,#d4577e 66%,#ff9a5e 84%,#ffd59a)}
+.sky.n{background:linear-gradient(#040714,#0c1840 60%,#1d2c60)}
+[data-phase=morning] .sky.m,[data-phase=day] .sky.d,[data-phase=dusk] .sky.e,[data-phase=night] .sky.n{opacity:1}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene .p{opacity:0;transition:opacity 1.6s}
+[data-phase=morning] .pm,[data-phase=day] .pd,[data-phase=dusk] .pe,[data-phase=night] .pn,[data-phase=dusk] .pen,[data-phase=night] .pen,[data-phase=morning] .pmd,[data-phase=day] .pmd{opacity:1}
+.bld{fill:var(--bld);transition:fill 1.6s}
+.win{fill:var(--win);transition:fill 1.6s}
+[data-phase=dusk] .win,[data-phase=night] .win{filter:drop-shadow(0 0 6px #ffc76a)}
+.xm,.hw,.ny,.sk{display:none}[data-season=xmas] .xm,[data-season=halloween] .hw,[data-season=newyear] .ny,[data-season=spring] .sk{display:inline}[data-season=newyear] .garland{display:block}
+.what{display:none}[data-season=halloween] .what{display:inline}[data-season=halloween] .garland{display:block}[data-season=halloween] .garland path{stroke:#3b2350}
+.jack{animation:jack 2.4s ease-in-out infinite}@keyframes jack{50%{opacity:.6}}
+.cloud{animation:drift 60s linear infinite}.cloud.b{animation-duration:90s}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+.tw{animation:tw 3s ease-in-out infinite}.tw:nth-child(3n){animation-delay:1s}.tw:nth-child(4n){animation-delay:2s}
+@keyframes tw{50%{opacity:.25}}
+.bulb{animation:bl 1.6s steps(2) infinite}.bulb:nth-child(2n){animation-delay:.8s}
+@keyframes bl{50%{opacity:.35}}
+#skyc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s}
+[data-phase=night] #skyc{opacity:1}[data-phase=dusk] #skyc{opacity:.45}
+.shoot{position:absolute;width:160px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#fff0);opacity:0;rotate:-24deg;display:none}
+[data-phase=night] .shoot{display:block;animation:shoot 11s linear infinite}
+@keyframes shoot{0%,88%{opacity:0;translate:0 0}90%{opacity:1}97%{opacity:0;translate:-420px 190px}100%{opacity:0}}
+.bird{animation:fly 24s linear infinite}
+.bird .w{animation:flap .42s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flap{to{transform:scaleY(-.55)}}
+@keyframes fly{from{transform:translate(-160px,0)}to{transform:translate(1450px,-90px)}}
+.note{animation:note 2.6s ease-out infinite;opacity:0}.note.b{animation-delay:1.3s}
+@keyframes note{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(14px,-34px)}}
+.steam path{animation:steam 3.4s ease-in-out infinite;opacity:0;transform-box:fill-box;transform-origin:bottom}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-46px) scaleX(1.4)}}
+.mote{animation:mote 5s ease-in-out infinite}.mote:nth-child(2n){animation-delay:-2s}.mote:nth-child(3n){animation-delay:-3.5s}
+@keyframes mote{50%{transform:translateY(-16px);opacity:.25}}
+.rays{animation:rays 8s ease-in-out infinite;transform-origin:760px 470px}
+@keyframes rays{50%{opacity:.55;transform:rotate(1.5deg)}}
+.only-m{display:none!important}[data-phase=morning] .only-m{display:inline-flex!important}
+.stamps{display:flex;align-items:center;gap:6px;padding:10px 16px;background:#fff6ea;border-bottom:1px solid #f0e2cc;font-size:13px;color:#7a5a40;flex-wrap:wrap}
+.stamps i{width:20px;height:20px;border-radius:50%;border:2px dashed #e6c9a0;display:inline-grid;place-items:center;font-style:normal;font-size:11px}
+.stamps i.on{border:0;background:#ff6a3d;color:#fff}
+.stamps b{margin-left:auto;color:#d9711c}
+.copy{position:relative;z-index:2;padding:120px max(5vw,16px) 140px;max-width:1180px;margin:auto;width:100%;text-shadow:0 2px 18px #0004}
+[data-phase=morning] .copy{color:#0e2a44;text-shadow:0 2px 16px #fff8}
+[data-phase=day] .copy{color:#3a1f0c;text-shadow:0 2px 16px #fff6}
+.status{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:#ffffff26;border:1px solid #ffffff55;backdrop-filter:blur(6px);font-size:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+.copy h1{font-size:clamp(52px,9.5vw,112px);margin:18px 0 10px;letter-spacing:.02em}
+.copy p{font-size:clamp(17px,2vw,21px);max-width:30em;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:0;font:700 16px "Zen Maru Gothic",sans-serif;cursor:pointer;text-decoration:none;background:var(--hot);color:#1b1208;box-shadow:0 8px 24px #0003;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#ffffff2e;color:inherit;border:1px solid #ffffff70;backdrop-filter:blur(6px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:background 1.2s,transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card p{color:var(--sub);margin:8px 0 0}
+.ico{width:52px;height:52px;margin-bottom:14px}
+/* previews */
+.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.pv{position:relative;height:150px;border-radius:20px;border:2px solid transparent;cursor:pointer;overflow:hidden;color:#fff;text-align:left;padding:16px;font:700 18px "Zen Maru Gothic",sans-serif;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s,border-color .25s}
+.pv small{font-weight:500;font-size:13px;opacity:.9}
+.pv:hover{transform:translateY(-3px)}.pv[aria-pressed=true]{border-color:var(--hot)}
+.pv.m{background:linear-gradient(#4fb6ff,#c9ecff);color:#0e2a44}.pv.d{background:linear-gradient(#f2a45a,#ffe2b8);color:#3a1f0c}
+.pv.e{background:linear-gradient(#3a1a5e,#d8647a 70%,#f7b37a)}.pv.n{background:linear-gradient(#040714,#1d2c60)}
+.pv.sp{background:linear-gradient(#ffd6e4,#fff1f5);color:#7a2a45}.pv.su{background:linear-gradient(#1fb0c9,#bff3e8);color:#0b3a40}
+.pv.au{background:linear-gradient(#c8562a,#f3c178);color:#3a1505}.pv.wi{background:linear-gradient(#6f8fb8,#e8f0fa);color:#16263d}.pv.ny2{background:linear-gradient(#c8102e,#f6d27a);color:#fff}.pv.hw2{background:linear-gradient(#2a1240,#ff7a1a);color:#fff}.pv.xs{background:linear-gradient(#1c4a32,#b8283a);color:#fff}
+.reset{margin-top:16px;background:none;border:1px solid var(--line);color:var(--sub);border-radius:99px;min-height:44px;padding:0 18px;font:500 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;counter-reset:s}
+.flow .card h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:16px;margin-right:10px;vertical-align:2px}
+.btn.line{background:#06c755;color:#fff}
+.lineband{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;max-width:760px;margin:28px auto 0;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-align:left}
+.lineband img{width:84px;height:84px;border-radius:50%}
+.lineband ul{margin:6px 0 12px;padding-left:1.2em;color:var(--sub);font-size:15px}
+[data-noline] .line,[data-noline] .lineband{display:none!important}
+.cta{text-align:center}.cta .btns{justify-content:center}
+footer{padding:28px 16px 120px;text-align:center;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+/* fx canvas */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+/* maid */
+.maid{position:fixed;right:max(2vw,10px);bottom:6px;z-index:30;display:flex;align-items:flex-end;gap:6px}
+.holo{position:relative;width:118px;height:250px;perspective:600px}
+.holo .pad{position:absolute;left:50%;bottom:0;width:112px;height:26px;translate:-50% 0;border-radius:50%;background:radial-gradient(#bffcff 0,#46e0ff 35%,#0a7fc4 70%,#0000 72%);box-shadow:0 0 24px #3de2ff,0 0 60px #19b5fe88}
+.holo .beam{position:absolute;left:50%;bottom:12px;width:120px;height:236px;translate:-50% 0;background:linear-gradient(0deg,#5ff0ff55,#5ff0ff00 85%);clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);pointer-events:none;animation:beam 3s ease-in-out infinite}
+@keyframes beam{50%{opacity:.55}}
+.holo .fig{position:absolute;left:50%;bottom:16px;width:104px;translate:-50% 0;transform-style:preserve-3d;transition:transform .3s;animation:hflick 6s infinite}
+.holo .fig svg{display:block;width:100%;filter:drop-shadow(0 0 3px #7ff4ff) drop-shadow(0 0 10px #19b5fe99);opacity:.93}
+.holo .fig::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#8ff6ff2e 3px 4px);mix-blend-mode:screen;pointer-events:none;-webkit-mask:var(--m);mask:var(--m)}
+.holo .scan{position:absolute;left:0;right:0;height:14px;background:linear-gradient(#0000,#b8fbff66,#0000);animation:scan 3.6s linear infinite;pointer-events:none}
+@keyframes scan{from{top:100%}to{top:-10%}}
+@keyframes hflick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.55;transform:translateX(2px) skewX(4deg)}49%{opacity:1;transform:none}82%{opacity:.85}83%{opacity:1}}
+.maid-btn{background:none;border:0;padding:0;cursor:pointer}
+.akwrap{position:relative;display:block;width:150px;animation:enter .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes enter{from{transform:translateY(110%)}}
+.akari{position:relative;z-index:1;display:block;width:100%;height:auto;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 12px #0003)}
+@keyframes breathe{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.01,.995) rotate(.6deg)}}
+.akshadow{position:absolute;left:50%;bottom:2px;width:70%;height:12px;translate:-50% 0;border-radius:50%;background:#0003;filter:blur(3px);animation:shad 3.4s ease-in-out infinite}
+@keyframes shad{50%{transform:scaleX(.9);opacity:.7}}
+.akwrap.hop .akari{animation:hop .7s ease}
+@keyframes hop{25%{transform:translateY(-18px) rotate(-3deg)}55%{transform:translateY(0) scale(1.04,.96)}75%{transform:translateY(-5px)}}
+.akwrap.sway .akari{animation:sway 1.4s ease-in-out 2}
+@keyframes sway{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.maid-btn:hover .akari{animation:hop .7s ease}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.hat{display:none}[data-season=xmas] .hat{display:inline}
+.bubble{max-width:230px;background:#fff;color:#2a2030;border-radius:18px 18px 4px 18px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:0 10px 30px #0003;margin-bottom:220px;opacity:0;transform:translateY(8px);transition:.4s;pointer-events:none}
+.bubble.on{opacity:1;transform:none;pointer-events:auto}
+.chat{position:fixed;right:calc(max(2vw,10px) + 128px);bottom:16px;z-index:31;width:min(380px,calc(100vw - 20px));height:min(540px,calc(100vh - 90px));background:#fffdfb;color:#2a2030;border-radius:24px;box-shadow:0 24px 60px #0006;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.97);pointer-events:none;transition:.35s}
+.chat.on{opacity:1;transform:none;pointer-events:auto}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(90deg,#0a7fc4,#19b5fe);color:#fff}
+.chat-h b{font-size:16px}.chat-h small{display:block;font-size:12px;opacity:.9}
+.chat-h button{margin-left:auto;background:#ffffff30;border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a{background:#f1ecff;border-bottom-left-radius:4px}
+.msg.u{align-self:flex-end;background:#0a7fc4;color:#fff;border-bottom-right-radius:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}
+.chips button{flex:none;border:1px solid #d9cfee;background:#fff;color:#5a3f8a;border-radius:99px;min-height:36px;padding:0 14px;font:500 14px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid #eee}
+.chat input{flex:1;font:16px "Zen Maru Gothic",sans-serif;border:1px solid #ddd;border-radius:99px;padding:0 16px;min-height:44px;background:#fff;color:#2a2030}
+.chat form button{border:0;border-radius:99px;background:#ff6a3d;color:#fff;font:700 15px "Zen Maru Gothic",sans-serif;padding:0 18px;cursor:pointer}
+.dots::after{content:"・・・";animation:dt 1s steps(3) infinite}
+@media(max-width:600px){nav{display:none}.akwrap{width:96px}.bubble{margin-bottom:140px;max-width:200px}.chat{right:10px;bottom:10px;height:calc(100vh - 80px)}.chat.on~.maid{opacity:0;pointer-events:none}.copy{padding-bottom:200px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">
+    <svg width="34" height="34" viewBox="-11.5 -11.5 69 69" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#0a7fc4"/><stop offset="1" stop-color="#19b5fe"/></linearGradient><filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1856"/><stop offset=".55" stop-color="#7d3580"/><stop offset="1" stop-color="#ffb07a"/></linearGradient>
+      <linearGradient id="rayg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+      <g id="bd"><path class="w" d="M0 0 Q7 -9 14 0" /><path class="w" d="M14 0 Q21 -9 28 0"/></g>
+    </defs><path d="M23 2.5l17.7 10.25v20.5L23 43.5 5.3 33.25v-20.5z" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linejoin="round"/><path d="M15 26l8-7 8 7" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="31" r="3.4" fill="#ff6a3d"/></svg>
+    アップメンテナンス
+  </a>
+  <nav><a href="#about">生きてるHPとは</a><a href="#faces">1日の表情</a><a href="#service">サービス</a><a href="#flow">制作の流れ</a><a href="#contact">ご相談</a></nav>
+  <svg class="garland" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 16 100 2 T200 2 T300 2 T400 2 T500 2 T600 2 T700 2 T800 2 T900 2 T1000 2 T1100 2 T1200 2" fill="none" stroke="#2f6b3c" stroke-width="2"/><g id="bulbs"></g></svg>
+</header>
+
+<section class="hero" id="top">
+  <div class="sky m"></div><div class="sky d"></div><div class="sky e"></div><div class="sky n"></div><canvas id="skyc" aria-hidden="true"></canvas><div class="shoot" style="top:14%;left:72%"></div><div class="shoot" style="top:24%;left:46%;animation-delay:5s"></div><div class="shoot" style="top:8%;left:30%;animation-delay:8.4s"></div>
+  <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffe58a"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sun2"><stop offset="0" stop-color="#fff1c9"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moon"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+      <g id="cl"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="-40" cy="8" rx="44" ry="20"/><ellipse cx="44" cy="10" rx="50" ry="18"/><ellipse cx="10" cy="-16" rx="40" ry="24"/></g>
+    </defs>
+    <g class="p pm"><circle cx="960" cy="140" r="150" fill="url(#sun)"/><circle cx="960" cy="140" r="46" fill="#fff6c8"/></g>
+    <g class="p pd"><circle cx="300" cy="200" r="220" fill="url(#sun2)"/><circle cx="300" cy="200" r="58" fill="#ffd98a"/></g>
+    <g class="p pe">
+      <g class="rays" opacity=".4"><path d="M760 470 L1605 162 L1585 112Z" fill="url(#rayg)"/><path d="M760 470 L1502 -38 L1470 -81Z" fill="url(#rayg)"/><path d="M760 470 L1353 -206 L1312 -240Z" fill="url(#rayg)"/><path d="M760 470 L1168 -332 L1119 -355Z" fill="url(#rayg)"/><path d="M760 470 L912 -416 L859 -424Z" fill="url(#rayg)"/><path d="M760 470 L600 -415 L547 -404Z" fill="url(#rayg)"/><path d="M760 470 L346 -328 L298 -302Z" fill="url(#rayg)"/><path d="M760 470 L128 -170 L91 -131Z" fill="url(#rayg)"/><path d="M760 470 L-33 46 L-57 94Z" fill="url(#rayg)"/></g>
+      <circle cx="760" cy="470" r="300" fill="url(#sun2)" opacity=".85"/><circle cx="760" cy="470" r="64" fill="#ffe0a8"/>
+      <g filter="url(#soft)"><ellipse cx="260" cy="230" rx="260" ry="34" fill="url(#cg)"/><ellipse cx="520" cy="300" rx="220" ry="26" fill="url(#cg)"/><ellipse cx="1000" cy="250" rx="280" ry="30" fill="url(#cg)"/><ellipse cx="820" cy="350" rx="200" ry="20" fill="url(#cg)" opacity=".8"/><ellipse cx="150" cy="380" rx="200" ry="18" fill="url(#cg)" opacity=".7"/></g>
+      <path d="M1040 110a34 34 0 1 0 26 54a27 27 0 1 1 -26-54z" fill="#fff3d0"/>
+      <g fill="#ffe9b0"><circle class="mote" cx="120" cy="420" r="2.2"/><circle class="mote" cx="240" cy="360" r="1.6"/><circle class="mote" cx="380" cy="440" r="2.4"/><circle class="mote" cx="470" cy="330" r="1.4"/><circle class="mote" cx="610" cy="400" r="2"/><circle class="mote" cx="690" cy="300" r="1.5"/><circle class="mote" cx="930" cy="380" r="2.2"/><circle class="mote" cx="1080" cy="330" r="1.6"/><circle class="mote" cx="1150" cy="430" r="2"/></g>
+    </g>
+    <g class="p pm" fill="none" stroke="#24405e" stroke-width="2.6" stroke-linecap="round">
+      <g class="bird"><use href="#bd" x="0" y="150"/></g>
+      <g class="bird" style="animation-delay:-6s;animation-duration:28s"><use href="#bd" x="0" y="200" transform="scale(.8)"/></g>
+      <g class="bird" style="animation-delay:-11s"><use href="#bd" x="0" y="120"/><use href="#bd" x="38" y="136" transform="scale(.9)"/></g>
+      <g class="bird" style="animation-delay:-17s;animation-duration:30s"><use href="#bd" x="0" y="250" transform="scale(.7)"/></g>
+    </g>
+    <g class="p pm" transform="translate(357 397)">
+      <ellipse cx="0" cy="0" rx="13" ry="10" fill="#7a5236"/><circle cx="10" cy="-8" r="7" fill="#7a5236"/><ellipse cx="1" cy="3" rx="8" ry="6" fill="#f2c9a0"/><path d="M16 -9 l7 2 -7 2z" fill="#e8a23a"/><circle cx="12" cy="-10" r="1.5" fill="#111"/><path d="M-12 -2 l-12 -5 4 8z" fill="#5c3c26"/>
+      <text class="note" x="22" y="-22" font-size="18" fill="#24405e">&#9834;</text><text class="note b" x="30" y="-12" font-size="14" fill="#24405e">&#9835;</text>
+    </g>
+    <g class="p pn"><circle cx="980" cy="130" r="130" fill="url(#moon)"/><circle cx="980" cy="130" r="40" fill="#fff8dc"/><circle cx="968" cy="122" r="7" fill="#efe3b4"/><circle cx="992" cy="142" r="5" fill="#efe3b4"/></g>
+    <g class="p pen" id="stars" fill="#fff"></g>
+    <g class="p pmd" fill="#fff" opacity=".9"><use href="#cl" class="cloud" x="0" y="120"/><use href="#cl" class="cloud b" x="-500" y="210" transform="scale(.8)"/><use href="#cl" class="cloud" x="-900" y="80"/></g>
+    <path d="M0 520 Q300 470 600 505 T1200 490 V600 H0Z" class="bld" opacity=".55"/>
+    <g id="town"></g>
+    <g class="xm">
+      <g transform="translate(815 400)"><path d="M0-120 L52 0 H-52Z" fill="#1f5a36"/><path d="M0-150 L40-60 H-40Z" fill="#26703f"/><path d="M0-175 L28-110 H-28Z" fill="#2e8048"/><rect x="-9" y="0" width="18" height="22" fill="#6b3b22"/><path d="M0-192l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd54a"/><g id="treeLights"></g></g>
+    </g>
+    <g class="ny"><g transform="translate(620 582)"><path d="M-26 0 h52 l-6 -40 h-40z" fill="#c9a46a"/><path d="M-26 -28 h52 M-24 -14 h48" stroke="#8a6a3a" stroke-width="3"/><path d="M-12 -40 l4 -70 l6 4 -2 66z M0 -40 l3 -90 l6 4 -1 86z M12 -40 l2 -60 l6 4 -2 56z" fill="#5a8f3a"/><path d="M-10 -108 l8 -2 M3 -128 l8 -2 M14 -98 l8 -2" stroke="#9ccf6e" stroke-width="3"/><g fill="#2f6b2a"><path d="M-30 -44 q-16 -20 4 -26 q-2 14 6 20z"/><path d="M30 -44 q16 -20 -4 -26 q2 14 -6 20z"/></g><circle cx="-22" cy="-48" r="3" fill="#d62a2a"/><circle cx="22" cy="-48" r="3" fill="#d62a2a"/></g><g transform="translate(700 582)"><path d="M-26 0 h52 l-6 -40 h-40z" fill="#c9a46a"/><path d="M-26 -28 h52 M-24 -14 h48" stroke="#8a6a3a" stroke-width="3"/><path d="M-12 -40 l4 -70 l6 4 -2 66z M0 -40 l3 -90 l6 4 -1 86z M12 -40 l2 -60 l6 4 -2 56z" fill="#5a8f3a"/><path d="M-10 -108 l8 -2 M3 -128 l8 -2 M14 -98 l8 -2" stroke="#9ccf6e" stroke-width="3"/><g fill="#2f6b2a"><path d="M-30 -44 q-16 -20 4 -26 q-2 14 6 20z"/><path d="M30 -44 q16 -20 -4 -26 q2 14 -6 20z"/></g><circle cx="-22" cy="-48" r="3" fill="#d62a2a"/><circle cx="22" cy="-48" r="3" fill="#d62a2a"/></g></g>
+    <g class="sk"><g transform="translate(150 470)"><path d="M-6 112 C-4 70 -10 40 0 0 L8 0 C14 40 6 70 10 112Z" fill="#6b4a3a"/><path d="M2 20 Q-30 0 -50 -10 M4 30 Q36 6 60 0" stroke="#6b4a3a" stroke-width="6" fill="none"/><circle cx="-60" cy="-20" r="34" fill="#ffc9d9" opacity=".95"/><circle cx="-20" cy="-50" r="42" fill="#ffd6e2" opacity=".95"/><circle cx="30" cy="-44" r="40" fill="#ffc1d4" opacity=".95"/><circle cx="70" cy="-10" r="32" fill="#ffd9e5" opacity=".95"/><circle cx="0" cy="-10" r="36" fill="#ffcadb" opacity=".95"/><circle cx="-40" cy="10" r="26" fill="#ffd3e0" opacity=".95"/><circle cx="50" cy="14" r="26" fill="#ffc6d8" opacity=".95"/></g>
+      <g transform="translate(880 400)"><rect x="-150" y="-26" width="300" height="52" rx="8" fill="#fff" stroke="#e78aa6" stroke-width="3"/><text x="0" y="9" text-anchor="middle" font-size="24" font-weight="700" fill="#c2456b" font-family="Zen Maru Gothic,sans-serif">ご入学おめでとうございます</text></g></g>
+    <g class="hw"><g transform="translate(760 560) scale(1.3)"><ellipse cx="0" cy="0" rx="30" ry="24" fill="#ff7a1a"/><ellipse cx="-14" cy="0" rx="14" ry="23" fill="#ff8c2e"/><ellipse cx="14" cy="0" rx="14" ry="23" fill="#ff8c2e"/><path d="M-2 -24 q2 -10 8 -12" stroke="#3c6b2a" stroke-width="4" fill="none"/><g class="jack" fill="#ffe27a"><path d="M-16 -6 l6 -8 6 8z M4 -6 l6 -8 6 8z"/><path d="M-16 6 q16 12 32 0 l-5 2 -3 -4 -4 4 -4 -4 -4 4 -3 -4z"/></g></g><g transform="translate(840 560) scale(0.9)"><ellipse cx="0" cy="0" rx="30" ry="24" fill="#ff7a1a"/><ellipse cx="-14" cy="0" rx="14" ry="23" fill="#ff8c2e"/><ellipse cx="14" cy="0" rx="14" ry="23" fill="#ff8c2e"/><path d="M-2 -24 q2 -10 8 -12" stroke="#3c6b2a" stroke-width="4" fill="none"/><g class="jack" fill="#ffe27a"><path d="M-16 -6 l6 -8 6 8z M4 -6 l6 -8 6 8z"/><path d="M-16 6 q16 12 32 0 l-5 2 -3 -4 -4 4 -4 -4 -4 4 -3 -4z"/></g></g><g transform="translate(130 560) scale(1)"><ellipse cx="0" cy="0" rx="30" ry="24" fill="#ff7a1a"/><ellipse cx="-14" cy="0" rx="14" ry="23" fill="#ff8c2e"/><ellipse cx="14" cy="0" rx="14" ry="23" fill="#ff8c2e"/><path d="M-2 -24 q2 -10 8 -12" stroke="#3c6b2a" stroke-width="4" fill="none"/><g class="jack" fill="#ffe27a"><path d="M-16 -6 l6 -8 6 8z M4 -6 l6 -8 6 8z"/><path d="M-16 6 q16 12 32 0 l-5 2 -3 -4 -4 4 -4 -4 -4 4 -3 -4z"/></g></g><g fill="#1c1030"><path transform="translate(300 140) scale(1)" d="M0 0 q-8 -10 -20 -4 q6 2 4 8 q-6 -2 -10 4 q10 0 14 4 q2 -6 12 -6 q10 0 12 6 q4 -4 14 -4 q-4 -6 -10 -4 q-2 -6 4 -8 q-12 -6 -20 4z"/><path transform="translate(980 110) scale(0.8)" d="M0 0 q-8 -10 -20 -4 q6 2 4 8 q-6 -2 -10 4 q10 0 14 4 q2 -6 12 -6 q10 0 12 6 q4 -4 14 -4 q-4 -6 -10 -4 q-2 -6 4 -8 q-12 -6 -20 4z"/><path transform="translate(640 200) scale(0.6)" d="M0 0 q-8 -10 -20 -4 q6 2 4 8 q-6 -2 -10 4 q10 0 14 4 q2 -6 12 -6 q10 0 12 6 q4 -4 14 -4 q-4 -6 -10 -4 q-2 -6 4 -8 q-12 -6 -20 4z"/></g></g>
+    <g class="p pd" transform="translate(990 468)">
+      <ellipse cx="0" cy="40" rx="120" ry="10" fill="#7a3d1c" opacity=".25"/>
+      <path d="M-8 30 C-5 58 -15 78 -10 100 L10 100 C15 78 5 58 8 30Z" fill="#5e3a22"/><path d="M-10 100 Q-38 102 -52 114 M10 100 Q38 102 52 114 M0 100 L0 116" stroke="#5e3a22" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="100" ry="17" fill="#fbf4ea"/>
+      <path d="M-100 0 Q-96 30 -84 36 Q-66 28 -48 38 Q-30 28 -12 38 Q6 28 24 38 Q42 28 60 38 Q78 28 92 34 Q99 26 100 0 Q50 18 0 17 Q-50 18 -100 0Z" fill="#fff"/>
+      <g fill="none" stroke="#e6d6bf" stroke-width="1.2"><path d="M-84 30 q8 -6 16 0 M-48 33 q9 -6 18 0 M-12 33 q9 -6 18 0 M24 33 q9 -6 18 0 M60 33 q8 -6 16 0"/></g>
+      <ellipse cx="-18" cy="-4" rx="36" ry="7.5" fill="#fff" stroke="#d4af64" stroke-width="1.6"/>
+      <path d="M-42 -42 L6 -42 Q4 -10 -18 -8 Q-40 -10 -42 -42Z" fill="#fffdf8" stroke="#d4af64" stroke-width="1.6"/>
+      <path d="M-37 -28 q19 7 38 0" stroke="#e7a2ad" stroke-width="2" fill="none"/><circle cx="-30" cy="-22" r="2" fill="#e7a2ad"/><circle cx="-18" cy="-20" r="2" fill="#e7a2ad"/><circle cx="-6" cy="-22" r="2" fill="#e7a2ad"/>
+      <ellipse cx="-18" cy="-42" rx="24" ry="5.5" fill="#9a4a22" stroke="#d4af64" stroke-width="1.6"/>
+      <path d="M6 -36 q16 2 12 15 q-4 9 -14 6" fill="none" stroke="#d4af64" stroke-width="3.2"/>
+      <ellipse cx="52" cy="-2" rx="26" ry="5.5" fill="#fff" stroke="#d4af64" stroke-width="1.4"/>
+      <g><ellipse cx="44" cy="-10" rx="10" ry="4" fill="#f5b8c4"/><rect x="34" y="-10" width="20" height="3" fill="#fff4e6"/><ellipse cx="44" cy="-13" rx="10" ry="4" fill="#f5b8c4"/></g>
+      <g><ellipse cx="62" cy="-10" rx="10" ry="4" fill="#b8d98f"/><rect x="52" y="-10" width="20" height="3" fill="#fff4e6"/><ellipse cx="62" cy="-13" rx="10" ry="4" fill="#b8d98f"/></g>
+      <g class="steam" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"><path d="M-28 -50 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M-17 -52 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M-6 -50 q-6 -10 0 -20 q6 -10 0 -20"/></g>
+    </g>
+    <rect y="582" width="1200" height="18" class="bld"/>
+  </svg>
+  <div class="copy">
+    <span class="status"><i></i><span id="stat">いまの時間を読みこみ中</span></span>
+    <h1>生きてる。<br>ともに。</h1>
+    <p>朝はさわやかに、夜はしっとりと。季節が変われば、お店の顔も変わる。お店といっしょに呼吸する「生きてるHP」をつくります。</p>
+    <div class="btns"><a class="btn line" data-line href="#">LINEで友だち追加</a><button class="btn" id="talk" type="button">メイドのあかりに話しかける</button><button class="btn ghost only-m" id="chirp" type="button" aria-pressed="false">小鳥のさえずりを聞く</button><a class="btn ghost" href="#faces">1日の表情を見る</a></div>
+  </div>
+</section>
+
+<section class="band" id="about"><div class="wrap">
+  <h2>ホームページが、お店といっしょに生きる。</h2>
+  <p class="lead">見るたびに同じ画面では、お店の温度は伝わりません。生きてるHPは、時間・季節・会話の3つで、ページの表情をいつも変えつづけます。</p>
+  <div class="grid">
+    <div class="card"><svg class="ico" viewBox="0 0 52 52"><circle cx="20" cy="22" r="10" fill="#ffb347"/><path d="M38 14a12 12 0 1 0 8 20a10 10 0 1 1-8-20z" fill="#8fb8ff"/><path d="M4 44h44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>1日4回、空が変わる</h3><p>朝の青空、昼のカフェ色、夕暮れの紫、夜の星空。見る人の時間に合わせて、背景と光が自動で切りかわります。</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 52 52"><path d="M26 4L42 40H10Z" fill="#2e8048"/><rect x="22" y="40" width="8" height="8" fill="#6b3b22"/><circle cx="22" cy="26" r="3" fill="#ff5a5a"/><circle cx="31" cy="33" r="3" fill="#ffd54a"/><circle cx="27" cy="16" r="3" fill="#8fd3ff"/></svg><h3>四季でデザインが変わる</h3><p>1月はお正月、2月は快晴の雪景色、3〜4月は桜と入学式。夏はきらめき、秋は紅葉、10月はハロウィン、12月はクリスマスに変わります。</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="#ffe6d8"/><path d="M8 24Q10 6 26 6T44 24Q36 14 26 18Q16 14 8 24Z" fill="#5a3a30"/><circle cx="19" cy="28" r="3" fill="#3a2433"/><circle cx="33" cy="28" r="3" fill="#3a2433"/><path d="M22 35q4 4 8 0" stroke="#c0566a" stroke-width="2" fill="none"/></svg><h3>AIメイドがお出迎え</h3><p>案内役の「あかり」が、訪れた人に気さくに声をかけて、質問にその場で答えます。まるでお店に人がいるような温かさ。</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faces"><div class="wrap">
+  <h2>1日の表情</h2>
+  <p class="lead">押すと、その時間帯の姿をこのページで試せます。ふだんは見ている人の時計に合わせて自動で変わります。</p>
+  <div class="prev" id="phasePv">
+    <button class="pv m" data-p="morning" aria-pressed="false">朝<small>5時〜10時 ・ 太陽と青空</small></button>
+    <button class="pv d" data-p="day" aria-pressed="false">昼<small>10時〜16時 ・ カフェのぬくもり</small></button>
+    <button class="pv e" data-p="dusk" aria-pressed="false">夕暮れ<small>16時〜19時 ・ 神秘的な紫</small></button>
+    <button class="pv n" data-p="night" aria-pressed="false">夜<small>19時〜5時 ・ 静かな星空</small></button>
+  </div>
+  <h2 style="margin-top:56px">季節の表情</h2>
+  <div class="prev" id="seasonPv">
+    <button class="pv ny2" data-s="newyear" aria-pressed="false">お正月<small>1月・門松と金の光</small></button>
+    <button class="pv sp" data-s="spring" aria-pressed="false">春<small>3〜4月・桜と入学式</small></button>
+    <button class="pv su" data-s="summer" aria-pressed="false">夏<small>光のつぶがきらめく</small></button>
+    <button class="pv au" data-s="autumn" aria-pressed="false">秋<small>紅葉がひらひら</small></button>
+    <button class="pv wi" data-s="winter" aria-pressed="false">冬<small>2月・快晴と雪</small></button>
+    <button class="pv hw2" data-s="halloween" aria-pressed="false">ハロウィン<small>10月限定・かぼちゃとコウモリ</small></button>
+    <button class="pv xs" data-s="xmas" aria-pressed="false">クリスマス<small>12月限定の特別仕様</small></button>
+  </div>
+  <button class="reset" id="reset" type="button">いまの時間と季節に戻す</button>
+</div></section>
+
+<section class="band" id="service"><div class="wrap">
+  <h2>つくれるもの</h2>
+  <p class="lead">東京をはじめ全国の小さなお店・教室・サロンのために、見やすくて更新しやすいページを。生きてるHPの演出は、どのプランにも組みこめます。</p>
+  <div class="grid">
+    <div class="card"><h3>ホームページ制作</h3><p>営業時間・メニュー・地図を1つにまとめて、検索から来たお客さまが迷わずお店にたどり着ける形に。</p></div>
+    <div class="card"><h3>LP(1枚ページ)制作</h3><p>新メニュー、イベント、キャンペーンの告知に。スマホで読みやすい1枚の案内ページ。</p></div>
+    <div class="card"><h3>アプリ制作</h3><p>予約、スタンプカード、会員証など、お店の困りごとに合わせた小さなアプリを。</p></div>
+    <div class="card"><h3>更新・保守</h3><p>メニューや営業時間の変更、季節のデザイン切りかえも、おまかせいただけます。</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <h2>制作の流れ</h2>
+  <div class="flow">
+    <div class="card"><h3>ご相談</h3><p>InstagramのDMで、お店のことや困りごとを気軽にお聞かせください。</p></div>
+    <div class="card"><h3>見本づくり</h3><p>お店に合わせた見本ページを無料でお作りして、お見せします。</p></div>
+    <div class="card"><h3>制作</h3><p>写真や文章をいただきながら、一緒に仕上げていきます。</p></div>
+    <div class="card"><h3>公開・おまかせ更新</h3><p>公開後の変更や季節の切りかえも、そのままお任せください。</p></div>
+  </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+  <h2>あなたのお店にも、人間味のあるページを。</h2>
+  <p class="lead" style="margin-inline:auto">まずは見本づくりから。ご相談は無料です。</p>
+  <div class="btns"><a class="btn" href="https://www.instagram.com/up_maintenance_hp/">InstagramのDMで相談する</a><button class="btn ghost" style="color:var(--ink);border-color:var(--line)" id="talk2" type="button">あかりに質問する</button></div>
+  <p style="color:var(--sub);font-size:14px;margin-top:16px">Instagram: @up_maintenance_hp ・ LINE: @201iginr</p>
+  <div class="lineband"><img src="akari/face.webp" alt="" width="84" height="84"><div><h3>LINEでお友だちになりませんか？</h3><ul><li>季節のデザイン切りかえや新着情報をお届け</li><li>見本ページの無料作成をLINEから気軽に相談</li><li>あかりからのごあいさつも届きます</li></ul><a class="btn line" data-line href="#">LINEで友だち追加</a></div></div>
+</div></section>
+
+<footer>© アップメンテナンス ・ 全国の小さなお店のホームページとアプリをつくっています(オンライン対応)</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="chat" id="chat" role="dialog" aria-label="あかりとのチャット">
+  <div class="chat-h"><img src="akari/face.webp" alt="" width="40" height="40" style="border-radius:50%;border:2px solid #fff"><div><b>あかり</b><small id="chatSub">アップメンテナンスの案内係</small></div><button type="button" id="close" aria-label="閉じる">×</button></div>
+  <div class="stamps" id="stamps" aria-label="来店スタンプ"></div><div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"><button type="button" class="line">LINEで相談したい</button><button type="button">新着情報は？</button><button type="button">生きてるHPって？</button><button type="button">料金はいくら？</button><button type="button">どのくらいで完成する？</button><button type="button">自分で更新できる？</button><button type="button">相談したい</button></div>
+  <form id="form"><input id="q" autocomplete="off" placeholder="あかりに話しかける" aria-label="メッセージ"><button>送る</button></form>
+</div>
+
+<div class="maid">
+  <div class="bubble" id="bubble"></div>
+  <button class="maid-btn" id="maid" type="button" aria-label="メイドのあかりと話す">
+    <span class="akwrap" id="akwrap"><img class="akari" id="akari" src="akari/a1.webp" alt="" width="327" height="520" decoding="async"><span class="akshadow"></span></span>
+  </button>
+</div>
+
+<script>
+{
+const R=document.documentElement,$=s=>document.querySelector(s);
+/* 公式LINEのURL(https://lin.ee/... など)をここに入れる。空のときはLINEの案内を出さない */
+const LINE_URL='https://line.me/R/ti/p/@201iginr';
+if(!/^https:\/\//.test(LINE_URL))R.dataset.noline='';else document.querySelectorAll('[data-line]').forEach(a=>a.href=LINE_URL);
+const PH={morning:'朝',day:'昼',dusk:'夕暮れ',night:'夜'};
+const SE={newyear:'お正月',spring:'春',summer:'夏',autumn:'秋',winter:'冬',xmas:'クリスマス',halloween:'ハロウィン'};
+let oP=null,oS=null;
+const phaseOf=h=>h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'dusk':'night';
+const seasonOf=m=>m===1?'newyear':m===12?'xmas':m===10?'halloween':m===2?'winter':m<=4?'spring':m<=8?'summer':m<=11?'autumn':'winter';
+function apply(){
+  const d=new Date(),p=oP||phaseOf(d.getHours()),s=oS||seasonOf(d.getMonth()+1);
+  R.dataset.phase=p;R.dataset.season=s;
+  const t=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+  $('#stat').textContent=(oP||oS?'お試し表示中 ・ ':'ただいま '+t+' ・ ')+PH[p]+'のアップメンテナンス'+(s==='xmas'?' ・ クリスマス仕様':s==='halloween'?' ・ ハロウィン仕様':s==='newyear'?' ・ お正月仕様':s==='spring'?' ・ 入学・新生活の春':' ・ '+SE[s]);
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+  setFx(s);
+}
+/* scene parts */
+const NS='http://www.w3.org/2000/svg';
+let st='';for(let i=0;i<70;i++){st+=`<circle class="tw" cx="${(i*173)%1200}" cy="${(i*97)%360}" r="${i%5?1.2:2.2}"/>`}$('#stars').innerHTML=st;
+const H=[[20,90,140],[120,70,180],[200,110,120],[320,80,200],[410,120,150],[540,95,175],[650,70,130],[730,110,190],[980,90,160],[1080,120,140]];
+let tw='';H.forEach(([x,w,h],i)=>{const y=582-h;tw+=`<rect class="bld" x="${x}" y="${y}" width="${w}" height="${h}"/><path class="bld" d="M${x-6} ${y} L${x+w/2} ${y-26} L${x+w+6} ${y}Z"/>`;for(let r=0;r<Math.floor(h/46);r++)for(let c=0;c<Math.floor(w/34);c++)if((i+r+c)%3)tw+=`<rect class="win" x="${x+12+c*32}" y="${y+16+r*44}" width="16" height="20" rx="3"/>`;});
+tw+=`<g transform="translate(540 452)"><path d="M-6 0 H101 L95 20 H0Z" fill="#c94a3a"/>${[0,1,2,3,4,5].map(k=>`<path d="M${k*16} 0 h8 l-1 20 h-8z" fill="#fff" opacity=".9"/>`).join('')}</g>`;
+$('#town').innerHTML=tw;
+const cols=['#ff5a5a','#ffd54a','#8fd3ff','#ff9de2','#9effa8'];
+let tl='';for(let i=0;i<16;i++){const yy=-160+i*9,xx=((i%2?1:-1)*(10+i*2.8));tl+=`<circle class="bulb" cx="${xx}" cy="${yy}" r="3.4" fill="${cols[i%5]}"/>`}$('#treeLights').innerHTML=tl;
+let gb='';for(let i=0;i<24;i++)gb+=`<circle class="bulb" cx="${25+i*50}" cy="${9}" r="4" fill="${cols[i%5]}"/>`;$('#bulbs').innerHTML=gb;
+/* particles */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],kind='';
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+size();addEventListener('resize',size);
+function setFx(s){if(s===kind)return;kind=s;const n=innerWidth<600?28:55;parts=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*4,v:.3+Math.random()*.8,a:Math.random()*6.28,s:.01+Math.random()*.02}))}
+function draw(){cx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of parts){p.y+=kind==='summer'||kind==='halloween'?-p.v*.4:p.v;p.a+=p.s;p.x+=Math.sin(p.a)*.6;
+    if(p.y>innerHeight+10){p.y=-10;p.x=Math.random()*innerWidth}if(p.y<-10){p.y=innerHeight+10}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);
+    if(kind==='spring'){cx.fillStyle='#ffc1d6';cx.beginPath();cx.ellipse(0,0,p.r*1.4,p.r*.8,0,0,6.28);cx.fill()}
+    else if(kind==='autumn'){cx.fillStyle=p.r>4?'#e0632a':'#f0a53a';cx.beginPath();cx.ellipse(0,0,p.r*1.6,p.r*.9,0,0,6.28);cx.fill()}
+    else if(kind==='newyear'){cx.globalAlpha=.5+Math.sin(p.a*3)*.4;cx.fillStyle=p.r>4?'#ffd86b':'#fff1c0';cx.beginPath();cx.moveTo(0,-p.r);cx.lineTo(p.r*.3,0);cx.lineTo(0,p.r);cx.lineTo(-p.r*.3,0);cx.fill()}
+    else if(kind==='halloween'){if(p.r>4){cx.fillStyle='#1c1030';cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(-6,-6-Math.sin(p.a*6)*3,-12,0);cx.quadraticCurveTo(-6,-2,0,3);cx.quadraticCurveTo(6,-2,12,0);cx.quadraticCurveTo(6,-6-Math.sin(p.a*6)*3,0,0);cx.fill()}else{cx.globalAlpha=.7;cx.fillStyle='#ff9a3a';cx.beginPath();cx.arc(0,0,p.r*.5,0,6.28);cx.fill()}}
+    else if(kind==='summer'){cx.globalAlpha=.5+Math.sin(p.a*3)*.4;cx.fillStyle='#fff6b0';cx.beginPath();cx.arc(0,0,p.r*.6,0,6.28);cx.fill()}
+    else{cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,p.r*.7,0,6.28);cx.fill()}
+    cx.restore()}
+  if(!rm)requestAnimationFrame(draw)}
+draw();
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{oP=b.dataset.p;apply();scrollTo({top:0})});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{oS=b.dataset.s;apply();scrollTo({top:0})});
+$('#reset').onclick=()=>{oP=oS=null;apply()};
+apply();setInterval(apply,60000);
+/* maid chat */
+/* night sky */
+const sc=$('#skyc'),sx=sc.getContext('2d');
+function sky(){const w=sc.clientWidth,h=sc.clientHeight,d=devicePixelRatio||1;sc.width=w*d;sc.height=h*d;sx.setTransform(d,0,0,d,0,0);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+  sx.save();sx.translate(w*.55,h*.42);sx.rotate(-.55);
+  const g=sx.createLinearGradient(0,-h*.3,0,h*.3);g.addColorStop(0,'rgba(110,120,220,0)');g.addColorStop(.5,'rgba(215,200,255,.2)');g.addColorStop(1,'rgba(110,120,220,0)');sx.fillStyle=g;sx.fillRect(-w*1.2,-h*.3,w*2.4,h*.6);
+  sx.filter='blur(14px)';for(let i=0;i<26;i++){sx.fillStyle=i%3?'rgba(255,230,240,.07)':'rgba(4,6,20,.35)';sx.beginPath();sx.ellipse((rnd()-.5)*w*2,gs()*h*.08,60+rnd()*120,10+rnd()*22,0,0,6.28);sx.fill()}sx.filter='none';
+  for(let i=0;i<1600;i++){const x=(rnd()-.5)*w*2.4,y=gs()*h*.16,r=rnd()*.9+.2;sx.fillStyle=`rgba(255,255,255,${.3+rnd()*.6})`;sx.fillRect(x,y,r,r)}
+  sx.restore();
+  for(let i=0;i<520;i++){const x=rnd()*w,y=rnd()*h*.8,r=rnd()<.06?1.8:rnd()*1.1+.3,c=rnd();sx.fillStyle=c<.15?'#ffd9b0':c<.3?'#c9dcff':'#fff';sx.globalAlpha=.4+rnd()*.6;sx.beginPath();sx.arc(x,y,r,0,6.28);sx.fill()}
+  sx.globalAlpha=1}
+sky();new ResizeObserver(sky).observe(sc);
+/* birdsong */
+let ac2=null,chT=null;
+function chirpOnce(){if(!ac2)return;const t=ac2.currentTime,n=2+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const o=ac2.createOscillator(),g=ac2.createGain(),s=t+i*.11;o.type='sine';o.frequency.setValueAtTime(2600+Math.random()*900,s);o.frequency.exponentialRampToValueAtTime(4200+Math.random()*1200,s+.06);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.06,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+.09);o.connect(g).connect(ac2.destination);o.start(s);o.stop(s+.1)}chT=setTimeout(chirpOnce,700+Math.random()*2200)}
+$('#chirp').onclick=e=>{const b=e.currentTarget;try{if(chT){clearTimeout(chT);chT=null;b.setAttribute('aria-pressed','false');b.textContent='小鳥のさえずりを聞く';return}ac2=ac2||new (window.AudioContext||window.webkitAudioContext)();ac2.resume();chirpOnce();b.setAttribute('aria-pressed','true');b.textContent='さえずりを止める'}catch(_){}};
+/* visits, stamps, news (sample news below) */
+const NEWS=[{id:'n4',d:'12/02',t:'案内係のあかりが新しい姿になりました。来店スタンプも数えています。'},{id:'n3',d:'12/02',t:'12月はページ全体がクリスマス仕様です。夜は天の川と流れ星をどうぞ。'},{id:'n2',d:'12/02',t:'「生きてるHP」をココナラで受付中です(50,000円)。'},{id:'n1',d:'12/01',t:'全国のお店向けに、見本ページの無料作成をしています。'}];
+const ST={get(){try{return JSON.parse(localStorage.getItem('ikiteru-v')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('ikiteru-v',JSON.stringify(v))}catch(e){}}};
+const V=ST.get(),NOW=Date.now();let newStamp=false;
+if(!V.last||NOW-V.last>30*60*1000){V.count=(V.count||0)+1;V.prev=V.last||0;newStamp=true}
+V.last=NOW;V.seen=V.seen||[];ST.set(V);const CNT=V.count||1;
+const unseen=NEWS.filter(n=>!V.seen.includes(n.id));
+function stamps(){const box=$('#stamps');let h='来店スタンプ ';for(let i=1;i<=10;i++)h+=`<i class="${i<=((CNT-1)%10)+1?'on':''}">${i===5||i===10?'★':''}</i>`;h+=`<b>${CNT>=5?'常連さん':CNT+'回目'}</b>`;box.innerHTML=h}
+stamps();
+const chat=$('#chat'),log=$('#log'),bubble=$('#bubble');let hist=[],busy=false,sample=null,ac=null;
+const greet=()=>{const p=R.dataset.phase,x=R.dataset.season==='xmas',hr=new Date().getHours(),late=hr>=22||hr<4,gap=V.prev?(NOW-V.prev)/864e5:0;
+  if(CNT>=5)return `${CNT}回目のご来店、もうすっかり常連さんですね！`+(late?'今日はずいぶん遅いですね、おつかれさまです。':gap>14?'ひさしぶりに会えてうれしいな。':'今日もゆっくりしていってね。')+(CNT%10===0?'スタンプ10個、本当にありがとう！':CNT===5?'スタンプが5個たまって、常連さんの仲間入りです。':'')+'なんでも気軽に聞いてね。';
+  if(CNT>=2)return `いつもご来店いただきありがとうございます。${CNT}回目ですね。`+(late?'今日は遅いですね、おつかれさまです。':gap>14?'おひさしぶりです、また来てくださってうれしいです。':'')+'あかりがご案内しますね。';
+  return({morning:'おはようございます！さわやかな朝ですね。',day:'こんにちは！カフェタイムにようこそ。',dusk:'こんばんは。夕焼けがきれいな時間ですね。',night:'こんばんは。夜遅くまでおつかれさまです。'})[p]+(x?'もうすぐクリスマスですね。':'')+'わたし、案内係のあかりです。気になることがあったら気軽に話しかけてくださいね。'};
+function add(t,who){const m=document.createElement('div');m.className='msg '+who;m.textContent=t;log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
+function open(){react();chat.classList.add('on');bubble.classList.remove('on');if(!log.children.length){const g=greet();add(g,'a');hist.push(['あかり',g])}setTimeout(()=>$('#q').focus(),300)}
+$('#maid').onclick=()=>chat.classList.contains('on')?chat.classList.remove('on'):open();
+$('#talk').onclick=open;$('#talk2').onclick=open;$('#close').onclick=()=>chat.classList.remove('on');
+const AK=$('#akari'),AW=$('#akwrap');['a1','a2','a3','a4'].forEach(n=>{const i=new Image();i.src='akari/'+n+'.webp'});
+const baseP=()=>({xmas:'a3',halloween:'a4'})[R.dataset.season]||'a1';let poseT=0;
+function setPose(){AK.src='akari/'+baseP()+'.webp'}
+function react(){clearTimeout(poseT);AW.classList.remove('hop','sway');void AW.offsetWidth;
+  if(baseP()==='a1'){AK.src='akari/a2.webp';AW.classList.add('sway');poseT=setTimeout(()=>{AK.src='akari/a1.webp';AW.classList.remove('sway')},2800)}
+  else{AW.classList.add('hop');poseT=setTimeout(()=>AW.classList.remove('hop'),800)}}
+new MutationObserver(setPose).observe(R,{attributes:true,attributeFilter:['data-season']});setPose();
+const pop=(t,ms)=>{if(chat.classList.contains('on'))return;bubble.textContent=t;bubble.classList.add('on');react();setTimeout(()=>bubble.classList.remove('on'),ms)};
+setTimeout(()=>pop(CNT>=2?greet().split('。')[0]+'。':greet().split('わたし')[0]+'何かお手伝いしましょうか？',7000),2200);
+if(unseen.length)setTimeout(()=>{pop('新着情報です。'+unseen[0].t+(unseen.length>1?'(ほか'+(unseen.length-1)+'件)':'')+' あかりを押すとくわしく話しますね。',11000);V.seen=NEWS.map(n=>n.id);ST.set(V)},10500);
+const SAY={about:['ここが生きてるHPのひみつです。時間・季節・会話の3つで、ページの表情が変わるんです。','ここが生きてるHPのひみつだよ。時間と季節と会話で変わるんだ。'],
+ faces:['ボタンを押すと、朝や夜の姿を試せますよ。季節でわたしの帽子も変わります。','押してみて！朝も夜も試せるし、わたしの帽子も変わるよ。'],
+ service:['どれもお店に合わせてお作りします。気になるものがあれば聞いてくださいね。','気になるのあった？なんでも聞いてね。'],
+ flow:['まずは無料の見本づくりから。気軽にどうぞ。','いつもの流れだけど、まずは無料の見本からだよ。'],
+ contact:['最後まで見てくださってありがとうございます！公式LINEからもお気軽にどうぞ。','最後まで見てくれてありがとう！LINEでもお話ししようね。']};
+const said=new Set();let lastSay=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(!e.isIntersecting||said.has(id)||!SAY[id])return;if(Date.now()-lastSay<2500)return;said.add(id);lastSay=Date.now();pop(SAY[id][CNT>=5?1:0],6500)}),{threshold:.45});
+['about','faces','service','flow','contact'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+const lineAsk=()=>{if(!LINE_URL||V.lineAsked===NOW)return;pop(CNT>=5?'いつもありがとう！LINEでお友だちになってくれたら、新着をすぐ届けるね。':'よかったら公式LINEでお友だちになりませんか？新着情報や季節のお知らせをお届けします。',9000);V.lineAsked=NOW;ST.set(V)};
+setTimeout(lineAsk,CNT>=2?16000:45000);
+const newsText=()=>'新着情報です。\n'+NEWS.map(n=>n.d+' '+n.t).join('\n');
+const FB=[[/生きて|特徴|なに|何/,'時間帯で空の色が変わったり、季節でデザインが変わったりする、見るたびに表情が違うホームページのことです。わたしみたいな案内係を置くこともできますよ。'],
+[/料金|値段|いくら|費用|価格/,'内容によって変わるので、まずは無料のご相談で、お店に合わせたお見積もりをお出ししています。InstagramのDM(@up_maintenance_hp)から気軽にどうぞ。'],
+[/期間|どのくらい|いつ|完成|納期/,'ページの量によりますが、見本づくりからスタートして、ご希望の時期に合わせて進めます。目安はご相談のときにお伝えしますね。'],
+[/更新|自分で|変更/,'メニューや営業時間の変更はお任せいただけますし、ご自分で更新したい場合はその形でお作りすることもできます。'],
+[/相談|問い合わせ|依頼|お願い/,'ありがとうございます！InstagramのDM(@up_maintenance_hp)に、お店の名前と困っていることを送ってください。見本ページを無料でお作りします。']];
+const FBN=[/新着|お知らせ|ニュース/,0];
+const fb0=q=>(FB.find(([r])=>r.test(q))||[0,'ありがとうございます。くわしいことは担当の福冨がお答えしますので、InstagramのDM(@up_maintenance_hp)から聞いてみてくださいね。'])[1];
+const fb=q=>/LINE|ライン/i.test(q)&&LINE_URL?'公式LINEでお友だちになると、そのままトークで相談できます。下の「LINEで友だち追加」ボタンからどうぞ。':/新着|お知らせ|ニュース/.test(q)?newsText():fb0(q);
+const SYS=()=>`あなたは「アップメンテナンス」(小さなお店・教室・サロン向けのホームページ、LP、アプリ制作、更新・保守)のWebサイトにいる案内係のAIメイド「あかり」です。
+話し方: 気さくで丁寧、あたたかい。1回の返事は2〜3文、絵文字は使わない。
+知っていること: キャッチフレーズは「生きてる。ともに。」。このサイトは「生きてるHP」。時間帯(朝5-10時/昼10-16時/夕暮れ16-19時/夜)で背景が変わり、季節でデザインが変わり(1月お正月、2月快晴と雪、3〜4月は桜と入学式、10月ハロウィン、12月クリスマス)、AIの案内係を置ける。見本ページは無料で作る。相談はInstagram @up_maintenance_hp のDMへ。
+決まり: 具体的な料金や納期の数字は言わず「内容によるので無料相談で」と案内する。知らないことは作らず、担当の福冨に聞けると伝える。制作と関係ない話にも短く感じよく答える。
+いまの表示: ${PH[R.dataset.phase]}、${SE[R.dataset.season]}。いまは${new Date().getHours()}時台。\n訪問者: ${CNT}回目の来店。${CNT>=5?'常連さんなので、親しみをこめて少しくだけた話し方(〜だよ、〜ね)で。':CNT>=2?'リピーターなので「いつもありがとうございます」の気持ちで。':'はじめての方なので丁寧に。'}22時以降なら遅い時間をねぎらう。\n新着情報: ${NEWS.map(n=>n.d+' '+n.t).join(' / ')}${LINE_URL?'\n公式LINEがある。相談したい人や、また来てくれた人には、ページ内の「LINEで友だち追加」ボタンを自然にすすめる(しつこくしない)。':''}`;
+async function ask(q){if(busy||!q.trim())return;busy=true;add(q,'u');hist.push(['訪問者',q]);
+  const m=add('','a');m.classList.add('dots');let ans='';
+  try{if(!sample)throw 0;ac=new AbortController();
+    const input=SYS()+'\n\n会話:\n'+hist.slice(-12).map(([w,t])=>w+': '+t).join('\n')+'\n\nあかりとして、次の返事だけを書いてください。';
+    const r=await sample(input,{cache:false,signal:ac.signal,modelTier:'quick',onText:({text})=>{m.classList.remove('dots');m.textContent=text;log.scrollTop=log.scrollHeight}});
+    ans=(r.text||'').trim()||fb(q)}catch(e){ans=fb(q);if(e&&e.code==='not_granted')sample=null}
+  m.classList.remove('dots');m.textContent=ans;react();if(LINE_URL&&/LINE|ライン/i.test(q+ans)){const a=document.createElement('a');a.className='btn line';a.href=LINE_URL;a.textContent='LINEで友だち追加';a.style.alignSelf='flex-start';log.appendChild(a);log.scrollTop=log.scrollHeight}hist.push(['あかり',ans]);log.scrollTop=log.scrollHeight;busy=false}
+$('#form').onsubmit=e=>{e.preventDefault();const q=$('#q').value;$('#q').value='';ask(q)};
+$('#chips').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s}).catch(()=>{});
+}
+</script>
+</body>
+</html>
