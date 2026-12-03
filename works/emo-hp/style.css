@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--line);padding:24px 22px calc(96px + env(safe-a
 .pill,.chat button{background:#282531;border:1px solid #a28571;border-radius:100px;min-height:44px;padding:4px 13px;font-size:.875rem}
 .pill{pointer-events:auto;box-shadow:0 4px 16px #0007}
 .chat-toggle{display:flex;align-items:center;gap:6px;padding-left:6px}
-.status:not(:empty){position:absolute;bottom:52px;right:0;background:#282531;padding:4px 12px;border-radius:8px}
+.status:empty{display:none}.status:not(:empty){position:absolute;bottom:52px;right:0;background:#282531;padding:4px 12px;border-radius:8px}
 .chat{position:fixed;z-index:5;bottom:calc(66px + env(safe-area-inset-bottom));left:12px;width:min(380px,100% - 24px);max-height:calc(100dvh - 84px - env(safe-area-inset-bottom));background:#221f2b;border:1px solid #a28571;border-radius:16px;box-shadow:0 12px 40px #0009;display:flex;flex-direction:column;padding:12px;gap:9px}
 .chat-head{display:flex;align-items:center;gap:8px}
 .chat h2{font-size:1.1rem}.chat-head p,.chat-note{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
