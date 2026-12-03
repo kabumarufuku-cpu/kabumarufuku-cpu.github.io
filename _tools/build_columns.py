@@ -42,9 +42,14 @@ HEAD = """<!doctype html>
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/ogp.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{base}/ogp.png">
 <script type="application/ld+json">{ld}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
+<script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.href;if(/line\\.me/.test(h))gtag('event','generate_lead',{{method:'line',link_url:h}});else if(/coconala\\.com/.test(h))gtag('event','generate_lead',{{method:'coconala',link_url:h}});}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <style>
+@view-transition{{navigation:auto}}
+.share{{margin-top:28px;padding:10px 18px;border-radius:999px;border:1px solid #1b2a4130;background:#fff;font:inherit;font-weight:700;cursor:pointer}}
 body{{margin:0;background:#fffaf2;color:#1b2a41;font-family:'Noto Sans JP',sans-serif;line-height:1.9}}
 a{{color:#0a7fc4}}
 header,footer{{padding:16px max(5vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}}
@@ -85,6 +90,10 @@ CTA = """<section class="cta">
 <p>アップメンテナンスは、小さなお店のホームページ・LPを作っています。作る前に、お店に合わせた見本ページを無料でお見せします。見てから決めていただければ大丈夫です。</p>
 <a class="btn" href="{line}">公式LINEで相談する</a><a class="btn sub" href="/#price">料金の目安を見る</a><a class="btn sub" href="/works/ikiteru-hp/">見本を触ってみる</a>
 </section>
+"""
+
+
+SHARE = """<button class="share" type="button" onclick="(function(b){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);b.textContent='URLをコピーしました';}if(typeof gtag==='function')gtag('event','share',{method:navigator.share?'web_share':'copy'});})(this)">この記事をシェアする</button>
 """
 
 
@@ -160,7 +169,7 @@ def main():
                 {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]}
         inner = (f'<div class="crumb"><a href="/">トップ</a> › <a href="/column/">お店のWebコラム</a></div>'
                  f'<h1>{html.escape(p["title"])}</h1><div class="date">{p["date"]} ・ アップメンテナンス</div>'
-                 + md(p["body"]) + CTA.format(line=LINE)
+                 + md(p["body"]) + SHARE + CTA.format(line=LINE)
                  + (f'<section class="related"><h2>ほかのコラム</h2><div class="cards">{related}</div></section>' if related else ""))
         d = OUT / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
