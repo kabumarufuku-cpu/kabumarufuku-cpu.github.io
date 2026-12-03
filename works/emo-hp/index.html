@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-219ZP9QQNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-219ZP9QQNQ');</script>
+<title>夜便喫茶｜夜にだけ、届く場所。</title>
+<meta name="description" content="夜だけ開く架空の喫茶店、夜便喫茶。フィルムの風景と小さな音楽、看板猫ポロのいるホームページ制作見本。">
+<meta name="theme-color" content="#13151d">
+<link rel="canonical" href="https://kabumarufuku-cpu.github.io/works/emo-hp/">
+<link rel="icon" href="poro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<header class="hero">
+  <img class="hero-image" src="night.jpg" alt="" fetchpriority="high">
+  <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <nav aria-label="店内案内"><a class="wordmark" href="./">☾ 夜便喫茶</a><div><a href="#menu">お品書き</a><a href="#visit">お店案内</a></div></nav>
+  <div class="hero-copy">
+    <p class="label">YŪBIN KISSA</p>
+    <h1>夜にだけ、<br>届く場所。</h1>
+    <p class="intro">今日をまだ閉じたくない人へ。<br>路地の奥で、灯りをともしています。</p>
+    <a class="hero-link" href="#letter">夜便喫茶からの手紙</a>
+  </div>
+  <p class="frame-note">夜の路地 ／ 35mmフィルム風</p>
+</header>
+<main>
+  <section class="letter content" id="letter">
+    <div class="reveal">
+      <p class="label">夜便喫茶からの手紙</p>
+      <h2>きょうの帰り道に。</h2>
+      <p>言いそびれたことがある日は、<br>帰り道が少し長くなる。</p>
+      <p>ここでは、言葉を探さなくても大丈夫。<br>珈琲の湯気が消えるまで、<br>どうぞそのままで。</p>
+      <p class="signature">夜便喫茶 店主より</p>
+    </div>
+    <figure class="print reveal"><img src="night.jpg" alt="雨上がりの路地に暖かな灯りをこぼす夜便喫茶" loading="lazy"><figcaption>雨のあとの、店先。</figcaption></figure>
+  </section>
+  <section class="menu-section" id="menu">
+    <div class="content reveal">
+      <p class="label">MENU</p><h2>夜のお品書き</h2>
+      <dl class="menu">
+        <div><dt>夜便ブレンド</dt><dd class="price">¥650</dd><dd>深煎り。最後に、ほろ苦いカカオの余韻。</dd></div>
+        <div><dt>月あかりミルク</dt><dd class="price">¥600</dd><dd>蜂蜜をひとさじ落とした、温かいミルク。</dd></div>
+        <div><dt>固めのプリン</dt><dd class="price">¥520</dd><dd>銀のうつわに、ほろ苦いカラメル。</dd></div>
+        <div><dt>雨音クリームソーダ</dt><dd class="price">¥720</dd><dd>青いソーダに、バニラの小さな月。</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="content visit reveal" id="visit">
+    <p class="label">VISIT</p><h2>灯りのあるほうへ。</h2>
+    <dl><dt>営業時間</dt><dd>木曜〜日曜 18:00–23:00（L.O. 22:30）</dd><dt>場所</dt><dd>架空の町・月舟町。月舟駅の北口から、古い郵便局の裏の路地へ。</dd></dl>
+    <p>窓辺では、手紙番の猫ポロがお待ちしています。</p>
+  </section>
+</main>
+<footer><p>夜便喫茶は、アップメンテナンスが制作した架空のお店の見本です。</p><a href="../../#sample">アップメンテナンスの制作実績へ</a></footer>
+<div class="controls" hidden>
+  <button class="pill chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat"><img src="poro.svg" alt="" width="32" height="32">ポロと話す</button>
+  <button class="pill" id="sound" type="button" aria-pressed="false">♪ 音をつける</button>
+  <span class="status" id="sound-status" role="status"></span>
+</div>
+<section class="chat" id="chat" aria-labelledby="chat-title" hidden>
+  <div class="chat-head"><img src="poro.svg" alt="" width="52" height="52"><div><h2 id="chat-title">手紙番のポロ</h2><p>窓辺に住む、夜便喫茶の看板猫</p></div><button class="close" type="button" aria-label="チャットを閉じる">×</button></div>
+  <div class="chat-log" role="log" aria-label="ポロとの会話" tabindex="0"></div>
+  <div class="prompts" aria-label="質問の例"><button type="button">営業時間</button><button type="button">おすすめ</button><button type="button">ポロのこと</button></div>
+  <form><label class="sr-only" for="message">ポロへのメッセージ</label><input id="message" maxlength="160" placeholder="ポロに話しかける"><button type="submit">送る</button></form>
+  <p class="chat-note">用意された返事でお話しします。</p>
+</section>
+</body>
+</html>
