@@ -84,3 +84,6 @@ footer{border-top:1px solid var(--line);padding:24px 22px calc(96px + env(safe-a
     to { background-position: 0 256px; }
   }
 }
+
+/* Keep the navigation above the hero copy on short viewports. */
+.hero nav { z-index: 2; }
