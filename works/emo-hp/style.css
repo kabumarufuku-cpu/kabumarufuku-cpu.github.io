@@ -61,3 +61,26 @@ footer{border-top:1px solid var(--line);padding:24px 22px calc(96px + env(safe-a
 @media(max-width:600px){.hero::after{background:linear-gradient(90deg,#10121bc9,#10121b49),linear-gradient(0deg,var(--ink),transparent 42%),linear-gradient(#10121b80,transparent 24%)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.waiting{opacity:0;transform:translateY(14px);transition:opacity 850ms ease,transform 850ms ease}.waiting.shown{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.motes i{animation:none;opacity:.35}}
+
+/* A translucent, repeating tile keeps the drizzle moving between loops. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -128px -96px 0 -96px;
+    z-index: 0;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='256' viewBox='0 0 192 256'%3E%3Cg fill='none' stroke='%23d8dfe9' stroke-linecap='round'%3E%3Cpath opacity='.2' d='M12 22v12m49 6v11m89-27v13m32 41v16m-62-24v9m-68 34v13m120 22v16m-67-31v12m-61 35v10m101 10v13m49 13v12m-109-9v11'/%3E%3Cpath opacity='.34' d='M91 7v17m37 84v17m-99 13v11m49 21v17m76-9v18m-104 36v13'/%3E%3C/g%3E%3C/svg%3E");
+    transform: skewX(-9deg);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 65%, transparent 86%);
+    animation: drizzle 1.75s linear infinite;
+  }
+
+  .hero nav, .hero-copy, .hero .frame-note { z-index: 1; }
+  .hero-copy { position: relative; }
+
+  @keyframes drizzle {
+    from { background-position: 0 0; }
+    to { background-position: 0 256px; }
+  }
+}
