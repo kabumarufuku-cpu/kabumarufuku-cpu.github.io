@@ -1,0 +1,129 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歯科予約デスク｜アップメンテナンス</title>
+<style>
+:root{font-family:"Hiragino Sans",system-ui,sans-serif;color:#163732;background:#edf4ef;line-height:1.65}*{box-sizing:border-box}body{margin:0}header{background:#153c35;color:#fff;padding:34px max(22px,calc((100vw - 1060px)/2)) 46px}header a{color:#bcdfd3}.brand{display:flex;align-items:center;gap:12px;font-weight:750;margin:22px 0}svg{background:#d9f4e6;border-radius:13px;padding:7px;width:44px;height:44px}h1{font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.25;margin:0;letter-spacing:-.05em}header p{color:#dbebe2}main{max-width:1100px;margin:auto;padding:24px 20px 55px}.notice{background:#e0efe5;border-radius:12px;padding:12px 16px;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}section{background:#fff;border:1px solid #d4e3da;padding:22px;border-radius:18px}h2{margin:0 0 10px}h3{margin-bottom:6px}fieldset{padding:0;border:0;margin:16px 0}legend{font-weight:750}label{display:block;margin:10px 0 4px;font-weight:650}input,select,button,textarea{font:inherit;border-radius:8px;padding:9px 10px}input,select,textarea{width:100%;min-width:0;border:1px solid #819c90;color:inherit;background:#fff}button{background:#1b604d;color:white;border:1px solid #1b604d;margin-top:10px;cursor:pointer}button.secondary{background:#e8f4ed;color:#174734;border-color:#a4c6b5}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ce7941;outline-offset:2px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sub{color:#48645c;font-size:.9rem}.item{border-top:1px solid #d4e3da;padding:12px 0;overflow-wrap:anywhere}.pill{background:#e2f0e7;border-radius:100px;padding:3px 9px;display:inline-block;font-size:.85rem}output{display:block;margin-top:8px}.steps{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.steps li{padding:4px 10px;border:1px solid #a5c6ba;border-radius:30px}a{color:#16654d}@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:16px}}[hidden]{display:none!important}
+</style>
+<header><a href="./">← 企業向け AI業務効率化</a><div class="brand"><svg viewBox="0 0 32 32" role="img" aria-label="歯と承認マーク"><path d="M16 6c-6-4-12 0-11 7 0 5 4 13 7 13 2 0 1-7 4-7s2 7 4 7c3 0 7-8 7-13 1-7-5-11-11-7Z" fill="none" stroke="#215e4d" stroke-width="2"/><path d="m12 12 3 3 6-6" fill="none" stroke="#215e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>歯科予約デスク</div><h1>来院のご希望から、<br>予約確定のご連絡まで。</h1><p>患者さんの申請、院長の承認、受付担当の確認をひとつの流れに。</p><ol class="steps"><li>患者が申請</li><li>院長が承認</li><li>受付が連絡</li></ol></header>
+<main><p class="notice"><strong>歯科医院向け 操作デモ</strong>　架空の氏名・連絡先だけをお使いください。画面内で通知を再現します。入力内容はページを閉じると消えます。</p>
+<div class="grid"><section aria-labelledby="patient"><h2 id="patient">患者さんの画面</h2><form id="request">
+<label for="kind">ご利用区分</label><select id="kind" required><option value="">選択してください</option><option value="new">新規の方</option><option value="existing">通院したことがある方</option></select>
+<div id="known" hidden><p class="sub">デモ患者に切り替えると、サンプルの氏名とメールアドレスが入力されます。</p><button type="button" class="secondary" id="signin">デモ患者としてログイン</button><output id="signed" aria-live="polite"></output></div>
+<div id="fields" hidden><label for="purpose">ご希望</label><select id="purpose" required><option>来院の予約</option><option>事前のご相談</option></select>
+<div class="row"><div><label for="day">希望日</label><input id="day" required type="date"></div><div><label for="time">希望時間</label><select id="time" required><option value="">選択してください</option></select></div></div>
+<fieldset id="intake"><legend>事前問診（5項目）</legend>
+<label for="reason">1. ご相談内容</label><select id="reason"><option>歯やお口の気になること</option><option>定期検診・クリーニング</option><option>治療についての相談</option><option>その他</option></select>
+<label for="since">2. いつ頃から気になりますか</label><select id="since"><option>該当なし／わからない</option><option>今日</option><option>数日前</option><option>1週間以上前</option></select>
+<label for="pain">3. 痛みはありますか</label><select id="pain"><option>回答を控える</option><option>なし</option><option>あり</option></select>
+<label for="meds">4. 服用中のお薬はありますか</label><select id="meds"><option>当日伝える</option><option>なし</option><option>あり</option></select>
+<label for="allergy">5. アレルギーはありますか</label><select id="allergy"><option>当日伝える</option><option>なし</option><option>あり</option></select>
+</fieldset>
+<label for="name">お名前</label><input id="name" required maxlength="60" placeholder="例：山田 サンプル">
+<label for="email">連絡先メール</label><input id="email" required type="email" maxlength="160" placeholder="例：patient@example.com">
+<button id="submit">仮予約を申請する</button></div><output id="receipt" aria-live="polite"></output>
+</form></section>
+<section aria-labelledby="clinic"><h2 id="clinic">医院の管理画面</h2><p class="sub">院長・受付担当の切り替えを体験できます。</p><label for="role">操作する役割</label><select id="role"><option value="director">院長</option><option value="staff">受付担当</option></select>
+<h3>通知</h3><div id="notifications" aria-live="polite"><span class="sub">新着通知はありません。</span></div>
+<h3>予約スケジュール</h3><div id="schedule" aria-live="polite"><span class="sub">申請が届くとここに表示されます。</span></div></section></div></main>
+<script>
+const el = id => document.getElementById(id);
+const state = { entries: [], notifications: [] };
+const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
+el('day').min = localDate.format(new Date());
+for(let minutes = 600; minutes <= 1140; minutes += 30){
+  const value = String(Math.floor(minutes / 60)).padStart(2,'0') + ':' + String(minutes % 60).padStart(2,'0');
+  el('time').add(new Option(value,value));
+}
+function sync(){
+  const kind = el('kind').value;
+  el('known').hidden = kind !== 'existing';
+  el('fields').hidden = !kind;
+  el('intake').hidden = kind !== 'new';
+}
+el('kind').addEventListener('change',() => {
+  el('name').value = '';
+  el('email').value = '';
+  el('signed').textContent = '';
+  sync();
+});
+el('signin').addEventListener('click',() => {
+  el('name').value = '山田 サンプル';
+  el('email').value = 'patient@example.com';
+  el('signed').textContent = 'デモ患者の情報を入力しました。';
+});
+function addText(parent,tag,text,style){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if(style) node.className = style;
+  parent.append(node);
+}
+function render(){
+  const notices = el('notifications');
+  const schedule = el('schedule');
+  notices.replaceChildren();
+  schedule.replaceChildren();
+  if(!state.notifications.length) addText(notices,'span','新着通知はありません。','sub');
+  for(const notice of state.notifications) addText(notices,'div',notice,'sub');
+  if(!state.entries.length) addText(schedule,'span','申請が届くとここに表示されます。','sub');
+  for(const entry of [...state.entries].sort((a,b) => a.slot.localeCompare(b.slot))){
+    const card = document.createElement('article');
+    card.className = 'item';
+    addText(card,'strong',entry.slot + '　' + entry.name);
+    addText(card,'div',entry.purpose + ' ／ ' + entry.email,'sub');
+    addText(card,'span',entry.status,'pill');
+    if(entry.intake.length){
+      const more = document.createElement('details');
+      addText(more,'summary','事前問診を見る');
+      const titles=['ご相談内容','気になり始めた時期','痛み','服用中のお薬','アレルギー'];
+      entry.intake.forEach((answer,index) => addText(more,'div',titles[index] + '　' + answer,'sub'));
+      card.append(more);
+    }
+    if(entry.status === '承認待ち' && el('role').value === 'director'){
+      const approve = document.createElement('button');
+      approve.textContent = '承認する';
+      approve.addEventListener('click',() => {
+        entry.status = '承認済み・連絡待ち';
+        state.notifications.unshift('受付担当へ　' + entry.slot + ' の予約が承認されました。');
+        render();
+      });
+      card.append(document.createElement('br'),approve);
+    }
+    if(entry.status === '承認済み・連絡待ち' && el('role').value === 'staff'){
+      const method = document.createElement('select');
+      method.setAttribute('aria-label',entry.slot + ' の連絡方法');
+      method.add(new Option('メール通知をシミュレート','メール'));
+      method.add(new Option('電話で連絡したと記録','電話'));
+      const contact = document.createElement('button');
+      contact.textContent = '連絡済みとして記録';
+      contact.addEventListener('click',() => {
+        entry.status = '確定・連絡済み';
+        entry.method = method.value;
+        state.notifications.unshift('連絡記録　' + entry.slot + ' ／ ' + method.value + '（デモ）');
+        render();
+      });
+      card.append(document.createElement('br'),method,contact);
+    }
+    if(entry.method) addText(card,'div','連絡方法　' + entry.method + '（デモ）','sub');
+    schedule.append(card);
+  }
+}
+el('role').addEventListener('change',render);
+el('request').addEventListener('submit',event => {
+  event.preventDefault();
+  const day = el('day').value;
+  const time = el('time').value;
+  const slot = day + ' ' + time;
+  const name = el('name').value.trim();
+  if(!name){ el('receipt').textContent = 'お名前を入力してください。'; el('name').focus(); return; }
+  if(new Date(day + 'T' + time + ':00+09:00') <= new Date()){ el('receipt').textContent = '現在より後の日時を選んでください。'; return; }
+  if(state.entries.some(entry => entry.slot === slot)){ el('receipt').textContent = 'この時間は仮予約済みです。別の時間を選んでください。'; return; }
+  const intake = el('kind').value === 'new' ? ['reason','since','pain','meds','allergy'].map(id => el(id).value) : [];
+  state.entries.push({slot,name,email:el('email').value.trim(),purpose:el('purpose').value,status:'承認待ち',intake});
+  state.notifications.unshift('医院へ　' + slot + ' の仮予約申請が届きました。');
+  el('request').reset();
+  el('signed').textContent = '';
+  sync();
+  el('receipt').textContent = slot + ' の仮予約を受け付けました。医院からの確定連絡をお待ちください。';
+  render();
+});
+sync();
+</script></html>
