@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お席予約デスク | アップメンテナンス</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf3;color:#443729;font:16px/1.6 system-ui,sans-serif}header{background:linear-gradient(120deg,#ffe9d4,#fff6de 65%,#e9f2dc);border-radius:0 0 46px 46px;padding:30px max(20px,calc((100% - 1050px)/2)) 42px}a{color:#77432f}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.18;margin:10px 0}h2,h3{margin:8px 0}.brand{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:750}.brand svg{width:38px;height:38px;background:#fffcf5;border-radius:12px;padding:7px}main{max-width:1090px;padding:22px 20px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}section{background:#fffefa;border:1px solid #eadcca;border-radius:28px;padding:22px}label{display:block;margin:12px 0 4px;font-weight:650}input,select,button{font:inherit;border-radius:13px;padding:8px 10px;min-height:43px}input,select{width:100%;border:1px solid #ac9984;background:#fff;color:inherit}button{cursor:pointer;border:1px solid #9a462b;background:#9a462b;color:#fff}.action{margin-top:14px;border-radius:99px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phone{max-width:420px;margin:auto;background:#48392f;border-radius:38px;padding:9px;box-shadow:0 8px 22px #49332631}.screen{border-radius:29px;background:#fffbf1;padding:13px}.camera{width:51px;height:6px;margin:4px auto 12px;background:#48392f;border-radius:20px}.bubble,.notice{background:#f8e9ce;border-radius:15px;padding:10px 12px}.bubble{position:relative;font-size:.89rem;margin:16px 0 10px}.bubble:before{content:"";position:absolute;top:-5px;left:19px;background:inherit;width:11px;height:11px;transform:rotate(45deg)}.event{background:#fff0dd;margin:5px 0;border-radius:10px;padding:6px 9px}.month{display:flex;justify-content:space-between;align-items:center}.month button{padding:3px 8px;background:#f9e8d2;color:#643924;border-color:#d6bb9c}.cal{width:100%;table-layout:fixed;text-align:center;border-spacing:2px}.cal button{width:100%;background:#fffefa;color:#4d3c31;border:1px solid #e6d9cb;font-size:.83rem;padding:2px;min-height:41px}.cal button[aria-pressed=true]{outline:2px solid #ac5535;outline-offset:-2px}.markers{line-height:1;min-height:7px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin:1px 2px;background:var(--ink)}.pending{--ink:#a44028;--bg:#ffe5da}.confirmed{--ink:#306245;--bg:#e3f0dd}.chip{border-radius:30px;padding:2px 8px;background:var(--bg);color:var(--ink);font-size:.82rem}.record{border-inline-start:4px solid var(--ink);padding:8px;margin:6px 0;background:var(--bg);border-radius:10px}output{display:block;margin-top:8px}#notices{max-height:155px;overflow:auto}.muted{font-size:.87rem}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding-inline:13px}section{padding:15px}}@media(max-width:375px){.pair{grid-template-columns:1fr}}
+</style>
+<header><a href="/ai/">← AI業務効率化</a><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#97462d" stroke-width="2"/><path d="m9 14 3 3 7-7" fill="none" stroke="#97462d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>お席予約デスク</div><h1>お席の予約、スマホでかんたん。</h1><p>来店希望を受け付け、予約の確認から確定までをお店の画面で。</p></header>
+<main><p class="notice">飲食店向け操作デモです。架空のお名前を使ってお試しください。入力は画面内で処理され、通知や予約の送信は行われません。</p><div class="grid">
+<section><h2>お客さまの画面</h2><form id="request"><div class="pair"><div><label for="day">ご来店日</label><input id="day" type="date" required></div><div><label for="time">ご来店時間</label><select id="time" required><option value="">選択してください</option></select></div></div>
+<div class="pair"><div><label for="party">人数</label><select id="party" required></select></div><div><label for="seat">お席の希望</label><select id="seat"><option>おまかせ</option><option>テーブル</option><option>カウンター</option></select></div></div>
+<label for="name">お名前</label><input id="name" required maxlength="60" placeholder="例：山田 サンプル"><button class="action">仮予約を申し込む</button><output id="receipt" aria-live="polite"></output></form></section>
+<section><h2>お店の管理画面</h2><div class="phone"><div class="screen"><div class="camera" aria-hidden="true"></div><h3>新着通知</h3><p class="bubble">申請が届いたら、日時と人数を確認。日付をタップして「予約を確定」を押します。</p><div id="notices" aria-live="polite"></div>
+<h3>予約カレンダー</h3><div class="month"><button id="prev">前月</button><strong id="month"></strong><button id="next">翌月</button></div><table class="cal" aria-labelledby="month"><thead><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr></thead><tbody id="cal"></tbody></table>
+<div><span class="chip pending">仮予約</span> <span class="chip confirmed">確定済み</span></div><h3 id="detail"></h3><div id="records" aria-live="polite"></div></div></div></section>
+</div></main>
+<script>
+const el=id=>document.getElementById(id);
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let selected=today, viewing=today.slice(0,7);
+const records=[], notices=[];
+const labels={pending:'仮予約',confirmed:'確定済み'};
+const pad=n=>String(n).padStart(2,'0');
+function add(parent,tag,text,css){const e=document.createElement(tag);e.textContent=text;if(css)e.className=css;parent.append(e);return e}
+el('day').min=today;
+for(let t=660;t<=1200;t+=30){const v=pad(Math.floor(t/60))+':'+pad(t%60);el('time').add(new Option(v,v))}
+for(let n=1;n<=8;n++)el('party').add(new Option(n+'名',n));
+function monthStep(offset){const [y,m]=viewing.split('-').map(Number);const next=new Date(Date.UTC(y,m-1+offset,1));viewing=next.getUTCFullYear()+'-'+pad(next.getUTCMonth()+1);selected=viewing+'-01';render()}
+el('prev').onclick=()=>monthStep(-1);el('next').onclick=()=>monthStep(1);
+function render(){
+ const [year,month]=viewing.split('-').map(Number), first=new Date(Date.UTC(year,month-1,1)).getUTCDay(), end=new Date(Date.UTC(year,month,0)).getUTCDate();
+ el('month').textContent=year+'年'+month+'月';el('cal').replaceChildren();
+ for(let i=0;i<first+end;i+=7){const row=el('cal').insertRow();for(let d=0;d<7;d++){const cell=row.insertCell(), n=i+d-first+1;if(n<1||n>end)continue;const key=viewing+'-'+pad(n), dayRecords=records.filter(r=>r.day===key), button=add(cell,'button',n);button.setAttribute('aria-pressed',key===selected);button.setAttribute('aria-label',key+' 予約'+dayRecords.length+'件 '+Object.keys(labels).filter(s=>dayRecords.some(r=>r.status===s)).map(s=>labels[s]).join('・'));const marks=add(button,'div','','markers');marks.setAttribute('aria-hidden','true');for(const s of Object.keys(labels))if(dayRecords.some(r=>r.status===s))add(marks,'i','','dot '+s);button.onclick=()=>{selected=key;render();el('cal').querySelector('[aria-pressed="true"]')?.focus()}}}
+ el('detail').textContent=selected.slice(5).replace('-','月')+'日の予約';
+ el('records').replaceChildren();const visible=records.filter(r=>r.day===selected).sort((a,b)=>a.time.localeCompare(b.time));
+ if(!visible.length)add(el('records'),'p','この日の予約はありません。','muted');
+ for(const r of visible){const card=add(el('records'),'article','','record '+r.status);add(card,'strong',r.time+'　'+r.party+'名 ／ '+r.seat);add(card,'div',r.name+' 様');add(card,'span',labels[r.status],'chip '+r.status);
+ if(r.status==='pending'){const line=add(card,'div','');const button=add(line,'button','予約を確定','action');button.onclick=()=>{r.status='confirmed';notices.unshift(r.day+' '+r.time+' の'+r.party+'名の予約を確定しました。');render()}}}
+ el('notices').replaceChildren();if(!notices.length)add(el('notices'),'p','新着通知はありません。','muted');for(const n of notices)add(el('notices'),'div',n,'event');
+}
+el('request').onsubmit=e=>{e.preventDefault();const day=el('day').value,time=el('time').value,name=el('name').value.trim(),party=el('party').value,seat=el('seat').value;
+ if(!name){el('receipt').textContent='お名前を入力してください。';return}
+ if(new Date(day+'T'+time+':00+09:00')<=new Date()){el('receipt').textContent='現在より後の日時を選んでください。';return}
+ records.push({day,time,name,party,seat,status:'pending'});notices.unshift(day+' '+time+' に'+party+'名の仮予約が入りました。');viewing=day.slice(0,7);selected=day;
+ el('receipt').textContent='仮予約を受け付けました。お店での確認をお待ちください。';el('request').reset();render()};
+render();
+</script></html>
