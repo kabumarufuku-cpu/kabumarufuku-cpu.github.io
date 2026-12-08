@@ -49,6 +49,18 @@ button.secondary:hover:not(:disabled){background:#d8eee0}
 .caltable small{display:block;font-size:.69rem}
 #day-title{margin-bottom:4px}
 @media(max-width:380px){.phone-screen{padding:10px}.phone{padding:7px}.caltable{border-spacing:1px}.monthbar button{padding-inline:6px}}
+
+.status-pending{--state-bg:#ffe4db;--state-ink:#8f3423;--state-accent:#c45137}
+.status-approved{--state-bg:#fff0bb;--state-ink:#644a08;--state-accent:#a9780a}
+.status-contacted{--state-bg:#dff1e4;--state-ink:#245842;--state-accent:#39805f}
+.pill[class*="status-"]{background:var(--state-bg);color:var(--state-ink)}
+.item[class*="status-"]{border-inline-start:4px solid var(--state-accent)}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.legend .pill{font-size:.72rem;margin:0}
+.caltable .markers{display:flex;justify-content:center;gap:2px;margin-top:2px}
+.markers i{width:6px;height:6px;border-radius:50%;background:var(--state-accent)}
+.caltable button[aria-pressed=true] .markers i{outline:1px solid white;outline-offset:0}
+.mail-preview{margin-top:10px;background:#fff7e3;border:1px solid #ebd9a4;border-radius:14px;padding:12px}
+.mail-preview h4{margin:0 0 6px}.mail-preview pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.mail-preview p{margin:4px 0}
 </style>
 <header><a href="./">← 企業向け AI業務効率化</a><div class="brand"><svg viewBox="0 0 32 32" role="img" aria-label="歯と承認マーク"><path d="M16 6c-6-4-12 0-11 7 0 5 4 13 7 13 2 0 1-7 4-7s2 7 4 7c3 0 7-8 7-13 1-7-5-11-11-7Z" fill="none" stroke="#215e4d" stroke-width="2"/><path d="m12 12 3 3 6-6" fill="none" stroke="#215e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>歯科予約デスク</div><h1>歯医者さんの予約を、<br>もっと気軽に。</h1><p>ご希望の日時をお知らせください。医院で確認し、予約が確定したら受付からご連絡します。</p><ol class="steps"><li>患者が申請</li><li>院長が承認</li><li>受付が連絡</li></ol></header>
 <main><p class="notice"><strong>歯科医院向け 操作デモ</strong>　架空の氏名・連絡先だけをお使いください。画面内で通知を再現します。入力内容はページを閉じると消えます。</p>
@@ -76,11 +88,16 @@ button.secondary:hover:not(:disabled){background:#d8eee0}
 <h3>予約カレンダー</h3><p class="bubble">日付をタップすると、その日の予約と承認状況が下に表示されます。申請が入った日には件数が付きます。</p>
 <div class="monthbar"><button type="button" class="secondary" id="previous">前月</button><strong id="month" aria-live="polite"></strong><button type="button" class="secondary" id="next">翌月</button></div>
 <table class="caltable" aria-labelledby="month"><thead><tr><th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th></tr></thead><tbody id="calendar"></tbody></table>
-<h3 id="day-title"></h3><div id="schedule" aria-live="polite"></div>
+<div class="legend" aria-label="予約状態の凡例"><span class="pill status-pending">仮予約</span><span class="pill status-approved">承認済み</span><span class="pill status-contacted">連絡済み</span></div><h3 id="day-title"></h3><div id="schedule" aria-live="polite"></div>
 </div></div></section></div></main>
 <script>
 const el = id => document.getElementById(id);
-const state = { entries: [], notifications: [] };
+const state = { entries: [], notifications: [], preview: null };
+const states = {
+  '承認待ち': {style:'status-pending',label:'仮予約'},
+  '承認済み・連絡待ち': {style:'status-approved',label:'承認済み'},
+  '確定・連絡済み': {style:'status-contacted',label:'連絡済み'}
+};
 const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
 const today = localDate.format(new Date());
 el('day').min = today;
@@ -108,7 +125,8 @@ function renderCalendar(){
   const counts = new Map();
   for(const entry of state.entries){
     const day = entry.slot.slice(0,10);
-    counts.set(day,(counts.get(day) || 0) + 1);
+    if(!counts.has(day)) counts.set(day,[]);
+    counts.get(day).push(entry.status);
   }
   for(let start=0;start<first+days;start+=7){
     const row = calendar.insertRow();
@@ -117,15 +135,27 @@ function renderCalendar(){
       const day = start+col-first+1;
       if(day<1 || day>days) continue;
       const key = dateKey(year,monthNumber,day);
-      const count = counts.get(key) || 0;
+      const statuses = counts.get(key) || [];
+      const count = statuses.length;
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = day;
       button.setAttribute('aria-pressed',String(key===selectedDay));
-      button.setAttribute('aria-label',key + '、予約' + count + '件');
+      const breakdown = Object.entries(states).map(([status,detail]) => {
+        const total = statuses.filter(value => value === status).length;
+        return total ? detail.label + total + '件' : '';
+      }).filter(Boolean);
+      button.setAttribute('aria-label',[key,'予約' + count + '件',...breakdown].join('、'));
       if(count){
         button.className = 'has-bookings';
         addText(button,'small',count + '件');
+        const markers = document.createElement('span');
+        markers.className = 'markers';
+        markers.setAttribute('aria-hidden','true');
+        for(const [status,detail] of Object.entries(states)){
+          if(statuses.includes(status)) addText(markers,'i','',detail.style);
+        }
+        button.append(markers);
       }
       button.addEventListener('click',() => {
         selectedDay = key;
@@ -182,10 +212,10 @@ function render(){
   if(!entries.length) addText(schedule,'span','この日の予約はありません。','sub');
   for(const entry of entries){
     const card = document.createElement('article');
-    card.className = 'item';
+    card.className = 'item ' + states[entry.status].style;
     addText(card,'strong',entry.slot + '　' + entry.name);
     addText(card,'div',entry.purpose + ' ／ ' + entry.email,'sub');
-    addText(card,'span',entry.status,'pill');
+    addText(card,'span',entry.status,'pill ' + states[entry.status].style);
     if(entry.intake.length){
       const more = document.createElement('details');
       addText(more,'summary','事前問診を見る');
@@ -206,23 +236,79 @@ function render(){
     if(entry.status === '承認済み・連絡待ち' && el('role').value === 'staff'){
       const method = document.createElement('select');
       method.setAttribute('aria-label',entry.slot + ' の連絡方法');
-      method.add(new Option('メール通知をシミュレート','メール'));
+      method.add(new Option('メールで通知したと記録','メール'));
+      method.add(new Option('メールで自動通知','自動メール'));
       method.add(new Option('電話で連絡したと記録','電話'));
+      if(state.preview === entry) method.value = '自動メール';
       const contact = document.createElement('button');
-      contact.textContent = '連絡済みとして記録';
+      contact.textContent = state.preview === entry ? '送信' : '連絡済みとして記録';
+      method.addEventListener('change',() => {
+        if(state.preview === entry){
+          state.preview = null;
+          card.querySelector('.mail-preview')?.remove();
+        }
+        contact.textContent = method.value === '自動メール' ? '送信' : '連絡済みとして記録';
+      });
       contact.addEventListener('click',() => {
-        entry.status = '確定・連絡済み';
-        entry.method = method.value;
-        state.notifications.unshift('連絡記録　' + entry.slot + ' ／ ' + method.value + '（デモ）');
+        if(method.value !== '自動メール'){
+          finishContact(entry,method.value);
+          return;
+        }
+        state.preview = entry;
         render();
+        el('mail-preview-title').focus();
       });
       card.append(document.createElement('br'),method,contact);
+      if(state.preview === entry){
+        const preview = document.createElement('div');
+        preview.className = 'mail-preview';
+        const title = document.createElement('h4');
+        title.id = 'mail-preview-title';
+        title.tabIndex = -1;
+        title.textContent = '送信するメールのプレビュー';
+        preview.append(title);
+        addText(preview,'p','宛先　' + entry.email);
+        addText(preview,'p','件名　【歯科予約デスク】ご予約確定のお知らせ');
+        const [date,time] = entry.slot.split(' ');
+        const [year,monthNumber,day] = date.split('-').map(Number);
+        addText(preview,'pre',[
+          entry.name + ' 様','',
+          'ご予約が確定しました。下記の内容をご確認ください。','',
+          '日時　' + year + '年' + monthNumber + '月' + day + '日 ' + time,
+          '内容　' + entry.purpose,'',
+          '変更やキャンセルをご希望の場合は、医院の受付までご連絡ください。',
+          '歯科医院 受付（デモ）'
+        ].join('\n'));
+        addText(preview,'p','デモ用のプレビューです。実際のメールは送信されません。','sub');
+        const done = document.createElement('button');
+        done.textContent = '送信済みにする（デモ）';
+        done.addEventListener('click',() => finishContact(entry,'自動メール'));
+        const cancel = document.createElement('button');
+        cancel.className = 'secondary';
+        cancel.textContent = '閉じる';
+        cancel.addEventListener('click',() => {
+          state.preview = null;
+          render();
+        });
+        preview.append(done,cancel);
+        card.append(preview);
+      }
     }
     if(entry.method) addText(card,'div','連絡方法　' + entry.method + '（デモ）','sub');
     schedule.append(card);
   }
 }
-el('role').addEventListener('change',render);
+function finishContact(entry,method){
+  entry.status = '確定・連絡済み';
+  entry.method = method;
+  state.preview = null;
+  state.notifications.unshift('連絡記録　' + entry.slot + ' ／ ' + method + '（デモ）');
+  render();
+}
+el('role').addEventListener('change',() => {
+  state.preview = null;
+  render();
+});
 el('request').addEventListener('submit',event => {
   event.preventDefault();
   const day = el('day').value;
