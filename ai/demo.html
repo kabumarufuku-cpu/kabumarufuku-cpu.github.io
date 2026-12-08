@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企業向け AI業務効率化デモ | アップメンテナンス</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152a3b;background:#eef4f5;line-height:1.65}*{box-sizing:border-box}body{margin:0}header{background:#11263a;color:#e9f5f4;padding:25px 5vw 44px}header a{color:#9fecd5}header div,main{max-width:1080px;margin:auto}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.25;margin:.65em 0 .25em;letter-spacing:-.04em}header p{margin-bottom:0;color:#c7dce3}main{padding:30px 20px 60px}.grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}section{background:white;border:1px solid #d3e1e3;border-radius:16px;padding:22px;box-shadow:0 7px 28px #19324b0b}h2{margin:0 0 12px;font-size:1.27rem}label{display:block;font-weight:650;margin:10px 0 5px}input,select,button{font:inherit;border-radius:7px;padding:9px 11px}input,select{border:1px solid #8299a2;max-width:100%;width:100%;background:white;color:inherit}button{cursor:pointer;background:#125d51;color:white;border:1px solid #125d51;margin:8px 4px 0 0}button.secondary{background:#e1f4ee;color:#104338;border-color:#a5d8c9}button:disabled{opacity:.58;cursor:default}output{display:block;min-height:2.6em;background:#f0f6f7;border-radius:8px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}ul{padding-left:20px;margin-bottom:8px}li{margin-bottom:6px}.muted{color:#49616e;font-size:.9rem}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc815d;outline-offset:3px}@media(max-width:720px){.grid{grid-template-columns:1fr}section{padding:17px}}
+</style>
+<header><div><a href="./">← 企業向け AI業務効率化サービス</a><h1>AI業務効率化を体験</h1><p>架空の会社の問い合わせを処理して、商談準備まで試せます。</p></div></header>
+<main><p class="muted">サンプルデータで動く体験版です。入力はこのページ内で処理され、再読み込みで初期状態に戻ります。</p>
+<div class="grid">
+<section><h2>問い合わせ対応</h2><label for="question">お客様の質問</label><input id="question" maxlength="160" value="導入までどれくらいかかりますか？"><button id="answer">回答を表示</button><output id="reply" aria-live="polite">料金や導入期間の質問を試せます。</output><button id="handoff" class="secondary" disabled>担当者フォローに追加</button></section>
+<section><h2>顧客管理</h2><label for="stage">青葉商事のステータス</label><select id="stage"><option>新規</option><option>返信待ち</option><option>商談予定</option><option>提案済み</option></select><ul id="leads" aria-live="polite"><li>青葉商事 — 新規</li></ul></section>
+<section><h2>営業資料の下書き</h2><label for="need">提案テーマ</label><select id="need"><option>問い合わせ対応</option><option>営業資料の作成</option><option>顧客管理</option><option>予約受付</option></select><button id="write">提案の下書きを作る</button><output id="proposal" aria-live="polite">青葉商事向けの提案をプレビューできます。</output></section>
+<section><h2>予約受付</h2><label for="slot">デモの相談枠</label><select id="slot"><option value="">枠を選択</option><option>サンプル枠A　10:00–10:30</option><option>サンプル枠B　14:00–14:30</option><option>サンプル枠C　16:00–16:30</option></select><button id="book">デモ予約を確定</button><output id="booking" aria-live="polite">ここでの操作は実際の予約に反映されません。</output></section>
+</div></main>
+<script>
+const get = id => document.getElementById(id);
+const faq = [
+  [/料金|費用|価格|いくら/, '基本プランの目安は導入10万円、月額3万円（税別）からです。業務範囲に応じて個別にお見積もりします。'],
+  [/期間|日数|どれくらい|何週間/, 'まず対象業務と既存ツールを確認します。導入期間は整理した要件に沿ってご案内します。'],
+  [/予約|相談/, 'この画面ではサンプルの予約枠を試せます。実際のご相談は企業向けサービスページの窓口をご利用ください。']
+];
+const descriptions = {
+  '問い合わせ対応':'よくある質問を整理し、定型回答と担当者への引き継ぎを設定します。',
+  '営業資料の作成':'既存の提案書を基に、顧客ごとの下書きを作成できるようにします。',
+  '顧客管理':'案件の履歴、ステータス、次の対応を一つの画面で管理します。',
+  '予約受付':'空き枠の提示と受付の流れを整え、日程調整の往復を減らします。'
+};
+const routed = new Set();
+let pending = '';
+let booking = '';
+function showLead(){
+  get('leads').firstElementChild.textContent = '青葉商事 — ' + get('stage').value + (booking ? '／' + booking : '');
+}
+get('question').addEventListener('input', () => { pending = ''; get('handoff').disabled = true; });
+get('answer').addEventListener('click', () => {
+  const question = get('question').value.trim();
+  const match = faq.find(([pattern]) => pattern.test(question));
+  pending = question && !match ? question : '';
+  get('reply').textContent = match?.[1] || (pending ? '確認が必要です。担当者フォローに引き継げます。' : '質問を入力してください。');
+  get('handoff').disabled = !pending || routed.has(pending);
+});
+get('handoff').addEventListener('click', () => {
+  if (!pending || routed.has(pending)) return;
+  const item = document.createElement('li');
+  item.textContent = '要フォロー — ' + pending;
+  get('leads').append(item);
+  routed.add(pending);
+  get('reply').textContent = '顧客管理にフォロー項目を追加しました。';
+  get('handoff').disabled = true;
+});
+get('stage').addEventListener('change', showLead);
+get('write').addEventListener('click', () => {
+  const need = get('need').value;
+  get('proposal').textContent = '青葉商事 ご担当者さま\n件名　' + need + 'の効率化について\n\n' + descriptions[need] + '\nまずは現状の手順と既存ツールを伺い、小さく試せる範囲をご提案します。';
+});
+get('book').addEventListener('click', () => {
+  const slot = get('slot').value;
+  if (!slot) { get('booking').textContent = 'サンプル枠を選んでください。'; return; }
+  booking = slot;
+  get('stage').value = '商談予定';
+  showLead();
+  get('booking').textContent = booking + ' でデモ予約を確定しました。顧客管理にも反映しました。';
+});
+</script>
+</html>
