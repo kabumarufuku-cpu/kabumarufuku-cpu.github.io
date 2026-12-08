@@ -30,6 +30,25 @@ button.secondary:hover:not(:disabled){background:#d8eee0}
 #notifications>*{display:block;margin-top:5px}
 @media(max-width:760px){header{border-radius:0 0 34px 34px;padding-bottom:34px}section{padding:18px;border-radius:23px}main{padding-inline:15px}.notice{padding:11px 13px}}
 @media(max-width:350px){.row{grid-template-columns:1fr;gap:0}}
+
+.phone{max-width:445px;margin:0 auto;background:#294e44;border:2px solid #244339;border-radius:38px;padding:10px;box-shadow:0 10px 22px #274d3b27}
+.phone-screen{background:#f8fcf7;border-radius:28px;padding:15px;min-width:0}
+.phone-camera{width:56px;height:7px;border-radius:20px;background:#294e44;margin:0 auto 15px}
+.bubble{position:relative;background:#e3f2e8;border-radius:16px;padding:10px 12px;margin:5px 0 14px;color:#335447;font-size:.89rem}
+.bubble::before{content:"";position:absolute;top:-6px;left:20px;width:13px;height:13px;background:inherit;transform:rotate(45deg)}
+#notifications{max-height:165px;overflow:auto}
+#notifications>div{background:#fff4dc;border-radius:12px;padding:8px 10px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:7px 0}
+.monthbar button{padding:4px 9px;margin:0;font-size:.82rem}
+.caltable{width:100%;table-layout:fixed;border-spacing:2px;text-align:center;font-size:.82rem}
+.caltable th{font-weight:650;color:#48645c}
+.caltable td{height:42px;padding:0;vertical-align:top}
+.caltable button{width:100%;min-height:40px;height:100%;margin:0;padding:2px 0;background:#fffefa;color:#294e44;border:1px solid #e0eade;border-radius:8px;box-shadow:none;font-size:inherit;line-height:1.25}
+.caltable button:hover,.caltable button.has-bookings{background:#e1f1e7;border-color:#a7ceba}
+.caltable button[aria-pressed=true]{background:#28745b;border-color:#28745b;color:white}
+.caltable small{display:block;font-size:.69rem}
+#day-title{margin-bottom:4px}
+@media(max-width:380px){.phone-screen{padding:10px}.phone{padding:7px}.caltable{border-spacing:1px}.monthbar button{padding-inline:6px}}
 </style>
 <header><a href="./">← 企業向け AI業務効率化</a><div class="brand"><svg viewBox="0 0 32 32" role="img" aria-label="歯と承認マーク"><path d="M16 6c-6-4-12 0-11 7 0 5 4 13 7 13 2 0 1-7 4-7s2 7 4 7c3 0 7-8 7-13 1-7-5-11-11-7Z" fill="none" stroke="#215e4d" stroke-width="2"/><path d="m12 12 3 3 6-6" fill="none" stroke="#215e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>歯科予約デスク</div><h1>歯医者さんの予約を、<br>もっと気軽に。</h1><p>ご希望の日時をお知らせください。医院で確認し、予約が確定したら受付からご連絡します。</p><ol class="steps"><li>患者が申請</li><li>院長が承認</li><li>受付が連絡</li></ol></header>
 <main><p class="notice"><strong>歯科医院向け 操作デモ</strong>　架空の氏名・連絡先だけをお使いください。画面内で通知を再現します。入力内容はページを閉じると消えます。</p>
@@ -49,14 +68,74 @@ button.secondary:hover:not(:disabled){background:#d8eee0}
 <label for="email">連絡先メール</label><input id="email" required type="email" maxlength="160" placeholder="例：patient@example.com">
 <button id="submit">仮予約を申請する</button></div><output id="receipt" aria-live="polite"></output>
 </form></section>
-<section aria-labelledby="clinic"><h2 id="clinic">医院の管理画面</h2><p class="sub">院長・受付担当の切り替えを体験できます。</p><label for="role">操作する役割</label><select id="role"><option value="director">院長</option><option value="staff">受付担当</option></select>
-<h3>通知</h3><div id="notifications" aria-live="polite"><span class="sub">新着通知はありません。</span></div>
-<h3>予約スケジュール</h3><div id="schedule" aria-live="polite"><span class="sub">申請が届くとここに表示されます。</span></div></section></div></main>
+<section aria-labelledby="clinic"><h2 id="clinic">医院の管理画面</h2>
+<div class="phone"><div class="phone-screen"><div class="phone-camera" aria-hidden="true"></div>
+<label for="role">操作する役割</label><select id="role"><option value="director">院長</option><option value="staff">受付担当</option></select>
+<p class="bubble" id="role-help"></p>
+<h3>通知</h3><div id="notifications" aria-live="polite"></div>
+<h3>予約カレンダー</h3><p class="bubble">日付をタップすると、その日の予約と承認状況が下に表示されます。申請が入った日には件数が付きます。</p>
+<div class="monthbar"><button type="button" class="secondary" id="previous">前月</button><strong id="month" aria-live="polite"></strong><button type="button" class="secondary" id="next">翌月</button></div>
+<table class="caltable" aria-labelledby="month"><thead><tr><th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th></tr></thead><tbody id="calendar"></tbody></table>
+<h3 id="day-title"></h3><div id="schedule" aria-live="polite"></div>
+</div></div></section></div></main>
 <script>
 const el = id => document.getElementById(id);
 const state = { entries: [], notifications: [] };
 const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
-el('day').min = localDate.format(new Date());
+const today = localDate.format(new Date());
+el('day').min = today;
+let selectedDay = today;
+let month = today.slice(0,7);
+function dateKey(year,monthNumber,day){
+  return year + '-' + String(monthNumber).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+}
+function shiftMonth(direction){
+  const [year,monthNumber] = month.split('-').map(Number);
+  const next = new Date(Date.UTC(year,monthNumber - 1 + direction,1));
+  month = dateKey(next.getUTCFullYear(),next.getUTCMonth()+1,1).slice(0,7);
+  selectedDay = month === today.slice(0,7) ? today : month + '-01';
+  render();
+}
+el('previous').addEventListener('click',() => shiftMonth(-1));
+el('next').addEventListener('click',() => shiftMonth(1));
+function renderCalendar(){
+  const [year,monthNumber] = month.split('-').map(Number);
+  const first = new Date(Date.UTC(year,monthNumber-1,1)).getUTCDay();
+  const days = new Date(Date.UTC(year,monthNumber,0)).getUTCDate();
+  const calendar = el('calendar');
+  calendar.replaceChildren();
+  el('month').textContent = year + '年' + monthNumber + '月';
+  const counts = new Map();
+  for(const entry of state.entries){
+    const day = entry.slot.slice(0,10);
+    counts.set(day,(counts.get(day) || 0) + 1);
+  }
+  for(let start=0;start<first+days;start+=7){
+    const row = calendar.insertRow();
+    for(let col=0;col<7;col++){
+      const cell = row.insertCell();
+      const day = start+col-first+1;
+      if(day<1 || day>days) continue;
+      const key = dateKey(year,monthNumber,day);
+      const count = counts.get(key) || 0;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = day;
+      button.setAttribute('aria-pressed',String(key===selectedDay));
+      button.setAttribute('aria-label',key + '、予約' + count + '件');
+      if(count){
+        button.className = 'has-bookings';
+        addText(button,'small',count + '件');
+      }
+      button.addEventListener('click',() => {
+        selectedDay = key;
+        render();
+        el('calendar').querySelector('[aria-pressed="true"]')?.focus();
+      });
+      cell.append(button);
+    }
+  }
+}
 for(let minutes = 600; minutes <= 1140; minutes += 30){
   const value = String(Math.floor(minutes / 60)).padStart(2,'0') + ':' + String(minutes % 60).padStart(2,'0');
   el('time').add(new Option(value,value));
@@ -85,14 +164,23 @@ function addText(parent,tag,text,style){
   parent.append(node);
 }
 function render(){
+  renderCalendar();
+  const isDirector = el('role').value === 'director';
+  el('role-help').textContent = isDirector
+    ? '院長の方へ。通知が届いたら、予約内容をご確認のうえ「承認する」を押してください。'
+    : '受付の方へ。「承認済み・連絡待ち」の予約を開き、患者さんへ連絡したら記録してください。';
+  const [,monthNumber,day] = selectedDay.split('-').map(Number);
+  el('day-title').textContent = monthNumber + '月' + day + '日の予約';
   const notices = el('notifications');
   const schedule = el('schedule');
   notices.replaceChildren();
   schedule.replaceChildren();
   if(!state.notifications.length) addText(notices,'span','新着通知はありません。','sub');
   for(const notice of state.notifications) addText(notices,'div',notice,'sub');
-  if(!state.entries.length) addText(schedule,'span','申請が届くとここに表示されます。','sub');
-  for(const entry of [...state.entries].sort((a,b) => a.slot.localeCompare(b.slot))){
+  const entries = state.entries.filter(entry => entry.slot.startsWith(selectedDay + ' '))
+    .sort((a,b) => a.slot.localeCompare(b.slot));
+  if(!entries.length) addText(schedule,'span','この日の予約はありません。','sub');
+  for(const entry of entries){
     const card = document.createElement('article');
     card.className = 'item';
     addText(card,'strong',entry.slot + '　' + entry.name);
@@ -147,6 +235,8 @@ el('request').addEventListener('submit',event => {
   const intake = el('kind').value === 'new' ? ['reason','since','pain','meds','allergy'].map(id => el(id).value) : [];
   state.entries.push({slot,name,email:el('email').value.trim(),purpose:el('purpose').value,status:'承認待ち',intake});
   state.notifications.unshift('医院へ　' + slot + ' の仮予約申請が届きました。');
+  selectedDay = day;
+  month = day.slice(0,7);
   el('request').reset();
   el('signed').textContent = '';
   sync();
@@ -154,4 +244,5 @@ el('request').addEventListener('submit',event => {
   render();
 });
 sync();
+render();
 </script></html>
