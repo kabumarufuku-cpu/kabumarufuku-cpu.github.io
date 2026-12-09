@@ -43,4 +43,22 @@ el('request').onsubmit=e=>{e.preventDefault();const day=el('day').value,time=el(
  records.push({day,time,name,party,seat,status:'pending'});notices.unshift(day+' '+time+' に'+party+'名の仮予約が入りました。');viewing=day.slice(0,7);selected=day;
  el('receipt').textContent='仮予約を受け付けました。お店での確認をお待ちください。';el('request').reset();render()};
 render();
-</script></html>
+</script><script>
+(function(){const p=n=>String(n).padStart(2,'0');window.cxDay=(off,t)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+(t||'10:00')};})();
+window.CUSTOMER_DEMO={theme:'#8a4526',visitWord:'来店',staff:['店長 森','ホール 小林','ホール 加藤','キッチン 吉田'],customers:[
+{id:'r1',name:'山田 サンプル',kana:'やまだ',tags:['えびアレルギー','記念日利用'],log:[
+ {type:'visit',at:cxDay(-150,'19:00'),text:'2名・カウンター',staff:'ホール 小林'},
+ {type:'visit',at:cxDay(-60,'18:30'),text:'4名・テーブル（ご両親と）',staff:'ホール 加藤'},
+ {type:'memo',at:cxDay(-60,'21:00'),staff:'ホール 加藤',text:'奥さまの誕生日が12月。デザートプレートを喜ばれていた。',pin:true},
+ {type:'visit',at:cxDay(-14,'19:30'),text:'2名・カウンター',staff:'店長 森'},
+ {type:'booking',at:cxDay(3,'18:30'),text:'4名・テーブル希望・誕生日'}]},
+{id:'r2',name:'佐々木 サンプル',kana:'ささき',tags:['車いす利用'],log:[
+ {type:'visit',at:cxDay(-40,'12:00'),text:'3名・入口近くのテーブル',staff:'ホール 小林'},
+ {type:'memo',at:cxDay(-40,'13:30'),staff:'ホール 小林',text:'入口すぐの席を空けておくとスムーズ。',pin:true}]},
+{id:'r3',name:'山口 サンプル',kana:'やまぐち',tags:[],log:[
+ {type:'visit',at:cxDay(-7,'20:00'),text:'1名・カウンター',staff:'キッチン 吉田'},
+ {type:'memo',at:cxDay(-7,'21:10'),staff:'キッチン 吉田',text:'日本酒好き。おすすめを聞かれた。'}]}
+]};
+</script>
+<script src="customers.js"></script>
+</html>

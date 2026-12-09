@@ -56,4 +56,21 @@ el('request').onsubmit=e=>{e.preventDefault();const day=el('day').value,time=el(
  records.push({day,time,name,menu,stylist,duration,status:'pending'});notices.unshift(day+' '+time+' に '+menu+' の仮予約が入りました。');viewing=day.slice(0,7);selected=day;
  el('receipt').textContent='仮予約を受け付けました。受付での確認をお待ちください。';el('request').reset();updateTimes();render()};
 render();
-</script></html>
+</script><script>
+(function(){const p=n=>String(n).padStart(2,'0');window.cxDay=(off,t)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+(t||'10:00')};})();
+window.CUSTOMER_DEMO={theme:'#6b4277',visitWord:'来店',staff:['スタイリスト 高橋','スタイリスト 伊藤','アシスタント 渡辺','受付 斎藤'],customers:[
+{id:'s1',name:'山田 サンプル',kana:'やまだ',tags:['頭皮が敏感'],log:[
+ {type:'visit',at:cxDay(-100,'11:00'),text:'カット＋カラー（ベージュ系 8レベル）',staff:'スタイリスト 高橋'},
+ {type:'visit',at:cxDay(-50,'14:00'),text:'カット＋カラー（同じ配合）',staff:'スタイリスト 高橋'},
+ {type:'memo',at:cxDay(-50,'15:30'),staff:'スタイリスト 高橋',text:'カラー剤は低刺激のものを使用。前髪は眉上が好み。',pin:true},
+ {type:'booking',at:cxDay(6,'14:00'),text:'カット＋カラー・担当 高橋'}]},
+{id:'s2',name:'中島 サンプル',kana:'なかじま',tags:[],log:[
+ {type:'visit',at:cxDay(-30,'10:30'),text:'カット',staff:'スタイリスト 伊藤'},
+ {type:'memo',at:cxDay(-30,'11:20'),staff:'アシスタント 渡辺',text:'シャンプー台の首の角度がつらそう。タオルを多めに。'}]},
+{id:'s3',name:'山崎 サンプル',kana:'やまさき',tags:['初来店'],log:[
+ {type:'visit',at:cxDay(-3,'16:00'),text:'カット＋トリートメント',staff:'スタイリスト 伊藤'},
+ {type:'memo',at:cxDay(-3,'17:00'),staff:'受付 斎藤',text:'Instagramを見て来店。次回はパーマを相談したい。',pin:true}]}
+]};
+</script>
+<script src="customers.js"></script>
+</html>

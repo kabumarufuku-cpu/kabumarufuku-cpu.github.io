@@ -331,4 +331,24 @@ el('request').addEventListener('submit',event => {
 });
 sync();
 render();
-</script></html>
+</script><script>
+(function(){const p=n=>String(n).padStart(2,'0');window.cxDay=(off,t)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+(t||'10:00')};})();
+window.CUSTOMER_DEMO={theme:'#28745b',visitWord:'来院',staff:['受付 佐藤','受付 田中','院長','衛生士 中村'],customers:[
+{id:'d1',name:'山田 サンプル',kana:'やまだ',tags:['ペニシリン系アレルギー'],log:[
+ {type:'visit',at:cxDay(-120,'10:00'),text:'初診・左下奥歯の痛み',staff:'院長'},
+ {type:'visit',at:cxDay(-90,'10:30'),text:'治療（2回目）',staff:'院長'},
+ {type:'visit',at:cxDay(-30,'11:00'),text:'定期検診・クリーニング',staff:'衛生士 中村'},
+ {type:'memo',at:cxDay(-30,'11:40'),staff:'衛生士 中村',text:'右上の歯ぐきに少し腫れ。次回もう一度確認する。',pin:true},
+ {type:'contact',at:cxDay(-2,'15:10'),staff:'受付 佐藤',text:'次回予約の確定メールを送信'},
+ {type:'booking',at:cxDay(5,'10:00'),text:'定期検診'}]},
+{id:'d2',name:'鈴木 サンプル',kana:'すずき',tags:[],log:[
+ {type:'visit',at:cxDay(-200,'16:00'),text:'定期検診',staff:'衛生士 中村'},
+ {type:'visit',at:cxDay(-20,'16:30'),text:'定期検診・クリーニング',staff:'衛生士 中村'},
+ {type:'memo',at:cxDay(-20,'17:00'),staff:'受付 田中',text:'平日夕方しか来られない。電話よりメール希望。'}]},
+{id:'d3',name:'山本 サンプル',kana:'やまもと',tags:['小児・保護者同伴'],log:[
+ {type:'visit',at:cxDay(-10,'15:00'),text:'初診・フッ素塗布',staff:'院長'},
+ {type:'memo',at:cxDay(-10,'15:30'),staff:'受付 佐藤',text:'歯医者が苦手。最初に器具を見せると落ち着いた。',pin:true}]}
+]};
+</script>
+<script src="customers.js"></script>
+</html>
