@@ -77,7 +77,7 @@ footer{{border-top:1px solid #1b2a4114;font-size:13px;color:#51627a}}
 </style>
 </head>
 <body>
-<header><a href="/">アップメンテナンス</a><nav><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">お店のWebコラム</a><a href="/#contact">相談する</a></nav></header>
+<header><a href="/">アップメンテナンス</a><nav><a href="/#sample">見本</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/#price">料金</a><a href="/column/">お店のWebコラム</a><a href="/#contact">相談する</a></nav></header>
 """
 
 FOOT = """<footer><span>© アップメンテナンス(丸福)</span><a href="/">トップ</a><a href="/column/">コラム一覧</a><a href="{line}">公式LINE @201iginr</a></footer>
@@ -189,7 +189,7 @@ def main():
                                          idx_url, ld, "website", inner), encoding="utf-8")
 
     newest = posts[0]["date"] if posts else ""
-    urls = [(BASE + "/", newest), (BASE + "/works/ikiteru-hp/", "2026-12-03"), (idx_url, newest)]
+    urls = [(BASE + "/", newest), (BASE + "/hp/", "2026-12-11"), (BASE + "/lp/", "2026-12-11"), (BASE + "/support/", "2026-12-11"), (BASE + "/ai/", "2026-12-11"), (BASE + "/works/ikiteru-hp/", "2026-12-03"), (idx_url, newest)]
     urls += [(f"{BASE}/column/{p['slug']}/", p["date"]) for p in posts]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]

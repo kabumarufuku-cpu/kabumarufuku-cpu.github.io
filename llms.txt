@@ -11,7 +11,11 @@
 
 ## 主なページ
 
-- [トップページ(サービス・料金・制作実績・よくある質問)](https://kabumarufuku-cpu.github.io/)
+- [トップページ(見本・サービス・料金・よくある質問)](https://kabumarufuku-cpu.github.io/)
+- [ホームページ制作(スタンダードHP・生きてるHP・エモいHP)](https://kabumarufuku-cpu.github.io/hp/)
+- [LP制作(魅せるLPの見本つき)](https://kabumarufuku-cpu.github.io/lp/)
+- [公開後サポート(管理プラン月額3,000円・ブログ投稿代行月15,000円)](https://kabumarufuku-cpu.github.io/support/)
+- [企業向けAI業務効率化サービス](https://kabumarufuku-cpu.github.io/ai/)
 - [エモいHPの見本(夜便喫茶。BGMと看板猫ポロのチャットつき)](https://kabumarufuku-cpu.github.io/works/emo-hp/)
 - [生きてるHPの見本(時間と季節で変わり、AIメイドが接客するホームページ)](https://kabumarufuku-cpu.github.io/works/ikiteru-hp/)
 - [お店のWebコラム一覧](https://kabumarufuku-cpu.github.io/column/)
