@@ -22,6 +22,7 @@
 
 ## コラム
 
+- [お店のホームページ、スマホで見やすい？ スマホ対応のチェックリストと、見やすくする直し方](https://kabumarufuku-cpu.github.io/column/smartphone-friendly-website/)
 - [お店の公式LINE(LINE公式アカウント)の使い方 ― 友だちの増やし方・配信の例文・ホームページとの使い分け](https://kabumarufuku-cpu.github.io/column/line-official-account-tips/)
 - [チラシにQRコードを入れるなら？ お店のチラシとホームページをつなげる作り方](https://kabumarufuku-cpu.github.io/column/flyer-qr-website/)
 - [お店の写真、スマホでどう撮る？ ホームページ・Googleマップに載せる写真の撮り方](https://kabumarufuku-cpu.github.io/column/shop-photo-tips/)
