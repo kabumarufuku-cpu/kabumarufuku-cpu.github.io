@@ -22,6 +22,7 @@
 
 ## コラム
 
+- [お店のホームページの作り方 ― 準備するもの・公開までの流れ・自分で作るか頼むかの選び方](https://kabumarufuku-cpu.github.io/column/how-to-make-shop-website/)
 - [LP(ランディングページ)とは？ ホームページとの違いと、小さなお店での使い方](https://kabumarufuku-cpu.github.io/column/what-is-lp/)
 - [お店のホームページ、スマホで見やすい？ スマホ対応のチェックリストと、見やすくする直し方](https://kabumarufuku-cpu.github.io/column/smartphone-friendly-website/)
 - [お店の公式LINE(LINE公式アカウント)の使い方 ― 友だちの増やし方・配信の例文・ホームページとの使い分け](https://kabumarufuku-cpu.github.io/column/line-official-account-tips/)
