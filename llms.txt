@@ -22,6 +22,7 @@
 
 ## コラム
 
+- [商店街のお店の集客、何から始める？ 通りがかりの人に入ってもらう店先の工夫とネットの使い方](https://kabumarufuku-cpu.github.io/column/shotengai-shop-attract-customers/)
 - [お店のホームページの作り方 ― 準備するもの・公開までの流れ・自分で作るか頼むかの選び方](https://kabumarufuku-cpu.github.io/column/how-to-make-shop-website/)
 - [LP(ランディングページ)とは？ ホームページとの違いと、小さなお店での使い方](https://kabumarufuku-cpu.github.io/column/what-is-lp/)
 - [お店のホームページ、スマホで見やすい？ スマホ対応のチェックリストと、見やすくする直し方](https://kabumarufuku-cpu.github.io/column/smartphone-friendly-website/)
