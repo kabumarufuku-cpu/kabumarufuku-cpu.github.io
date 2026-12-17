@@ -18,6 +18,9 @@
 - [企業向けAI業務効率化サービス](https://kabumarufuku-cpu.github.io/ai/)
 - [エモいHPの見本(夜便喫茶。BGMと看板猫ポロのチャットつき)](https://kabumarufuku-cpu.github.io/works/emo-hp/)
 - [生きてるHPの見本(時間と季節で変わり、AIメイドが接客するホームページ)](https://kabumarufuku-cpu.github.io/works/ikiteru-hp/)
+- [花屋のHPの見本(24種類の花束を色や予算で探せる)](https://kabumarufuku-cpu.github.io/works/hana-to-yohaku/)
+- [飲食店のHPの見本(縦書きのお品書き)](https://kabumarufuku-cpu.github.io/works/hp-restaurant/)
+- [介護タクシーのHPの見本(料金の目安と乗車までの流れ)](https://kabumarufuku-cpu.github.io/works/hp-care-taxi/)
 - [お店のWebコラム一覧](https://kabumarufuku-cpu.github.io/column/)
 
 ## コラム

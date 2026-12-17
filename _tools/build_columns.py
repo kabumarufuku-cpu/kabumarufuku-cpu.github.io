@@ -189,7 +189,7 @@ def main():
                                          idx_url, ld, "website", inner), encoding="utf-8")
 
     newest = posts[0]["date"] if posts else ""
-    urls = [(BASE + "/", newest), (BASE + "/hp/", "2026-12-11"), (BASE + "/lp/", "2026-12-11"), (BASE + "/support/", "2026-12-11"), (BASE + "/ai/", "2026-12-11"), (BASE + "/works/ikiteru-hp/", "2026-12-03"), (idx_url, newest)]
+    urls = [(BASE + "/", newest), (BASE + "/hp/", "2026-12-11"), (BASE + "/lp/", "2026-12-11"), (BASE + "/support/", "2026-12-11"), (BASE + "/ai/", "2026-12-11"), (BASE + "/works/ikiteru-hp/", "2026-12-18"), (idx_url, newest)]
     urls += [(f"{BASE}/column/{p['slug']}/", p["date"]) for p in posts]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]

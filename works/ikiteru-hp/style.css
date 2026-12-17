@@ -1,0 +1,35 @@
+@font-face{font-family:town;src:url(0.woff2)}@font-face{font-family:host;src:url(1.woff2)}
+*{box-sizing:border-box}body{--ink:#193f41;--line:#567372;--sub:#344f52;--page:#fcf5df;background:var(--page);margin:0;color:var(--ink);font:17px/1.95 host,sans-serif}
+[data-season=spring] body{--page:#fff0ea}[data-season=summer] body{--page:#e4f7ef}[data-season=autumn] body{--page:#ffe8c5}[data-season=winter] body{--page:#edf5fc}[data-season=halloween] body{--page:#ffecce;--ink:#442652}[data-season=xmas] body{--page:#f5f5e7;--ink:#194434}[data-season=newyear] body{--page:#fff7ee;--ink:#76332b}
+header,.logo,nav,.btns,.chat-h,#form,.dial{display:flex;align-items:center;gap:10px}header{padding:10px 4%;justify-content:space-between}a,button{color:inherit;cursor:pointer;font:inherit;min-width:46px;min-height:46px;text-underline-offset:5px}a{display:inline-flex;align-items:center}button{background:transparent;border:1px solid;padding:8px 14px}.logo{font:20px town;text-decoration:none}nav{display:none}
+.street{position:relative;background:#192033}#street{width:100%;height:43svh;display:block;object-fit:cover;object-position:58% center}#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.dial{position:absolute;bottom:0;left:0;background:var(--page);gap:0}.dial button{border:none}.dial button[aria-pressed=true],.prev button[aria-pressed=true]{background:var(--ink);color:white}
+.copy,.band,footer{padding:46px 6vw}.copy{padding-top:28px}h1,h2,h3{font:400 28px/1.5 town;letter-spacing:.015em;margin:0 0 .6em;text-wrap:balance}h1{font-size:clamp(45px,5vw,86px);line-height:1.2;margin:24px 0}.status{font-size:16px}.btns{flex-wrap:wrap}.btn{padding:10px 16px;background:#144953;color:white;border:0;text-decoration:none;font-size:16px}.line{background:#136239;color:white}.ghost{background:transparent;color:inherit;border-bottom:1px solid}.maid{display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:5%;min-height:190px}.maid-btn{border:none;padding:0}.akari{width:114px;height:auto;display:block}.bubble{width:min(54vw,330px);font-size:16px}.bubble:empty:before{content:'案内係のあかりです。気軽に話しかけてくださいね。'}
+.band{border-top:1px solid #a09c83}.wrap{max-width:1050px;margin:auto}h3{font-size:24px;margin-top:28px}.prev{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prev button{font:21px town;padding:16px 7px}.prev small,small{font:16px/1.6 host;display:block}.reset{margin-top:24px}.flow{border-left:3px solid;padding-left:24px}.lineband{background:#e0eed9;margin-top:40px;padding:24px}.lineband img{border-radius:50%}footer{background:#113e40;color:white;font-size:16px}.chat{display:none}.chat.on{position:fixed;right:2vw;bottom:2svh;width:min(96vw,450px);height:min(660px,94svh);display:flex;flex-direction:column;z-index:4;background:#fffcf0;box-shadow:0 10px 60px #0005;border:1px solid;padding:14px;font-size:16px}.chat-h button{margin-left:auto}.stamps{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.stamps i{width:15px;height:15px;border:1px solid;border-radius:50%;font:11px host;text-align:center}.stamps i.on{background:#ba4b29;color:white}.log{overflow:auto;flex:1}.msg{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.u{text-align:right;background:#e4efde}.chips{display:flex;overflow:auto;margin:12px 0}.chips button{flex:none}input{min-width:0;flex:1;font:inherit;height:48px}.chat-h small{font-size:16px}dialog{padding:32px}
+@media(min-width:930px){nav{display:flex;gap:2vw}.hero{display:grid;grid-template-columns:57% 43%;align-items:center}#street{height:79svh}.copy{padding:3vw 4vw}.maid{justify-content:end;max-width:1200px;margin:auto}.band{padding-block:8vw}h2{font-size:41px}.lead{max-width:42em}.card{display:grid;grid-template-columns:35% 1fr;align-items:baseline;border-bottom:1px dotted}.prev{grid-template-columns:repeat(4,1fr)}.lineband{display:flex;align-items:center;gap:48px;padding:4vw}}
+.status{display:block;text-wrap:balance}.prev small{text-wrap:balance}.copy p,.card p{text-wrap:pretty}.maid{padding-bottom:18px}.prev .xs{grid-column:span 2}@media(min-width:930px){.prev .xs{grid-column:auto}.flow .card{grid-template-columns:30% 1fr}.copy h1{letter-spacing:.09em}}
+
+/* 季節の原画は変えず、太陽の高さに応じて光の色だけを動かす。 */
+.street{isolation:isolate}
+.street::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .65s;z-index:1}
+#fx{z-index:2}.dial{z-index:3}
+[data-phase=morning] .street::after{background:linear-gradient(120deg,#fff2cd66,transparent 70%);mix-blend-mode:screen}
+[data-phase=dusk] .street::after{background:linear-gradient(155deg,#624476a6,#e5703094 65%,#5e31366b);mix-blend-mode:multiply}
+[data-phase=night] .street::after{background:linear-gradient(170deg,#141b4ce6,#202653bf 70%,#171932cf);mix-blend-mode:multiply}
+:is([data-season=winter],[data-season=xmas]) .street::after{opacity:0}
+:is([data-phase=night],[data-phase=dusk]) body{--line:#dbbca9;--sub:#f4dfd3;--ink:#fff2e4;--page:#492d45}
+[data-phase=night] body{--ink:#f3f3ff;--page:#121d32;--sub:#d9e3f6;--line:#afc6e6}
+:is([data-phase=night],[data-phase=dusk]) :is(.dial,.prev) button[aria-pressed=true]{color:var(--page);background:var(--ink)}
+:is([data-phase=night],[data-phase=dusk]) .btn:not(.line,.ghost){color:#171f2f;background:#ffdbad}
+:is([data-phase=night],[data-phase=dusk]) .lineband{background:#ffffff10}
+:is([data-phase=night],[data-phase=dusk]) footer{background:#0002}
+.chat{color:#173d3e}
+.stamps{display:block;margin:8px 0;padding:8px 0;border-block:1px solid #b8c6b5;line-height:1.45}
+.stamps>div:first-child{display:flex;align-items:center;justify-content:space-between}
+.stamp-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:8px 0}
+.stamps i{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;border:1.5px solid #507777;background:transparent}
+.stamps i.on{background:#155d57;border-color:#155d57}
+.stamps .gift{border:2px solid #93410b;color:#93410b;background:#fff0cb}
+.stamps .gift.on{background:#93410b;color:white}
+.stamps .gift::after{content:"";width:74%;height:74%;background:currentColor;clip-path:polygon(50% 0,62% 34%,99% 36%,70% 58%,81% 96%,50% 74%,19% 96%,30% 58%,1% 36%,38% 34%)}
+.stamps small{font-size:16px}.chat .log{min-height:65px}.chat.on{overflow:auto}.chat .chips,.chat .chat-h,.chat form{flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.street::after{transition:none}}

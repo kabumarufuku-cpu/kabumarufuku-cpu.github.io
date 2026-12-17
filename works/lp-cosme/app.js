@@ -1,0 +1,5 @@
+const product=document.querySelector('#item')
+const sheen=document.querySelector('.light')
+const reflection=new IntersectionObserver(([entry])=>{sheen.style.animationPlayState=entry.isIntersecting?'running':'paused'})
+reflection.observe(document.querySelector('.glass'))
+product.querySelector('button').onclick=()=>document.querySelector('dialog').showModal()
