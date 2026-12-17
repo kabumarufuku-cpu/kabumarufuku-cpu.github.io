@@ -21,39 +21,13 @@
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.href;if(/line\.me/.test(h))gtag('event','generate_lead',{method:'line',link_url:h});else if(/coconala\.com/.test(h))gtag('event','generate_lead',{method:'coconala',link_url:h});});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<style>
-@view-transition{navigation:auto}
-.share{margin-top:28px;padding:10px 18px;border-radius:999px;border:1px solid #1b2a4130;background:#fff;font:inherit;font-weight:700;cursor:pointer}
-body{margin:0;background:#fffaf2;color:#1b2a41;font-family:'Noto Sans JP',sans-serif;line-height:1.9}
-a{color:#0a7fc4}
-header,footer{padding:16px max(5vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-header{border-bottom:1px solid #1b2a4114;background:#fff}
-header a{text-decoration:none;color:#1b2a41;font-weight:700}
-header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
-main{max-width:760px;margin:auto;padding:40px 20px 64px}
-.crumb{font-size:13px;color:#51627a}
-h1{font-size:clamp(26px,4.4vw,36px);line-height:1.4;margin:12px 0 8px}
-h2{font-size:22px;margin:44px 0 10px;padding-left:12px;border-left:5px solid #0a7fc4;line-height:1.5}
-h3{font-size:18px;margin:28px 0 6px}
-.date{color:#51627a;font-size:14px}
-.lead{background:#fff;border:1px solid #1b2a4114;border-radius:14px;padding:18px 22px}
-ul{padding-left:1.3em}
-.cta{margin-top:48px;background:#1b2a41;color:#fff;border-radius:18px;padding:28px}
-.cta h2{border:0;padding:0;margin:0 0 8px;color:#fff}
-.cta a.btn{display:inline-block;margin:10px 10px 0 0;padding:12px 22px;border-radius:999px;background:#ff6a3d;color:#14090a;font-weight:900;text-decoration:none}
-.cta a.sub{background:#fff;color:#1b2a41}
-.cards{display:grid;gap:16px;margin-top:24px}
-.card{display:block;background:#fff;border:1px solid #1b2a4114;border-radius:14px;padding:18px 22px;text-decoration:none;color:#1b2a41}
-.card b{display:block;font-size:18px;line-height:1.5}
-.card span{font-size:14px;color:#51627a}
-.related{margin-top:40px}
-footer{border-top:1px solid #1b2a4114;font-size:13px;color:#51627a}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/gallery.js" defer></script>
 </head>
-<body>
-<header><a href="/">アップメンテナンス</a><nav><a href="/#sample">見本</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/#price">料金</a><a href="/column/">お店のWebコラム</a><a href="/#contact">相談する</a></nav></header>
-<main>
-<div class="crumb"><a href="/">トップ</a> › <a href="/column/">お店のWebコラム</a></div><h1>お店の写真、スマホでどう撮る？ ホームページ・Googleマップに載せる写真の撮り方【チェックリスト付き】</h1><div class="date">2026-12-09 ・ アップメンテナンス</div><p>ホームページやGoogleマップを見たお客さまは、文字を読む前に、まず写真を見ます。「どんなお店かな」「入りやすそうかな」と感じるのは、写真からのことが多いものです。</p>
+<body class="journal">
+<header class="hd"><div class="wrap"><a class="logo" href="/" aria-label="アップメンテナンス トップへ"><svg width="38" height="38" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a7fc4"/><stop offset="1" stop-color="#19b5fe"/></linearGradient></defs><path d="M23 2.5l17.7 10.25v20.5L23 43.5 5.3 33.25v-20.5z" fill="#fff" stroke="url(#lg)" stroke-width="1.6"/><path d="M13.5 28.5L23 19l9.5 9.5" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 21L23 11.5 32.5 21" fill="none" stroke="#0a7fc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><circle cx="23" cy="34" r="2.6" fill="#0a7fc4"/></svg><span><b>UP<i>·</i>MAINTENANCE</b><small>アップメンテナンス</small></span></a><button class="menu" aria-expanded="false" aria-controls="nav" hidden>メニュー</button><nav id="nav" class="nav"><a href="/#sample">見本</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/#price">料金</a><a href="/column/">お店のWebコラム</a><a href="/#contact">相談する</a></nav></div></header>
+<main class="reading">
+<div class="crumb"><a href="/">トップ</a> › <a href="/column/">お店のWebコラム</a></div><h1>お店の写真、スマホでどう撮る？<span class="subtitle"> ホームページ・Googleマップに載せる写真の撮り方【チェックリスト付き】</span></h1><div class="date">2026-12-09 ・ アップメンテナンス</div><div class="layout"><aside id="contents" hidden></aside><article><p>ホームページやGoogleマップを見たお客さまは、文字を読む前に、まず写真を見ます。「どんなお店かな」「入りやすそうかな」と感じるのは、写真からのことが多いものです。</p>
 <p>とはいえ、「プロのカメラマンに頼むほどではない」「スマホで撮ってみたけれど、なんだか暗い」という方も多いのではないでしょうか。この記事では、飲食店・カフェ・美容室・整体院・花屋・小売店など、小さなお店がスマホで写真を撮るときのコツをまとめました。特別な道具はいりません。</p>
 <h2>まずは、どんな写真があるといい？</h2>
 <p>お客さまが知りたいのは「何があるお店か」と「どんな雰囲気か」です。次の写真がそろっていると、初めての方にも伝わりやすくなります。</p>
@@ -81,14 +55,14 @@ footer{border-top:1px solid #1b2a4114;font-size:13px;color:#51627a}
 <ul><li>昼間の明るい時間、または窓の近くで撮れる</li><li>フラッシュはオフになっている</li><li>スマホのレンズをふいた</li><li>背景に余計なものが写っていない</li><li>照明をつけ、お客さまのいない時間に撮っている</li><li>人が写る場合は、使ってよいか確認した</li><li>外観・店内・商品・人の写真が、それぞれ1枚以上ある</li><li>古いメニューや、今はない商品の写真が残っていない</li></ul>
 <h2>まとめ</h2>
 <p>お店の写真は、高いカメラがなくても、明るさと角度、片づけに気をつけるだけで見ちがえます。まずは今日、外観と看板商品の写真を1枚ずつ撮ってみてください。</p>
-<p>「撮った写真をホームページに並べてみたい」「写真が映えるページにしたい」という方は、お気軽にご相談ください。費用の目安はHP 50,000円＋月額3,000円、LP 30,000円〜です。くわしくは<a href="/#price">料金の目安を見る</a>からご確認ください。アップメンテナンスでは、お手持ちの写真を使って、見本ページを無料でお作りしてお見せしています。</p><button class="share" type="button" onclick="(function(b){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);b.textContent='URLをコピーしました';}if(typeof gtag==='function')gtag('event','share',{method:navigator.share?'web_share':'copy'});})(this)">この記事をシェアする</button>
+<p>「撮った写真をホームページに並べてみたい」「写真が映えるページにしたい」という方は、お気軽にご相談ください。費用の目安はHP 50,000円＋月額3,000円、LP 30,000円〜です。くわしくは<a href="/#price">料金の目安を見る</a>からご確認ください。アップメンテナンスでは、お手持ちの写真を使って、見本ページを無料でお作りしてお見せしています。</p></article></div><button class="share" type="button" onclick="(function(b){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);b.textContent='URLをコピーしました';}if(typeof gtag==='function')gtag('event','share',{method:navigator.share?'web_share':'copy'});})(this)">この記事をシェアする</button>
 <section class="cta">
 <h2>お店のホームページ、見本を無料でお作りします</h2>
 <p>アップメンテナンスは、小さなお店のホームページ・LPを作っています。作る前に、お店に合わせた見本ページを無料でお見せします。見てから決めていただければ大丈夫です。</p>
-<a class="btn" href="https://line.me/R/ti/p/@201iginr">公式LINEで相談する</a><a class="btn sub" href="/#price">料金の目安を見る</a><a class="btn sub" href="/works/ikiteru-hp/">見本を触ってみる</a>
+<a class="btn btn-line" href="https://line.me/R/ti/p/@201iginr">公式LINEで相談する</a><a class="btn sub" href="/#price">料金の目安を見る</a><a class="btn sub" href="/works/ikiteru-hp/">見本を触ってみる</a>
 </section>
-<section class="related"><h2>ほかのコラム</h2><div class="cards"><a class="card" href="/column/shop-faq-examples/"><b>お店のホームページの「よくある質問」の書き方 ― 載せたい質問と回答の例文【業種別・チェックリスト付き】</b><span>お店のホームページに載せる「よくある質問(FAQ)」の書き方を、飲食店・カフェ・美容室・整体院・花屋・小売店などの小さなお店向けにまとめました。質問の集め方、業種別の質問と回答の例文、わかりやすい答え方のコツ、公開前のチェックリストつきです。</span></a><a class="card" href="/column/shop-introduction-text/"><b>お店の紹介文の書き方 ― ホームページ・Googleマップ・Instagramで使える例文【業種別・チェックリスト付き】</b><span>「お店の紹介文、何を書けばいい？」という飲食店・カフェ・美容室・整体院・花屋・小売店などの小さなお店のオーナーさん向けに、紹介文の書き方をやさしくまとめました。書く前のメモの作り方、業種別の例文、ホームページ・Googleマップ・Instagramでの書き分け、チェックリストつきです。</span></a><a class="card" href="/column/shotengai-shop-attract-customers/"><b>商店街のお店の集客、何から始める？ 通りがかりの人に入ってもらう店先の工夫とネットの使い方【チェックリスト・例文つき】</b><span>商店街にある飲食店・カフェ・美容室・花屋・小売店などの小さなお店向けに、集客で見直したいことをまとめました。入りやすい店先の工夫、店頭の看板の例文、Googleマップやホームページの整え方、近くのお店との協力のしかたを、チェックリスト付きでやさしく解説します。</span></a></div></section>
+<section class="related"><h2>ほかのコラム</h2><div class="cards"><a class="card" href="/column/shop-faq-examples/"><b>お店のホームページの「よくある質問」の書き方<span class="subtitle"> ― 載せたい質問と回答の例文【業種別・チェックリスト付き】</span></b><span>お店のホームページに載せる「よくある質問(FAQ)」の書き方を、飲食店・カフェ・美容室・整体院・花屋・小売店などの小さなお店向けにまとめました。質問の集め方、業種別の質問と回答の例文、わかりやすい答え方のコツ、公開前のチェックリストつきです。</span></a><a class="card" href="/column/shop-introduction-text/"><b>お店の紹介文の書き方<span class="subtitle"> ― ホームページ・Googleマップ・Instagramで使える例文【業種別・チェックリスト付き】</span></b><span>「お店の紹介文、何を書けばいい？」という飲食店・カフェ・美容室・整体院・花屋・小売店などの小さなお店のオーナーさん向けに、紹介文の書き方をやさしくまとめました。書く前のメモの作り方、業種別の例文、ホームページ・Googleマップ・Instagramでの書き分け、チェックリストつきです。</span></a><a class="card" href="/column/shotengai-shop-attract-customers/"><b>商店街のお店の集客、何から始める？<span class="subtitle"> 通りがかりの人に入ってもらう店先の工夫とネットの使い方【チェックリスト・例文つき】</span></b><span>商店街にある飲食店・カフェ・美容室・花屋・小売店などの小さなお店向けに、集客で見直したいことをまとめました。入りやすい店先の工夫、店頭の看板の例文、Googleマップやホームページの整え方、近くのお店との協力のしかたを、チェックリスト付きでやさしく解説します。</span></a></div></section>
 </main>
-<footer><span>© アップメンテナンス(丸福)</span><a href="/">トップ</a><a href="/column/">コラム一覧</a><a href="https://line.me/R/ti/p/@201iginr">公式LINE @201iginr</a></footer>
+<footer class="ft"><div class="wrap"><span>© アップメンテナンス(丸福)</span><a href="/">トップ</a><a href="/column/">コラム一覧</a><a href="https://line.me/R/ti/p/@201iginr">公式LINE @201iginr</a></div></footer>
 </body>
 </html>

@@ -47,40 +47,14 @@ HEAD = """<!doctype html>
 <script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.href;if(/line\\.me/.test(h))gtag('event','generate_lead',{{method:'line',link_url:h}});else if(/coconala\\.com/.test(h))gtag('event','generate_lead',{{method:'coconala',link_url:h}});}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<style>
-@view-transition{{navigation:auto}}
-.share{{margin-top:28px;padding:10px 18px;border-radius:999px;border:1px solid #1b2a4130;background:#fff;font:inherit;font-weight:700;cursor:pointer}}
-body{{margin:0;background:#fffaf2;color:#1b2a41;font-family:'Noto Sans JP',sans-serif;line-height:1.9}}
-a{{color:#0a7fc4}}
-header,footer{{padding:16px max(5vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}}
-header{{border-bottom:1px solid #1b2a4114;background:#fff}}
-header a{{text-decoration:none;color:#1b2a41;font-weight:700}}
-header nav{{margin-left:auto;display:flex;gap:18px;font-size:14px}}
-main{{max-width:760px;margin:auto;padding:40px 20px 64px}}
-.crumb{{font-size:13px;color:#51627a}}
-h1{{font-size:clamp(26px,4.4vw,36px);line-height:1.4;margin:12px 0 8px}}
-h2{{font-size:22px;margin:44px 0 10px;padding-left:12px;border-left:5px solid #0a7fc4;line-height:1.5}}
-h3{{font-size:18px;margin:28px 0 6px}}
-.date{{color:#51627a;font-size:14px}}
-.lead{{background:#fff;border:1px solid #1b2a4114;border-radius:14px;padding:18px 22px}}
-ul{{padding-left:1.3em}}
-.cta{{margin-top:48px;background:#1b2a41;color:#fff;border-radius:18px;padding:28px}}
-.cta h2{{border:0;padding:0;margin:0 0 8px;color:#fff}}
-.cta a.btn{{display:inline-block;margin:10px 10px 0 0;padding:12px 22px;border-radius:999px;background:#ff6a3d;color:#14090a;font-weight:900;text-decoration:none}}
-.cta a.sub{{background:#fff;color:#1b2a41}}
-.cards{{display:grid;gap:16px;margin-top:24px}}
-.card{{display:block;background:#fff;border:1px solid #1b2a4114;border-radius:14px;padding:18px 22px;text-decoration:none;color:#1b2a41}}
-.card b{{display:block;font-size:18px;line-height:1.5}}
-.card span{{font-size:14px;color:#51627a}}
-.related{{margin-top:40px}}
-footer{{border-top:1px solid #1b2a4114;font-size:13px;color:#51627a}}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/gallery.js" defer></script>
 </head>
-<body>
-<header><a href="/">アップメンテナンス</a><nav><a href="/#sample">見本</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/#price">料金</a><a href="/column/">お店のWebコラム</a><a href="/#contact">相談する</a></nav></header>
+<body class="journal">
+<header class="hd"><div class="wrap"><a class="logo" href="/" aria-label="アップメンテナンス トップへ"><svg width="38" height="38" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a7fc4"/><stop offset="1" stop-color="#19b5fe"/></linearGradient></defs><path d="M23 2.5l17.7 10.25v20.5L23 43.5 5.3 33.25v-20.5z" fill="#fff" stroke="url(#lg)" stroke-width="1.6"/><path d="M13.5 28.5L23 19l9.5 9.5" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 21L23 11.5 32.5 21" fill="none" stroke="#0a7fc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><circle cx="23" cy="34" r="2.6" fill="#0a7fc4"/></svg><span><b>UP<i>·</i>MAINTENANCE</b><small>アップメンテナンス</small></span></a><button class="menu" aria-expanded="false" aria-controls="nav" hidden>メニュー</button><nav id="nav" class="nav"><a href="/#sample">見本</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/#price">料金</a><a href="/column/">お店のWebコラム</a><a href="/#contact">相談する</a></nav></div></header>
 """
 
-FOOT = """<footer><span>© アップメンテナンス(丸福)</span><a href="/">トップ</a><a href="/column/">コラム一覧</a><a href="{line}">公式LINE @201iginr</a></footer>
+FOOT = """<footer class="ft"><div class="wrap"><span>© アップメンテナンス(丸福)</span><a href="/">トップ</a><a href="/column/">コラム一覧</a><a href="{line}">公式LINE @201iginr</a></div></footer>
 </body>
 </html>
 """
@@ -88,7 +62,7 @@ FOOT = """<footer><span>© アップメンテナンス(丸福)</span><a href="/"
 CTA = """<section class="cta">
 <h2>お店のホームページ、見本を無料でお作りします</h2>
 <p>アップメンテナンスは、小さなお店のホームページ・LPを作っています。作る前に、お店に合わせた見本ページを無料でお見せします。見てから決めていただければ大丈夫です。</p>
-<a class="btn" href="{line}">公式LINEで相談する</a><a class="btn sub" href="/#price">料金の目安を見る</a><a class="btn sub" href="/works/ikiteru-hp/">見本を触ってみる</a>
+<a class="btn btn-line" href="{line}">公式LINEで相談する</a><a class="btn sub" href="/#price">料金の目安を見る</a><a class="btn sub" href="/works/ikiteru-hp/">見本を触ってみる</a>
 </section>
 """
 
@@ -146,16 +120,27 @@ def md(body):
 def page(title, desc, url, ld, ogtype, inner):
     return (HEAD.format(ga=GA, title=html.escape(title), desc=html.escape(desc), url=url,
                         base=BASE, ld=json.dumps(ld, ensure_ascii=False), ogtype=ogtype)
-            + "<main>\n" + inner + "\n</main>\n" + FOOT.format(line=LINE))
+            + ('<main class="reading">' if ogtype == 'article' else '<main class="archive">') + "\n" + inner + "\n</main>\n" + FOOT.format(line=LINE))
 
+
+def headline(title):
+    # 元の見出しの区切りを利用し、副題を別の行へ送る。
+    parts = re.split(r'(?<=？)(?= )|(?= ― )|(?=【)', title, maxsplit=1)
+    return html.escape(parts[0]) + ('<span class="subtitle">' + html.escape(parts[1]) + '</span>' if len(parts)>1 else '')
 
 def main():
-    posts = sorted((parse(p) for p in SRC.glob("*.md")), key=lambda p: p["date"], reverse=True)
+    # 同じ公開日の記事は直前の掲載順を維持する。新規分はファイル名順。
+    previous = ROOT / "sitemap.xml"
+    slugs = re.findall(r"/column/([^/<>]+)/</loc>", previous.read_text(encoding="utf-8")) if previous.exists() else []
+    rank = {slug: i for i, slug in enumerate(slugs)}
+    posts = [parse(p) for p in sorted(SRC.glob("*.md"))]
+    posts.sort(key=lambda p: rank.get(p["slug"], len(rank)))
+    posts.sort(key=lambda p: p["date"], reverse=True)
     for p in posts:
         url = f"{BASE}/column/{p['slug']}/"
         others = [o for o in posts if o["slug"] != p["slug"]][:3]
         related = "".join(
-            f'<a class="card" href="/column/{o["slug"]}/"><b>{html.escape(o["title"])}</b><span>{html.escape(o["description"])}</span></a>'
+            f'<a class="card" href="/column/{o["slug"]}/"><b>{headline(o["title"])}</b><span>{html.escape(o["description"])}</span></a>'
             for o in others)
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Article", "headline": p["title"], "description": p["description"],
@@ -168,15 +153,15 @@ def main():
                 {"@type": "ListItem", "position": 2, "name": "お店のWebコラム", "item": BASE + "/column/"},
                 {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]}
         inner = (f'<div class="crumb"><a href="/">トップ</a> › <a href="/column/">お店のWebコラム</a></div>'
-                 f'<h1>{html.escape(p["title"])}</h1><div class="date">{p["date"]} ・ アップメンテナンス</div>'
-                 + md(p["body"]) + SHARE + CTA.format(line=LINE)
+                 f'<h1>{headline(p["title"])}</h1><div class="date">{p["date"]} ・ アップメンテナンス</div>'
+                 + '<div class="layout"><aside id="contents" hidden></aside><article>' + md(p["body"]) + '</article></div>' + SHARE + CTA.format(line=LINE)
                  + (f'<section class="related"><h2>ほかのコラム</h2><div class="cards">{related}</div></section>' if related else ""))
         d = OUT / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(p["title"] + "｜アップメンテナンス", p["description"], url, ld, "article", inner), encoding="utf-8")
 
     cards = "".join(
-        f'<a class="card" href="/column/{p["slug"]}/"><b>{html.escape(p["title"])}</b><span>{p["date"]} ・ {html.escape(p["description"])}</span></a>'
+        f'<a class="card" href="/column/{p["slug"]}/"><b>{headline(p["title"])}</b><span><time>{p["date"]}</time>{html.escape(p["description"])}</span></a>'
         for p in posts)
     idx_url = BASE + "/column/"
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "お店のWebコラム", "url": idx_url}
@@ -189,7 +174,7 @@ def main():
                                          idx_url, ld, "website", inner), encoding="utf-8")
 
     newest = posts[0]["date"] if posts else ""
-    urls = [(BASE + "/", newest), (BASE + "/hp/", "2026-12-11"), (BASE + "/lp/", "2026-12-11"), (BASE + "/support/", "2026-12-11"), (BASE + "/ai/", "2026-12-11"), (BASE + "/works/ikiteru-hp/", "2026-12-18"), (idx_url, newest)]
+    urls = [(BASE + "/", max(newest, "2026-12-18")), (BASE + "/hp/", "2026-12-18"), (BASE + "/lp/", "2026-12-18"), (BASE + "/support/", "2026-12-18"), (BASE + "/ai/", "2026-12-11"), (BASE + "/works/ikiteru-hp/", "2026-12-18"), (idx_url, newest)]
     urls += [(f"{BASE}/column/{p['slug']}/", p["date"]) for p in posts]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
