@@ -279,3 +279,8 @@ article strong{font-weight:750}
  .thumb:is([data-work=hp-care-taxi],[data-work=lp-salon]) .ph img:first-child{top:18%}
 }
 @media(scripting:none){#chat,.share{display:none!important}}
+
+/* 公式LINE限定特典 */
+.line-perk{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:14px 0 0;padding:10px 14px;border:1.5px solid var(--green);border-radius:10px;background:#eef7f1;color:var(--ink);font-size:15px;font-weight:600;line-height:1.6;max-width:36em}
+.line-perk b{color:var(--green);font-weight:800;white-space:nowrap}
+.line-perk-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em}
