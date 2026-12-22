@@ -36,6 +36,12 @@ output{color:#a43322}button:disabled{opacity:.55}.blank{grid-column:1/-1;padding
 .vb-pair h3{font-size:clamp(22px,2.05vw,32px);line-height:1.45;letter-spacing:-.05em;margin:8px 0 14px;text-wrap:balance}
 .vb-pair p{line-height:1.85;font-size:16px;margin:0}
 .vb-pair b{font-size:14px}.vb-pair .vb-btn{display:inline-flex;align-items:center;margin-top:24px;padding:12px 22px;font-size:15px;border-radius:28px;background:#211d1a;color:white;text-decoration:none}
+.vb-pair>div:nth-child(3){background:linear-gradient(120deg,#d6f5eb,#aee1ce)}
+.vb-pair>div{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,38px)}
+.vb-pair .vb-mark{width:100%}.vb-pair p{margin-bottom:22px}.vb-pair .vb-btn{margin-top:auto}
+.vb-pair h3{font-size:clamp(21px,2vw,29px)}
+@media(min-width:981px){.vb-pair{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:980px){.vb-pair>div:last-child{grid-column:1/-1}}
 @media(max-width:760px){.vb-pair{grid-template-columns:1fr;margin-top:36px}.vb-pair .vb-mark{margin-bottom:18px}}
 </style>
 <header><div class="brand"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>VIBE</div><nav><button id="sound" class="pill"></button><button id="saved" class="actionless" aria-label="保存した写真"><span id="bookmark"></span><span class="saveText"> 保存済み</span></button></nav></header>
@@ -46,7 +52,7 @@ output{color:#a43322}button:disabled{opacity:.55}.blank{grid-column:1/-1;padding
 <p>VIBE本体では、投稿した写真や音楽がマイページに並びます。一つの作品を気に入った人が、作者名からほかの作品にも出会えます。</p></div>
 <div><div class="vb-mark">Discover<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(-38 24 24)"/><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(38 24 24)"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></div>
 <b>素材をお探しの方へ · 体験版</b><h3>好きな景色から、<br>ぴったりの音まで。</h3>
-<p>写真をめくりながら、その景色に合う音楽を試聴。気に入った写真も音楽も、無料でダウンロードできます。</p><a class="vb-btn" href="#choose">写真と音楽を選ぶ</a></div></div><style>
+<p>写真をめくりながら、その景色に合う音楽を試聴。気に入った写真も音楽も、無料でダウンロードできます。</p><a class="vb-btn" href="#choose">写真と音楽を選ぶ</a></div><div id="offer"><div class="vb-mark">Hire<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="29" rx="5"/><path d="M16 13V9Q16 5 20 5H28Q32 5 32 9V13M4 23Q24 32 44 23M21 25V31H27V25"/></svg></div><b>経営者・発注担当の方へ</b><h3>この人のセンスを、<br>お店の力に。</h3><p>写真の色づかい、音楽の雰囲気。気に入った作品を手がかりに、依頼したい仕事と予算、希望納期を一通の文章にまとめられます。</p><button class="vb-btn" onclick="offer()">オファー文を作る</button></div></div><style>
 #prints{width:min(1080px,92%);margin:62px auto;text-align:left;color:#201e1b}
 #prints h2{font-size:clamp(26px,3.6vw,48px);letter-spacing:-.06em}
 #prints p{margin:10px 0 24px}
@@ -137,8 +143,8 @@ $('#wav').onclick=()=>{if(!wavURL)wavURL=URL.createObjectURL(makeWav(data[curren
 for(let a of document.querySelectorAll('.downloads a'))a.innerHTML=down+a.innerHTML
 function render(){downloads();document.body.style.setProperty('--t',data[current][1]);document.querySelectorAll('.card').forEach((c,i)=>{let x=(i-current+9)%6-3,a=Math.abs(x);c.style.cssText='--x:'+x+';--a:'+a+';--s:'+(1-a*.078)+';z-index:'+(6-a)+';opacity:'+(a===3?0:1);c.inert=a===3;c.querySelector('svg').classList.toggle('filled',book.includes(i));$('.steps').children[i].className=x?'':'on'})}
 function select(i){current=(i+6)%6;render();if(audio)play()}
-function show(title,html){$('h2').textContent=title;$('section').innerHTML=html;dialog.showModal();dialog.scrollTop=0}
-function profile(i){let [name,,user,city,desc]=data[i];show(user+' · '+city,photo(i)+'<strong>'+name+'</strong><p>'+desc+'</p><button class="pill" id="keep">'+heart+(book.includes(i)?'保存を解除':'写真を保存')+'</button><p><small>デモプロフィール</small></p>');$('#keep').onclick=()=>{toggle(i);profile(i)}}
+function show(title,html){dialog.querySelector('h2').textContent=title;dialog.querySelector('section').innerHTML=html;dialog.showModal();dialog.scrollTop=0}
+function profile(i){let [name,,user,city,desc]=data[i];show(user+' · '+city,photo(i)+'<strong>'+name+'</strong><p>'+desc+'</p><button class="pill" id="keep">'+heart+(book.includes(i)?'保存を解除':'写真を保存')+'</button><button class="pill" id="draft" style="margin-top:14px">この作品で依頼文を作る</button><p><small>デモプロフィール</small></p>');$('#draft').onclick=()=>offer(user,name);$('#keep').onclick=()=>{toggle(i);profile(i)}}
 function rows(arr){return arr.map(i=>'<button class="row" onclick="select('+i+');profile('+i+')">'+photo(i)+'<span><strong>'+data[i][2]+' · '+data[i][3]+'</strong>'+data[i][0]+'</span></button>').join('')}
 $('#saved').onclick=()=>show('保存済み',book.length?rows(book):'<p>中央の写真のハートを押すと、このブラウザに保存されます。</p>')
 $('#match').onclick=()=>show('感性の近い人','<p>「'+data[current][0]+'」の気分に合うふたり</p>'+rows([current,[5,4,5,0,1,2][current]])+'<p><small>写真の雰囲気で組み合わせたデモプロフィールです。</small></p>')
@@ -149,4 +155,28 @@ let deck=$('.deck');deck.onpointerdown=e=>start=e.clientX;deck.onpointerup=e=>{i
 function play(){clearInterval(timer);let n=0;function tone(){let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=data[current][5]*[1,1.5,2,2.5,1.5,2.25][n++%6];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.042,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(g).connect(audio.destination);o.start();o.stop(t+3.1)}tone();timer=setInterval(tone,730)}
 function soundLabel(){$('#sound').innerHTML=icon('M2 10V14M7 6V18M12 2V22M17 7V17M22 10V14')+'Sound '+(audio?'On':'Off');$('#sound').classList.toggle('active',!!audio)}
 $('#sound').onclick=()=>{if(audio){clearInterval(timer);audio.close();audio=null}else{audio=new AudioContext();audio.resume();play()}soundLabel()};soundLabel();render()
+</script><script>function offer(who='',work=''){
+ show('オファー文を作る',`<p>作品のどこに惹かれたかを添えて、制作を相談しましょう。</p>
+ <form id="brief">
+ <label>依頼したい方<input name="creator" placeholder="作者名（任意）" maxlength="80"></label>
+ <label>参考にした作品<input name="ref" maxlength="100" placeholder="作品名（任意）"></label>
+ <label>依頼内容<textarea required rows="3" name="job" maxlength="1200" placeholder="例　夕暮れの柔らかい色が印象的でした。新店舗の紹介用に、店内写真を5枚撮影していただけますか？"></textarea></label>
+ <label>予算<input name="money" placeholder="例　税込5万円まで／応相談" maxlength="80"></label>
+ <label>希望納期<input name="due" placeholder="例　来月末／応相談" maxlength="80"></label>
+ <label>会社名・ご担当者名<input name="sender" placeholder="例　喫茶ひかり　田中" maxlength="100"></label>
+ <small>ここでは下書きのみ作成できます。コピーしてメールやDMでお送りください。入力内容は送信・保存されません。</small>
+ <label>依頼文のプレビュー<textarea readonly rows="7" id="message"></textarea></label>
+ <button type="submit" class="pill primary">依頼文をコピー</button><output role="status"></output></form>`)
+ const f=$('#brief'),out=f.querySelector('output'),preview=$('#message')
+ f.elements.creator.value=who;f.elements.ref.value=work
+ function update(){
+ const val=n=>f.elements[n].value.trim()
+ preview.value=[val('creator')?val('creator')+' 様':'','はじめまして。'+(val('sender')?val('sender')+'と申します。':''),val('ref')?'VIBEで「'+val('ref')+'」を拝見し、制作のご相談でご連絡しました。':'制作のご相談でご連絡しました。',val('job'),'予算　'+(val('money')||'応相談'),'希望納期　'+(val('due')||'応相談'),'ご対応の可否とお見積もりをお知らせいただけますか。よろしくお願いいたします。'].filter(Boolean).join('\n\n')
+ out.textContent=''
+ }
+ update();f.oninput=update
+ f.onsubmit=async e=>{e.preventDefault();if(!f.elements.job.value.trim()){f.elements.job.focus();return}
+ try{await navigator.clipboard.writeText(preview.value);out.textContent='コピーしました。相手にはまだ送信されていません。'}catch{preview.focus();preview.select();out.textContent='選択した文章を手動でコピーしてください。'}}
+}
+if(location.hash==='#offer')offer()
 </script></html>
