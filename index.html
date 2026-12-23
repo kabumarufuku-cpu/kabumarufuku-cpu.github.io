@@ -27,43 +27,8 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 
 <script src="/assets/gallery.js" defer></script>
-<style>
-#vibe{padding-bottom:0}
-.vb-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center;margin-bottom:clamp(36px,5vw,72px)}
-.vb-label,.vb-voices b{color:var(--blue);font-weight:750}
-#vibe-title{margin:8px 0 20px;font-family:"Space Grotesk",sans-serif;font-size:clamp(48px,6vw,84px);line-height:1.15}
-#vibe-title span{font:700 clamp(17px,2vw,26px) Gallery,sans-serif;letter-spacing:0;white-space:nowrap}
-.vb-link{margin-top:24px;background:var(--blue);color:white;padding:12px 28px;font-weight:700;border-radius:6px}
-.vb-link:hover{background:var(--ink);color:white}
-.vb-fan{position:relative;aspect-ratio:1.45;width:100%;background:radial-gradient(ellipse,#ffbe94 0%,#fff3e7 78%);overflow:hidden}
-.vb-fan img{position:absolute;width:42%;border:6px solid white;box-shadow:0 8px 24px #371d162b;transition:transform .3s}
-.vb-fan img:first-child{transform:translate(-53%,8%) rotate(-13deg)}
-.vb-fan img:nth-child(2){transform:translate(53%,8%) rotate(13deg)}
-.vb-fan:hover img:last-child{transform:translateY(-4%)}
-.vb-note{color:var(--muted);margin:10px 0 24px;font-size:15px}
-.vb-voices{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-.vb-voices div{border-top:1px solid #c7cccf;padding-top:18px}
-.vb-voices p{margin-top:8px}
-@media(max-width:760px){.vb-intro,.vb-voices{grid-template-columns:1fr;gap:24px}.vb-fan{grid-row:1}.vb-fan img{border-width:4px}}
-</style>
-<style>
-.vb-pair{display:grid;grid-template-columns:1fr 1fr;text-align:left;width:min(1080px,92%);margin:65px auto 30px;color:#211d1a;border-radius:20px;overflow:hidden;font-family:"Helvetica Neue",Arial,"Hiragino Sans",sans-serif}
-#vibe .vb-pair{width:100%;margin:0 auto 54px;border-radius:0}
-.vb-pair>div{padding:clamp(24px,3vw,52px);background:linear-gradient(125deg,#fff1da,#ffd0b3)}
-.vb-pair>div+div{background:linear-gradient(125deg,#e9ecff,#d5d1fb)}
-.vb-pair .vb-mark{display:flex;justify-content:space-between;align-items:center;letter-spacing:.12em;font:italic 22px Georgia,serif;margin-bottom:32px}
-.vb-pair svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.3}
-.vb-pair h3{font-size:clamp(22px,2.05vw,32px);line-height:1.45;letter-spacing:-.05em;margin:8px 0 14px;text-wrap:balance}
-.vb-pair p{line-height:1.85;font-size:16px;margin:0}
-.vb-pair b{font-size:14px}.vb-pair .vb-btn{display:inline-flex;align-items:center;margin-top:24px;padding:12px 22px;font-size:15px;border-radius:28px;background:#211d1a;color:white;text-decoration:none}
-.vb-pair>div:nth-child(3){background:linear-gradient(120deg,#d6f5eb,#aee1ce)}
-.vb-pair>div{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,38px)}
-.vb-pair .vb-mark{width:100%}.vb-pair p{margin-bottom:22px}.vb-pair .vb-btn{margin-top:auto}
-.vb-pair h3{font-size:clamp(21px,2vw,29px)}
-@media(min-width:981px){.vb-pair{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:761px) and (max-width:980px){.vb-pair>div:last-child{grid-column:1/-1}}
-@media(max-width:760px){.vb-pair{grid-template-columns:1fr;margin-top:36px}.vb-pair .vb-mark{margin-bottom:18px}}
-</style></head>
+
+</head>
 <body class="home">
 <span id="top"></span>
 <header class="hd"><div class="wrap">
@@ -82,6 +47,7 @@
 <a class="camp-chip" href="#price" id="campaign-bar"><span>12月31日まで</span><span>HP制作 <b>10,000</b>円</span><span>LP制作 <b>5,000</b>円</span></a>
 <div class="btns"><a class="btn btn-line" href="https://line.me/R/oaMessage/%40201iginr/?%E7%84%A1%E6%96%99%E3%81%AE%E8%A6%8B%E6%9C%AC%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E5%BA%97%E5%90%8D%EF%BC%9A%0A%E4%BD%9C%E3%82%8A%E3%81%9F%E3%81%84%E3%82%82%E3%81%AE%EF%BC%88HP%E3%83%BBLP%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%A6%E6%B1%BA%E3%82%81%E3%81%9F%E3%81%84%EF%BC%89%EF%BC%9A">LINEで見本を依頼</a><a class="btn btn-ghost" href="#sample">制作例を見る ↓</a></div>
 <p style="font-size:14px;line-height:1.7;margin:12px 0 0">店名とご希望を添えて送信してください。<br/>HPかLPか迷ったら「相談して決めたい」でOKです。</p>
+<p style="margin-top:16px;font-size:15px"><a style="color:var(--blue);text-decoration:underline;text-underline-offset:4px" href="/shop/check/" onclick="gtag('event','check_entry_click')">すでにHPがある方へ｜無料HP診断（全6問）→</a></p>
 <p class="line-perk"><span class="line-perk-tag">LINE限定</span>公式LINEからのお申し込みで、公開後の管理費（月額2,000円）が<b>最初の2か月無料</b></p>
 </div>
 <div class="showcase"><div class="pair"><div class="wide"><img alt="珈琲室 ユゲノワのLPと花と余白のホームページ" fetchpriority="high" height="1120" src="/assets/screens/miseru-lp-coffee.webp" width="1680"/></div><div class="tall"><img alt="スマートフォン表示" fetchpriority="high" height="1818" src="/assets/screens/hana-to-yohaku-sp.webp" width="840"/></div></div><div class="controls"><div><a href="#sample-hp">HPの見本</a><a href="#sample-lp">LPの見本</a></div><div class="playback" hidden=""><button aria-label="前の作品" id="prev">←</button><button aria-label="自動再生を停止" id="autoplay">Ⅱ</button><button aria-label="次の作品" id="next">→</button></div></div></div>
@@ -104,37 +70,8 @@
 <a class="thumb" data-work="lp-flower" href="/works/lp-flower/"><div class="ph"><noscript><img alt="ドライフラワーのLPの見本" data-full="/assets/screens/lp-flower.webp" height="1120" loading="lazy" src="/assets/compact/lp-flower.webp" width="1680"/><img alt="" data-full="/assets/screens/lp-flower-sp.webp" height="1818" loading="lazy" src="/assets/compact/lp-flower-sp.webp" width="840"/></noscript></div><div class="tx"><span class="tag lp">LP</span><b>ドライフラワーのLP</b><span>12か月の花束を選んで見られる</span><span class="go">↗</span></div></a>
 <a class="thumb" data-work="lp-cosme" href="/works/lp-cosme/"><div class="ph"><noscript><img alt="化粧品ブランドのLPの見本" data-full="/assets/screens/lp-cosme.webp" height="1120" loading="lazy" src="/assets/compact/lp-cosme.webp" width="1680"/></noscript></div><div class="tx"><span class="tag lp">LP</span><b>化粧品ブランドのLP</b><span>水と光の写真で、使い心地を伝える</span><span class="go">↗</span></div></a></div>
 <details class="shortcuts"><summary>見本を店名・業種から探す</summary><nav aria-label="見本へのショートカット" class="quick"><a href="/works/ikiteru-hp/">生きてるHP</a><a href="/works/emo-hp/">エモいHP</a><a href="/works/hana-to-yohaku/">花屋HP</a><a href="/works/miseru-lp-coffee/">魅せるLP カフェ</a><a href="/works/miseru-lp-bread/">パン屋</a><a href="/works/miseru-lp-ramen/">ラーメン</a><a href="/works/miseru-lp-magazine/">美容室</a></nav></details></div></section>
-<section id="shop-guide" style="padding:32px 0"><div class="wrap"><h2 style="font-size:24px">お店の無料ツールと業種別ガイド</h2><nav style="display:flex;gap:12px 22px;flex-wrap:wrap;text-decoration:underline;text-underline-offset:4px;margin-top:16px"><a href="/shop/check/">無料HP診断</a><a href="/shop/flyer/">POP・チラシ作成</a><a href="/shop/cafe/">飲食店・カフェ</a><a href="/shop/salon/">美容室・ネイルサロン</a><a href="/shop/flower/">花屋・フラワーショップ</a></nav></div></section>
-<section id="vibe" aria-labelledby="vibe-title">
-<div class="wrap">
-<div class="vb-intro">
-<div>
-<p class="vb-label">写真・音楽・デザインの無料素材サイト</p>
-<h2 id="vibe-title">VIBE <span>仕事 × センス</span></h2>
-<p>好きな景色を一枚選んで、音をオンに。夕暮れの海や雨の街など、6つの風景に合わせて音楽が変わります。</p>
-<p><strong>写真も音楽も、すべて無料。店頭POPとプライスカードも、商品名と価格を変えて保存できます。</strong> 登録は不要です。</p>
-<a class="vb-link" href="/works/vibe/">VIBEを体験する</a> <a style="display:inline-flex;margin:12px 14px;color:var(--blue);text-decoration:underline;text-underline-offset:4px" href="/works/vibe/#prints">POP・値札を作る</a><div style="margin-top:14px"><a href="/works/vibe/premium/" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:11px 21px;margin:0 auto 17px;background:#171714;color:#f3d492;border-radius:40px;font-size:14px;font-weight:600"><span style="letter-spacing:.12em;font:italic 18px Georgia">✦ Premium</span> 商用写真を探す</a></div>
-</div>
-<a class="vb-fan" href="/works/vibe/" aria-label="写真と音楽を選ぶ体験版を開く">
-<img loading="lazy" alt="" src="/works/vibe/1.jpg" width="502" height="502">
-<img loading="lazy" alt="" src="/works/vibe/3.jpg" width="502" height="502">
-<img loading="lazy" alt="夕暮れの海辺でヘッドホンを着けた人物" src="/works/vibe/2.jpg" width="502" height="502">
-</a>
-</div>
-<div class="vb-pair">
-<div><div class="vb-mark">Create<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 2Q20 24 1 24Q20 24 20 46Q20 24 39 24Q20 24 20 2ZM38 2Q38 11 30 11Q38 11 38 20Q38 11 46 11Q38 11 38 2Z"/></svg></div>
-<b>クリエイターの方へ · 本体機能</b><h3>投稿するほど、<br>あなたの作品集に。</h3>
-<p>VIBE本体では、投稿した写真や音楽がマイページに並びます。一つの作品を気に入った人が、作者名からほかの作品にも出会えます。</p></div>
-<div><div class="vb-mark">Discover<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(-38 24 24)"/><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(38 24 24)"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></div>
-<b>素材をお探しの方へ · 体験版</b><h3>好きな景色から、<br>ぴったりの音まで。</h3>
-<p>写真をめくりながら、その景色に合う音楽を試聴。気に入った写真も音楽も、無料でダウンロードできます。</p><a class="vb-btn" href="/works/vibe/">無料で試す</a></div><div id="offer"><div class="vb-mark">Hire<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="29" rx="5"/><path d="M16 13V9Q16 5 20 5H28Q32 5 32 9V13M4 23Q24 32 44 23M21 25V31H27V25"/></svg></div><b>経営者・発注担当の方へ</b><h3>この人のセンスを、<br>お店の力に。</h3><p>写真の色づかい、音楽の雰囲気。気に入った作品を手がかりに、依頼したい仕事と予算、希望納期を一通の文章にまとめられます。</p><a class="vb-btn" href="/works/vibe/#offer">オファー文を作る</a></div></div><h3>VIBEの利用イメージ</h3>
-<p class="vb-note">以下の3件は架空のコメントです。実際の利用者の口コミではありません。</p>
-<div class="vb-voices">
-<div><b>写真を撮る人</b><p>「同じ夕焼けでも、どんな音を重ねるかで印象が変わる。次の撮影では、音を先に決めてみたいです。」</p></div>
-<div><b>動画を編集する人</b><p>「短い動画の冒頭に、雨の街と静かな音を合わせたい。映像と音の相性を、その場で試せるのがいいですね。」</p></div>
-<div><b>デザインを学ぶ人</b><p>「森の緑と夕暮れのオレンジ、どちらが表紙に合うかな。両方ダウンロードして、文字を載せて比べてみたいです。」</p></div>
-</div>
-</div></section>
+<section id="shop-guide" style="padding:32px 0"><div class="wrap"><h2 style="font-size:24px">無料HP診断と業種別ガイド</h2><nav style="display:flex;gap:12px 22px;flex-wrap:wrap;text-decoration:underline;text-underline-offset:4px;margin-top:16px"><a href="/shop/check/">無料HP診断</a><a href="/shop/cafe/">飲食店・カフェ</a><a href="/shop/salon/">美容室・ネイルサロン</a><a href="/shop/flower/">花屋・フラワーショップ</a></nav></div></section>
+
 <!-- サービス：くわしくは各ページへ -->
 <section id="service"><div class="wrap">
 <h2>できること</h2>
