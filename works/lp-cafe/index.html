@@ -18,4 +18,24 @@
 <section class="table"><img src="3.webp" width="1672" height="941" loading="lazy" alt="大きな楢の机から見た窓とカウンター"><div><h2>地図を広げられる机。</h2>六人で囲む楢の机です。店の画集や地図を広げても、カップの置き場が残ります。相席でお使いください。</div></section>
 <section class="lunch"><img width="1672" height="941" src="4.webp" loading="lazy" alt="チーズトーストと人参のサラダ"><div><h2>頁を閉じて、昼ごはん。</h2><p>厚切りのパンに二種類のチーズ。人参のサラダを添えて、十一時半から十四時までお出しします。</p>トーストと珈琲　1,100円<br>水出し珈琲　620円<br>檸檬の紅茶　650円<br>胡桃のケーキ　480円（税込）</div></section>
 <section class="rules"><h2>本に栞をはさむとき</h2><p>一人一杯のお飲み物をお願いします。席を待つ方がいる日は二時間を目安に。通話は中庭で、パソコンは鞄の中でお休みください。</p>再び読みたい本には、日付を書いた栞を挟んでおきます。お預かりは一週間です。</section></main>
-<footer id="hours"><h2>栞庭　昼の営業</h2>火〜土　10:30 – 17:00<br>最終注文 16:30　日・月 休み<p>文葉町・楓丘駅の西口から六分。<br>緑の門扉を押して、奥の平屋まで。<br>予約なしでお越しください。<br>電話　見本のため非掲載</p><a href="/">公式HPへ</a><br>見本デザイン(架空のお店です)|アップメンテナンス制作</footer><script src="app.js"></script></html>
+<footer id="hours"><h2>栞庭　昼の営業</h2>火〜土　10:30 – 17:00<br>最終注文 16:30　日・月 休み<p>文葉町・楓丘駅の西口から六分。<br>緑の門扉を押して、奥の平屋まで。<br>予約なしでお越しください。<br>電話　見本のため非掲載</p><a href="/">公式HPへ</a><br>見本デザイン(架空のお店です)|アップメンテナンス制作</footer>
+<div id="sample-contact" role="region" aria-label="アップメンテナンスへの制作相談">
+<div style="font-size:13px;letter-spacing:.08em">アップメンテナンス ｜ LP制作のご相談</div>
+<strong style="display:block;font-size:clamp(19px,4vw,26px);margin:12px 0;text-wrap:balance">あなたのお店なら、どんなLPに？</strong>
+<div style="max-width:31em;margin:auto;text-wrap:pretty">席からの眺めを選んで見られる店内案内など、ご希望をお聞かせください。無料の見本を見てから、ご依頼を決められます。</div>
+<a id="sample-request" href="https://line.me/R/oaMessage/%40201iginr/?%E3%80%8C%E8%AA%AD%E6%9B%B8%E5%96%AB%E8%8C%B6%20%E6%A0%9E%E5%BA%AD%E3%80%8D%E3%81%AE%E5%88%B6%E4%BD%9C%E4%BE%8B%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%87%AA%E5%88%86%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%AELP%E3%81%AE%E7%84%A1%E6%96%99%E8%A6%8B%E6%9C%AC%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E5%BA%97%E5%90%8D%E3%83%BB%E5%B1%8B%E5%8F%B7%EF%BC%9A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A" style="display:inline-block;background:#116443;color:white;padding:13px 22px;border-radius:30px;font-weight:700;margin:20px auto 14px;text-decoration:none">LINEで無料見本を相談する</a>
+<div style="font-size:14px"><a href="/#sample" style="color:inherit;text-decoration:underline">ほかの制作例を見る</a>　<a href="/#price" style="color:inherit;text-decoration:underline">料金を見る</a></div>
+</div>
+<style>#sample-contact{box-sizing:border-box;width:100%;padding:38px max(5vw,16px) calc(40px + env(safe-area-inset-bottom));background:#f6f6f1;color:#203c35;font:400 16px/1.8 system-ui,sans-serif;letter-spacing:normal;text-align:center;writing-mode:horizontal-tb;position:relative;z-index:2}</style>
+<script>
+(()=>{
+const link=document.getElementById('sample-request');
+const log=event=>{if(typeof gtag==='function')gtag('event',event,{sample_name:'lp-cafe'})};
+link.addEventListener('click',()=>log('sample_line_click'));
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.intersectionRatio>=0.5)){observer.disconnect();log('sample_cta_view')}},{threshold:0.5});
+ observer.observe(link);
+}
+})();
+</script>
+<script src="app.js"></script></html>

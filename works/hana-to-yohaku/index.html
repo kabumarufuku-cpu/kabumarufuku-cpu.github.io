@@ -26,4 +26,24 @@
 </main>
 <dialog id="chat" aria-labelledby="chatTitle"><div class="chatTop"><div><h2 id="chatTitle">花の相談</h2><small>店の掲載情報から答えるデモ</small></div><button id="closeChat" class="outline" aria-label="チャットを閉じる">閉じる</button></div><div id="messages" aria-live="polite"></div><div class="suggestions"><button data-question="3,000円で黄色い花束は作れますか？">3,000円で黄色い花束は？</button><button data-question="ミモザの取り置きはできますか？">ミモザの取り置きは？</button><button data-question="営業時間と定休日は？">営業時間は？</button><button data-question="最寄り駅は？">最寄り駅は？</button></div><form id="chatForm"><input id="question" aria-label="花についての質問" placeholder="営業時間や花束について聞く" required maxlength="200"><button class="button dark">送信</button></form></dialog>
 <dialog id="bouquet" aria-labelledby="chosen"><button class="dismiss">閉じる</button><h2 id="chosen"></h2><div id="photo"></div><p id="details"></p><button id="askThis">この花束を相談</button></dialog>
-<footer><h2>花と余白</h2>花綴町・枝折駅から徒歩三分<br>小路の奥、白い格子戸の花屋です。<p>十一時から十八時　火・水休み<br>電話　見本のため非掲載</p>見本デザイン(架空のお店です)|アップメンテナンス制作<br><a href="/">公式HPへ</a></footer><dialog id="notice">見本のため送信されません<form method="dialog"><button>閉じる</button></form></dialog><script src="app.js"></script></body></html>
+<footer><h2>花と余白</h2>花綴町・枝折駅から徒歩三分<br>小路の奥、白い格子戸の花屋です。<p>十一時から十八時　火・水休み<br>電話　見本のため非掲載</p>見本デザイン(架空のお店です)|アップメンテナンス制作<br><a href="/">公式HPへ</a></footer>
+<div id="sample-contact" role="region" aria-label="アップメンテナンスへの制作相談">
+<div style="font-size:13px;letter-spacing:.08em">アップメンテナンス ｜ HP制作のご相談</div>
+<strong style="display:block;font-size:clamp(19px,4vw,26px);margin:12px 0;text-wrap:balance">あなたのお店なら、どんなHPに？</strong>
+<div style="max-width:31em;margin:auto;text-wrap:pretty">色や予算に合わせて選べる花束の一覧など、ご希望をお聞かせください。無料の見本を見てから、ご依頼を決められます。</div>
+<a id="sample-request" href="https://line.me/R/oaMessage/%40201iginr/?%E3%80%8C%E8%8A%B1%E3%81%A8%E4%BD%99%E7%99%BD%E3%80%8D%E3%81%AE%E5%88%B6%E4%BD%9C%E4%BE%8B%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%87%AA%E5%88%86%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%AEHP%E3%81%AE%E7%84%A1%E6%96%99%E8%A6%8B%E6%9C%AC%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E5%BA%97%E5%90%8D%E3%83%BB%E5%B1%8B%E5%8F%B7%EF%BC%9A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A" style="display:inline-block;background:#116443;color:white;padding:13px 22px;border-radius:30px;font-weight:700;margin:20px auto 14px;text-decoration:none">LINEで無料見本を相談する</a>
+<div style="font-size:14px"><a href="/#sample" style="color:inherit;text-decoration:underline">ほかの制作例を見る</a>　<a href="/#price" style="color:inherit;text-decoration:underline">料金を見る</a></div>
+</div>
+<style>#sample-contact{box-sizing:border-box;width:100%;padding:38px max(5vw,16px) calc(40px + env(safe-area-inset-bottom));background:#f6f6f1;color:#203c35;font:400 16px/1.8 system-ui,sans-serif;letter-spacing:normal;text-align:center;writing-mode:horizontal-tb;position:relative;z-index:2}</style>
+<script>
+(()=>{
+const link=document.getElementById('sample-request');
+const log=event=>{if(typeof gtag==='function')gtag('event',event,{sample_name:'hana-to-yohaku'})};
+link.addEventListener('click',()=>log('sample_line_click'));
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.intersectionRatio>=0.5)){observer.disconnect();log('sample_cta_view')}},{threshold:0.5});
+ observer.observe(link);
+}
+})();
+</script>
+<dialog id="notice">見本のため送信されません<form method="dialog"><button>閉じる</button></form></dialog><script src="app.js"></script></body></html>

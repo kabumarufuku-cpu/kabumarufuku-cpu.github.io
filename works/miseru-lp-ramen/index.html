@@ -16,4 +16,24 @@
 <section class="pan"><img src="4.webp" width="1672" height="941" loading="lazy" alt="鉄鍋で焼いた餃子"><h2>餃子は先に。</h2><p>五つで450円。白菜を絞って、肉と生姜をしっかり練ります。麺より少し時間がかかるので、最初に声をかけてください。</p></section>
 <section class="cook"><img src="3.webp" width="1672" height="941" loading="lazy" alt="湯切りする屋台の店主"><h2>太いの、細いの。</h2><p>普段は手もみの太麺です。さっと食べて帰りたい夜は細麺にも替えられます。替え玉は細麺だけ。かため、やわらかめも遠慮なく。</p></section>
 <section class="queue"><h2>赤い提灯の下で</h2><p>丸椅子は八つ。並ぶときは屋台の右側へ。席が空いたら順番にお呼びします。予約は受けていません。お会計は食べ終わってから現金で。</p><p>強い風の日は屋台を畳みます。<br>電話　見本のため非掲載</p></section></main>
-<footer><h2>麺燈くるり舎</h2>火ノ辻町・灯橋駅 南口の高架をくぐってすぐ<br>火〜土 18:00〜翌1:00　最終注文 0:30<br>日・月 休み<hr>見本デザイン(架空のお店です)|アップメンテナンス制作　<a href="/">公式HPへ</a></footer><script src="app.js"></script></html>
+<footer><h2>麺燈くるり舎</h2>火ノ辻町・灯橋駅 南口の高架をくぐってすぐ<br>火〜土 18:00〜翌1:00　最終注文 0:30<br>日・月 休み<hr>見本デザイン(架空のお店です)|アップメンテナンス制作　<a href="/">公式HPへ</a></footer>
+<div id="sample-contact" role="region" aria-label="アップメンテナンスへの制作相談">
+<div style="font-size:13px;letter-spacing:.08em">アップメンテナンス ｜ LP制作のご相談</div>
+<strong style="display:block;font-size:clamp(19px,4vw,26px);margin:12px 0;text-wrap:balance">あなたのお店なら、どんなLPに？</strong>
+<div style="max-width:31em;margin:auto;text-wrap:pretty">トッピングが当たるガチャなど、ご希望をお聞かせください。無料の見本を見てから、ご依頼を決められます。</div>
+<a id="sample-request" href="https://line.me/R/oaMessage/%40201iginr/?%E3%80%8C%E9%BA%BA%E7%87%88%E3%81%8F%E3%82%8B%E3%82%8A%E8%88%8E%E3%80%8D%E3%81%AE%E5%88%B6%E4%BD%9C%E4%BE%8B%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%87%AA%E5%88%86%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%AELP%E3%81%AE%E7%84%A1%E6%96%99%E8%A6%8B%E6%9C%AC%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E5%BA%97%E5%90%8D%E3%83%BB%E5%B1%8B%E5%8F%B7%EF%BC%9A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A" style="display:inline-block;background:#116443;color:white;padding:13px 22px;border-radius:30px;font-weight:700;margin:20px auto 14px;text-decoration:none">LINEで無料見本を相談する</a>
+<div style="font-size:14px"><a href="/#sample" style="color:inherit;text-decoration:underline">ほかの制作例を見る</a>　<a href="/#price" style="color:inherit;text-decoration:underline">料金を見る</a></div>
+</div>
+<style>#sample-contact{box-sizing:border-box;width:100%;padding:38px max(5vw,16px) calc(40px + env(safe-area-inset-bottom));background:#f6f6f1;color:#203c35;font:400 16px/1.8 system-ui,sans-serif;letter-spacing:normal;text-align:center;writing-mode:horizontal-tb;position:relative;z-index:2}</style>
+<script>
+(()=>{
+const link=document.getElementById('sample-request');
+const log=event=>{if(typeof gtag==='function')gtag('event',event,{sample_name:'miseru-lp-ramen'})};
+link.addEventListener('click',()=>log('sample_line_click'));
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.intersectionRatio>=0.5)){observer.disconnect();log('sample_cta_view')}},{threshold:0.5});
+ observer.observe(link);
+}
+})();
+</script>
+<script src="app.js"></script></html>

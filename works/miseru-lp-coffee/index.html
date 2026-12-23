@@ -22,4 +22,24 @@
 <section class="beans"><img src="5.webp" width="1672" height="941" loading="lazy" alt="窓際で珈琲を淹れる店主"><div><h2>明日の朝のぶんも。</h2><p>家ではどんな道具で淹れていますか。ペーパー用、プレス用、お使いの器具に合わせてその場で挽きます。</p><p>中深煎り 100g　900円<br>店内・持ち帰りともに税込表示です。</p><button>豆の取り置きを相談する　↗</button></div></section>
 <section class="visit"><h2>水路のそばの六席</h2><p>朝凪町・水音駅の東口から徒歩四分。<br>水路に沿って二つ目の橋のたもとに、<br>木の引き戸があります。</p><p>9:00 — 18:00　水・木休み<br>お席はご来店順です。<br>電話　見本のため非掲載</p></section></main>
 <footer>見本デザイン(架空のお店です)|アップメンテナンス制作 <a href="/">公式HPへ ↗</a></footer>
+<div id="sample-contact" role="region" aria-label="アップメンテナンスへの制作相談">
+<div style="font-size:13px;letter-spacing:.08em">アップメンテナンス ｜ LP制作のご相談</div>
+<strong style="display:block;font-size:clamp(19px,4vw,26px);margin:12px 0;text-wrap:balance">あなたのお店なら、どんなLPに？</strong>
+<div style="max-width:31em;margin:auto;text-wrap:pretty">一杯ができるまでをスクロールで見せる演出など、ご希望をお聞かせください。無料の見本を見てから、ご依頼を決められます。</div>
+<a id="sample-request" href="https://line.me/R/oaMessage/%40201iginr/?%E3%80%8C%E7%8F%88%E7%90%B2%E5%AE%A4%20%E3%83%A6%E3%82%B2%E3%83%8E%E3%83%AF%E3%80%8D%E3%81%AE%E5%88%B6%E4%BD%9C%E4%BE%8B%E3%82%92%E8%A6%8B%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%E8%87%AA%E5%88%86%E3%81%AE%E3%81%8A%E5%BA%97%E3%81%AELP%E3%81%AE%E7%84%A1%E6%96%99%E8%A6%8B%E6%9C%AC%E3%82%92%E5%B8%8C%E6%9C%9B%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%E5%BA%97%E5%90%8D%E3%83%BB%E5%B1%8B%E5%8F%B7%EF%BC%9A%0A%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A" style="display:inline-block;background:#116443;color:white;padding:13px 22px;border-radius:30px;font-weight:700;margin:20px auto 14px;text-decoration:none">LINEで無料見本を相談する</a>
+<div style="font-size:14px"><a href="/#sample" style="color:inherit;text-decoration:underline">ほかの制作例を見る</a>　<a href="/#price" style="color:inherit;text-decoration:underline">料金を見る</a></div>
+</div>
+<style>#sample-contact{box-sizing:border-box;width:100%;padding:38px max(5vw,16px) calc(40px + env(safe-area-inset-bottom));background:#f6f6f1;color:#203c35;font:400 16px/1.8 system-ui,sans-serif;letter-spacing:normal;text-align:center;writing-mode:horizontal-tb;position:relative;z-index:2}</style>
+<script>
+(()=>{
+const link=document.getElementById('sample-request');
+const log=event=>{if(typeof gtag==='function')gtag('event',event,{sample_name:'miseru-lp-coffee'})};
+link.addEventListener('click',()=>log('sample_line_click'));
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.intersectionRatio>=0.5)){observer.disconnect();log('sample_cta_view')}},{threshold:0.5});
+ observer.observe(link);
+}
+})();
+</script>
+
 <dialog>見本のため送信されません<form method="dialog"><button>閉じる</button></form></dialog><script src="app.js"></script></body></html>
