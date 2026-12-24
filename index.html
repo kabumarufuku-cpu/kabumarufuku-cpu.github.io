@@ -29,7 +29,7 @@
 <script src="/assets/gallery.js" defer></script>
 
 <style>
-#vibe{padding-bottom:0}
+#vibe{padding-bottom:0;scroll-margin-top:75px}
 .vb-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center;margin-bottom:clamp(36px,5vw,72px)}
 .vb-label,.vb-voices b{color:var(--blue);font-weight:750}
 #vibe-title{margin:8px 0 20px;font-family:"Space Grotesk",sans-serif;font-size:clamp(48px,6vw,84px);line-height:1.15}
@@ -108,35 +108,51 @@
 <details class="shortcuts"><summary>見本を店名・業種から探す</summary><nav aria-label="見本へのショートカット" class="quick"><a href="/works/ikiteru-hp/">生きてるHP</a><a href="/works/emo-hp/">エモいHP</a><a href="/works/hana-to-yohaku/">花屋HP</a><a href="/works/miseru-lp-coffee/">魅せるLP カフェ</a><a href="/works/miseru-lp-bread/">パン屋</a><a href="/works/miseru-lp-ramen/">ラーメン</a><a href="/works/miseru-lp-magazine/">美容室</a></nav></details></div></section>
 <section id="shop-guide" style="padding:32px 0"><div class="wrap"><h2 style="font-size:24px">無料HP診断と業種別ガイド</h2><nav style="display:flex;gap:12px 22px;flex-wrap:wrap;text-decoration:underline;text-underline-offset:4px;margin-top:16px"><a href="/shop/check/">無料HP診断</a><a href="/shop/cafe/">飲食店・カフェ</a><a href="/shop/salon/">美容室・ネイルサロン</a><a href="/shop/flower/">花屋・フラワーショップ</a></nav></div></section>
 
+<style>
+#vibe .vb-intro h3{font-size:clamp(23px,2.3vw,36px);line-height:1.45;margin:0 0 16px;letter-spacing:-.04em}
+#vibe .vb-link{display:inline-block;text-decoration:none}
+#vibe .vg-cover{display:block;position:relative;background:#131c30;overflow:hidden;color:white}
+#vibe .vg-cover img{display:block;width:100%;height:auto;max-height:570px;object-fit:cover}
+#vibe .vg-cover span{position:absolute;inset:auto 0 0;padding:60px 18px 20px;background:linear-gradient(transparent,#05091ce8);font-weight:700;text-align:center;font-size:clamp(14px,1.5vw,18px)}
+#vibe .vg-feature{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;background:#090f20;color:#f5f7ff;text-align:left}
+#vibe .vg-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#vibe .vg-tiles img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+#vibe .vg-feature>div+div{padding:clamp(24px,4vw,64px)}
+#vibe .vg-feature h3{color:white;font:italic 900 clamp(32px,4.5vw,68px)/1.15 Arial,sans-serif;letter-spacing:-.055em;margin:10px 0 18px}
+#vibe .vg-feature span,#vibe .vg-feature b{color:#a9dcff}
+#vibe .vg-feature p{color:#eef3ff;margin:0 0 14px;line-height:1.85;font-size:16px}
+#vibe .vg-feature a{display:inline-block;padding:11px 20px;background:#b1dfff;color:#091426;border-radius:32px;font-weight:bold;text-decoration:none;margin-top:8px}
+#vibe .vg-feature small{display:block;color:#c7cee0;margin-top:12px;font-size:14px}
+#vibe .vg-resources{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:28px 0;border-bottom:1px solid #ccd3dd}
+#vibe .vg-resources a{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){#vibe .vg-feature{grid-template-columns:1fr}#vibe .vg-tiles img{aspect-ratio:1.55}#vibe .vg-cover{grid-row:1}#vibe .vg-resources{display:grid;gap:16px}#vibe .vb-pair{margin-bottom:28px}}
+</style>
 <section id="vibe" aria-labelledby="vibe-title">
 <div class="wrap">
 <div class="vb-intro">
 <div>
-<p class="vb-label">写真・音楽の無料素材サイト</p>
+<p class="vb-label">仲間とつくる、君のRPG</p>
 <h2 id="vibe-title">VIBE <span>仕事 × センス</span></h2>
-<p>好きな景色を一枚選んで、音をオンに。夕暮れの海や雨の街など、6つの風景に合わせて音楽が変わります。</p>
-<p><strong>写真も音楽も、すべて無料。</strong> 登録は不要です。</p>
-<a class="vb-link" href="/works/vibe/">VIBEを体験する</a> <div style="margin-top:14px"><a href="/works/vibe/premium/" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:11px 21px;margin:0 auto 17px;background:#171714;color:#f3d492;border-radius:40px;font-size:14px;font-weight:600"><span style="letter-spacing:.12em;font:italic 18px Georgia">✦ Premium</span> 商用写真を探す</a></div>
+<h3>写真を1枚投稿したら、<br>「光の旅人」になった。</h3>
+<p>VIBEは、好きなことを続けるほど自分の役職が育つSNSです。写真を撮る人、絵を描く人、音をつくる人。得意なことが違う仲間と、絵本や映像を一緒につくれます。</p>
+<a class="vb-link" href="https://vibe-try.glowingdance1.chatgpt.site/">VIBEを体験する</a>
+<p class="vb-note">見本の写真で初投稿を試せます。体験版の投稿はこのブラウザにだけ保存されます。</p>
 </div>
-<a class="vb-fan" href="/works/vibe/" aria-label="写真と音楽を選ぶ体験版を開く">
-<img loading="lazy" alt="" src="/works/vibe/1.jpg" width="502" height="502">
-<img loading="lazy" alt="" src="/works/vibe/3.jpg" width="502" height="502">
-<img loading="lazy" alt="夕暮れの海辺でヘッドホンを着けた人物" src="/works/vibe/2.jpg" width="502" height="502">
-</a>
+<a class="vg-cover" href="https://vibe-try.glowingdance1.chatgpt.site/seed.html"><img src="https://vibe-try.glowingdance1.chatgpt.site/seed.jpg" alt="共同制作の絵本『やさしさの種』の表紙" loading="lazy"><span>共同制作の絵本『やさしさの種』を読む</span></a>
 </div>
 <div class="vb-pair">
-<div><div class="vb-mark">Create<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 2Q20 24 1 24Q20 24 20 46Q20 24 39 24Q20 24 20 2ZM38 2Q38 11 30 11Q38 11 38 20Q38 11 46 11Q38 11 38 2Z"/></svg></div>
-<b>クリエイターの方へ · 本体機能</b><h3>投稿するほど、<br>あなたの作品集に。</h3>
-<p>VIBE本体では、投稿した写真や音楽がマイページに並びます。一つの作品を気に入った人が、作者名からほかの作品にも出会えます。</p></div>
-<div><div class="vb-mark">Discover<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(-38 24 24)"/><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(38 24 24)"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></div>
-<b>素材をお探しの方へ · 体験版</b><h3>好きな景色から、<br>ぴったりの音まで。</h3>
-<p>写真をめくりながら、その景色に合う音楽を試聴。気に入った写真も音楽も、無料でダウンロードできます。</p><a class="vb-btn" href="/works/vibe/">無料で試す</a></div><div id="offer"><div class="vb-mark">Hire<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="29" rx="5"/><path d="M16 13V9Q16 5 20 5H28Q32 5 32 9V13M4 23Q24 32 44 23M21 25V31H27V25"/></svg></div><b>経営者・発注担当の方へ</b><h3>この人のセンスを、<br>お店の力に。</h3><p>写真の色づかい、音楽の雰囲気。気に入った作品を手がかりに、依頼したい仕事と予算、希望納期を一通の文章にまとめられます。</p><a class="vb-btn" href="/works/vibe/#offer">オファー文を作る</a></div></div><h3>VIBEの利用イメージ</h3>
-<p class="vb-note">以下の3件は架空のコメントです。実際の利用者の口コミではありません。</p>
-<div class="vb-voices">
-<div><b>写真を撮る人</b><p>「同じ夕焼けでも、どんな音を重ねるかで印象が変わる。次の撮影では、音を先に決めてみたいです。」</p></div>
-<div><b>動画を編集する人</b><p>「短い動画の冒頭に、雨の街と静かな音を合わせたい。映像と音の相性を、その場で試せるのがいいですね。」</p></div>
-<div><b>デザインを学ぶ人</b><p>「森の緑と夕暮れのオレンジ、どちらが表紙に合うかな。両方ダウンロードして、文字を載せて比べてみたいです。」</p></div>
+<div><div class="vb-mark">Discover<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 2Q20 24 1 24Q20 24 20 46Q20 24 39 24Q20 24 20 2ZM38 2Q38 11 30 11Q38 11 38 20Q38 11 46 11Q38 11 38 2Z"/></svg></div><b>才能診断</b><h3>あなたなら、<br>どの役で参加する？</h3><p>物語を考えるのが好き？ それとも、誰かのアイデアを形にするのが得意？ 3つの質問に答えると、自分に合う役割が見つかります。</p><a class="vb-btn" href="https://vibe-try.glowingdance1.chatgpt.site/#talent">3問で診断する</a></div>
+<div><div class="vb-mark">Guild<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(-38 24 24)"/><ellipse cx="24" cy="24" rx="23" ry="10" transform="rotate(38 24 24)"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></div><b>仲間探し</b><h3>物語は書けた。<br>次は、絵を描く仲間。</h3><p>VIBEの制作チームを「ギルド」と呼びます。つくりたい作品や募集中の役割を見ながら、自分の得意を生かせるチームを探せます。</p><a class="vb-btn" href="https://vibe-try.glowingdance1.chatgpt.site/guild.html">ギルドを探す</a></div>
+<div><div class="vb-mark">Nexus<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="29" rx="5"/><path d="M16 13V9Q16 5 20 5H28Q32 5 32 9V13M4 23Q24 32 44 23M21 25V31H27V25"/></svg></div><b>共同制作</b><h3>ひとつの作品に、<br>みんなの名前が残る。</h3><p>文章、挿絵、音楽、朗読。作品を開くと、誰が何を担当したかまでわかります。好きな場面をつくった人を探してみてください。</p><a class="vb-btn" href="https://vibe-try.glowingdance1.chatgpt.site/nexus.html">共同作品を見る</a></div>
 </div>
+<div class="vg-feature">
+<div class="vg-tiles" aria-hidden="true"><img loading="lazy" alt="" src="/works/vibe/0.jpg"><img loading="lazy" alt="" src="/works/vibe/1.jpg"><img loading="lazy" alt="" src="/works/vibe/2.jpg"><img loading="lazy" alt="" src="/works/vibe/3.jpg"><img loading="lazy" alt="" src="https://vibe-try.glowingdance1.chatgpt.site/nexus.jpg"><img loading="lazy" alt="" src="/works/vibe/4.jpg"><img loading="lazy" alt="" src="/works/vibe/5.jpg"><img loading="lazy" alt="" src="https://vibe-try.glowingdance1.chatgpt.site/seed.jpg"><img loading="lazy" alt="" src="https://vibe-try.glowingdance1.chatgpt.site/hero.jpg"></div>
+<div><b>本編限定の投稿ギャラリー</b><h3>VIBE<span>GRAM</span></h3>
+<p>雨の街の青に惹かれたら、その一枚をタップ。色合いや明るさ、作品の種類が近い投稿が続きます。</p>
+<p>写真や画像は3列の一覧から。動画は全画面で1本ずつ。縦にスワイプしながら、次のお気に入りを探せます。</p>
+<a href="https://vibe-your-rpg-1224.glowingdance1.chatgpt.site/vibegram">VIBEGRAMを開く</a><small>本編へのアクセス権とログインが必要です。</small></div>
+</div>
+<div id="offer" class="vg-resources"><strong>素材・制作のご相談</strong><a href="/works/vibe/">無料の写真と音楽</a><a href="/works/vibe/premium/">商用写真を探す</a><a href="/works/vibe/#offer">オファー文を作る</a></div>
 </div></section>
 <!-- サービス：くわしくは各ページへ -->
 <section id="service"><div class="wrap">
@@ -230,7 +246,7 @@
 </main>
 <footer class="ft"><div class="wrap">
 <span>© アップメンテナンス(丸福)｜熊本・東京都北区</span>
-<nav aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#sample">見本</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/support/">公開後サポート</a><a href="/ai/">企業向けAI</a><a href="/column/">コラム</a><a href="https://www.instagram.com/up_maintenance/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/sf50_gh" target="_blank" rel="noopener">X</a><a href="https://bsky.app/profile/up-maintenance.bsky.social" target="_blank" rel="noopener">Bluesky</a></nav>
+<nav aria-label="サイト内リンク"><a href="/">トップ</a><a href="/#sample">見本</a><a href="#vibe">VIBE</a><a href="/hp/">HP制作</a><a href="/lp/">LP制作</a><a href="/support/">公開後サポート</a><a href="/ai/">企業向けAI</a><a href="/column/">コラム</a><a href="https://www.instagram.com/up_maintenance/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/sf50_gh" target="_blank" rel="noopener">X</a><a href="https://bsky.app/profile/up-maintenance.bsky.social" target="_blank" rel="noopener">Bluesky</a></nav>
 </div></footer>
 <div id="chat" style="position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:12px;max-width:calc(100vw - 32px)">
 <div id="chatpanel" role="dialog" aria-label="かんたんチャット" hidden style="width:360px;max-width:100%;height:min(520px,calc(100vh - 110px));box-sizing:border-box;background:#fff;border:1px solid #d6e4f2;border-radius:20px;box-shadow:0 20px 50px #1b2a4140;flex-direction:column;overflow:hidden">
