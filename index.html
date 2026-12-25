@@ -74,6 +74,13 @@
 <a class="cta" href="https://line.me/R/ti/p/@201iginr">LINEで相談</a>
 </nav></div></header>
 <main>
+<div id="ig-vibe" hidden style="background:#10162b;color:white;padding:14px 12px;text-align:center">
+<div style="font:600 14px/1.6 system-ui;letter-spacing:.04em">VIBE ｜ 仲間と作品をつくるSNS</div>
+<div style="display:flex;gap:9px;max-width:480px;margin:10px auto 0">
+<a style="flex:1;background:#f7e6bd;color:#19172a;border-radius:12px;font:700 14px/1.5 system-ui;text-decoration:none;padding:12px 2px" href="https://vibe-try.glowingdance1.chatgpt.site/?via=ig">体験版を試す<small style="display:block;font-size:11px">登録不要</small></a>
+<a style="flex:1;background:#dedbff;color:#19172a;border-radius:12px;font:700 14px/1.5 system-ui;text-decoration:none;padding:12px 2px" href="https://vibe-your-rpg-1224.glowingdance1.chatgpt.site/?join=1&amp;from=share&amp;via=ig">VIBE本体へ<small style="display:block;font-size:11px">新規登録・ログイン</small></a>
+</div></div>
+<script>if(new URLSearchParams(location.search).get('utm_source')==='instagram')document.getElementById('ig-vibe').hidden=false;</script>
 <!-- HERO：結論(見本へすぐ飛べる) -->
 <section aria-labelledby="h1" class="hero"><div class="wrap">
 <div>
@@ -296,6 +303,6 @@ document.getElementById('chatform').onsubmit=function(e){e.preventDefault();send
 })();
 </script>
 <script>
-(()=>{const via=new URLSearchParams(location.search).get('via');if(!['ig','tt','bs','yt','line'].includes(via))return;for(const link of document.querySelectorAll('#vibe a.vb-link')){const url=new URL(link.href);url.searchParams.set('via',via);link.href=url.href}})();
+(()=>{const q=new URLSearchParams(location.search),via=q.get('via')||(q.get('utm_source')==='instagram'?'ig':'');if(!['ig','tt','bs','yt','line'].includes(via))return;for(const link of document.querySelectorAll('#vibe a.vb-link')){const url=new URL(link.href);url.searchParams.set('via',via);link.href=url.href}})();
 </script></body>
 </html>
