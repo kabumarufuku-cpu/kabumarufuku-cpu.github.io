@@ -18,16 +18,22 @@ function updateSpin(){
  spin.innerHTML=paused?'<b>▷</b> 見渡す':'<b>Ⅱ</b> 見渡しを止める'
  spin.setAttribute('aria-pressed',String(!paused))
 }
+function wideView(){return current===0||current===4}
 function paintView(){
- if(!current||current===4||moving)return
+ if(moving)return
+ if(wideView()){
+  const range=current===4?5.6:4.1
+  active.style.transform='translate3d('+(-range*angle)+'%,0,0) scale('+(1+(range*2+1.8)*focusDepth/100)+')'
+  return
+ }
  if(canDraw){drawFrame(current,angle,focusDepth);canvas.classList.add('active')}
  else active.style.transform='scale('+(1+.23*Math.abs(angle))+') translateX('+(-8*angle)+'%)'
 }
 function lookAround(now){
- if(!current||current===4||moving)return
+ if(moving)return
  if(!paused&&!document.querySelector('dialog').open&&!document.hidden&&!drag){
  let elapsed=previous?Math.min(65,now-previous):0
-  focusDepth=Math.min(1,focusDepth+elapsed/4800);phase+=elapsed*.00019
+  focusDepth=Math.min(1,focusDepth+elapsed/(wideView()?6000:4800));phase+=elapsed*(wideView()?2*Math.PI/48000:.00019)
  angle=Math.sin(phase)*focusDepth
  paintView()
  }
@@ -36,15 +42,15 @@ function lookAround(now){
 }
 function resetView(){
  cancelAnimationFrame(viewFrame);phase=previous=angle=focusDepth=0;drag=null
- spin.hidden=!current||current===4;updateSpin()
- if(current&&current!==4)viewFrame=requestAnimationFrame(lookAround)
+ updateSpin()
+ viewFrame=requestAnimationFrame(lookAround)
 }
 ready.then(ok=>{canDraw=ok})
 spin.onclick=()=>{paused=!paused;updateSpin()}
-window.addEventListener('resize',()=>{if(current&&!moving)paintView()})
+window.addEventListener('resize',paintView)
 const stage=$('main')
 stage.addEventListener('pointerdown',e=>{
- if(!current||current===4||moving||e.target.closest('a,button,footer,header')||e.button!==0)return
+ if(moving||e.target.closest('a,button,footer,header')||e.button!==0)return
  drag={x:e.clientX,angle};stage.setPointerCapture(e.pointerId)
 })
 stage.addEventListener('pointermove',e=>{

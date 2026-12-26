@@ -50,8 +50,8 @@ textarea{height:95px}#status{font-size:14px;margin-top:15px}
 #view.active{display:block;z-index:0;pointer-events:none}
 #scene:has(+ .veil){pointer-events:none}
 #view.active~#scene{visibility:hidden}
-body:not([data-page="0"]) main{touch-action:pan-y;cursor:grab}
-body:not([data-page="0"]) main:active{cursor:grabbing}
+main{touch-action:pan-y;cursor:grab}
+main:active{cursor:grabbing}
 #spin{position:absolute;bottom:4vh;right:3vw;background:#fff9e9df;border:1px solid #947c54;padding:10px 15px;letter-spacing:.05em;font-size:14px}
 #spin b{font-weight:400;margin-right:5px}
 .changing #spin{display:none}
@@ -61,7 +61,7 @@ body:not([data-page="0"]) main:active{cursor:grabbing}
 #sound svg{width:24px}
 @media(max-width:760px){#full{display:none}#sound{right:5vw;font-size:12px;gap:4px;flex-direction:column}}
 body[data-page="4"] .room{filter:none}
-body[data-page="4"] main{cursor:default}
+
 body[data-page="4"] .veil{background:linear-gradient(#fff3db70,transparent 26%,transparent 79%,#f9ead2ef)}
 body[data-page="4"] footer{bottom:3.1vh}
 .enter{display:inline-block;background:#443528;color:#fff7e7;border:1px solid #503924;box-shadow:0 4px 14px #30221942,inset 0 0 0 4px #443528,inset 0 0 0 5px #bb9865;text-shadow:none;padding:15px 46px 13px;letter-spacing:.2em;font-size:20px;transition:.3s}
