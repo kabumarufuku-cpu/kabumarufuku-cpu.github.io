@@ -92,6 +92,12 @@ $('#copy').onclick=async()=>{let msg=['イベントについてのご相談','�
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').hidden=true}}
 if(!document.fullscreenEnabled)$('#full').hidden=true
 document.onfullscreenchange=()=>$('#full span').textContent=document.fullscreenElement?'解除':'全画面'
+let walkEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const travelButton=document.createElement('button')
+travelButton.className='travel'
+function travelLabel(){travelButton.textContent='歩行演出 '+(walkEnabled?'ON':'OFF');travelButton.setAttribute('aria-pressed',String(walkEnabled))}
+travelButton.onclick=()=>{walkEnabled=!walkEnabled;travelLabel()}
+travelLabel();document.querySelector('main').append(travelButton)
 let trip=0
 async function walk(i,push=true){
  modal.close()
@@ -101,14 +107,14 @@ async function walk(i,push=true){
  if(push&&location.protocol!=='file:')history.pushState({},'',pages[i][0]+'.html')
  cancelAnimationFrame(viewFrame);drag=null;moving=true;document.body.classList.add('walking');$('main').inert=true
  let frame
- finish=()=>{++trip;cancelAnimationFrame(frame);canvas.classList.remove('active');active.remove();active=room(i);ambience(i);current=i;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true;moving=false;if(openForm)details()}
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish()
+ finish=()=>{++trip;cancelAnimationFrame(frame);document.getElementById('passage')?.remove();canvas.classList.remove('active');active.remove();active=room(i);ambience(i);current=i;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true;moving=false;if(openForm)details()}
+ if(!walkEnabled)return finish()
  $('#skip').hidden=false;$('#skip').onclick=finish
- let ok=await ready
+ let ok=canDraw
  if(token!==trip)return
  const legs=[]
- if(from)legs.push([from,true,from===4?5900:8100])
- if(i)legs.push([i,false,i===4?4900:i===1?6600:7200])
+ if(from)legs.push([from,true,from===4?6500:10600])
+ if(i)legs.push([i,false,i===4?5600:i===1?9000:9500])
  if(from&&ok&&focusDepth>.001){
  const begin=performance.now(),initial=angle
  await new Promise(resolve=>{
@@ -126,9 +132,9 @@ async function walk(i,push=true){
  function tick(now){
   const [n,reverse,ms]=legs[idx],t=Math.max(0,Math.min(1,(now-start)/ms))
   if(t>.48)ambience(reverse?0:n);
-  if(ok){drawFrame(n,reverse,t);canvas.classList.add('active')}
-  else {active.style.opacity=Math.abs(2*t-1);active.style.backgroundImage='url('+((t<.5?reverse:!reverse)?(n===4?5:n):0)+'.webp)'}
-  if(t===1){if(++idx===legs.length)return finish();start=now+850}
+  canvas.classList.remove('active')
+  corridorFallback(n,reverse,t)
+  if(t===1){if(++idx===legs.length)return finish();document.getElementById("passage")?.remove();start=now+850}
   frame=requestAnimationFrame(tick)
  }
  frame=requestAnimationFrame(tick)

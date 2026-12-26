@@ -110,11 +110,20 @@
     })
     const pair=find('.showcase .pair')
     pair.querySelector('.museum-preview')?.remove()
+    pair.querySelector('iframe')?.remove()
     if(row[0]==='/works/museum/5.webp'){
       const link=document.createElement('a')
       link.className='museum-preview'
       link.href='/works/museum/'
       link.innerHTML='<span>PALAIS LUMIÈRE</span><b>美術館風デザインを体験する</b>'
+      if(!still.matches){
+        const preview=document.createElement('iframe')
+        preview.src='/works/museum/tour.html'
+        preview.title='美術館の廊下を歩くプレビュー'
+        preview.tabIndex=-1
+        preview.style.cssText='position:absolute;inset:0;border:0;width:100%;height:100%;pointer-events:none'
+        pair.querySelector('.wide').append(preview)
+      }
       pair.append(link)
     }
     current=next

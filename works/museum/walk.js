@@ -131,6 +131,9 @@ void main(){
   return;
  }
  float c=cos(heading),s=sin(heading);
+ float level=smoothstep(.04,.39,progress)*(1.-smoothstep(.79,1.,progress));
+ screen.y+=.155*level;
+ screen.x*=1.+.34*level;
  vec3 ray=vec3(c*screen.x+s,screen.y,c-s*screen.x);
  vec3 col=draw(eye,ray);
  vec2 st=uv(screen);
@@ -156,21 +159,21 @@ function setup(){
 }
 const ready=Promise.all(paintings.map(im=>im.decode())).then(setup).catch(e=>{console.error(e);return false})
 function drawFrame(n,back,t,look=null,focus=1){
- let k=Math.min(1.6,1800/innerWidth,devicePixelRatio)
+ let k=Math.min(1.25,1200/innerWidth,devicePixelRatio)
  let w=Math.round(innerWidth*k),h=Math.round(innerHeight*k)
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
  const u=name=>gl.getUniformLocation(program,name)
  ;['hall','corridor','target','art'].forEach((name,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,textures[[0,1,n===4?5:n,4][j]]);gl.uniform1i(u(name),j)})
  const smooth=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)}
  const turn=back&&n!==4?.22:0
- let f=Math.max(0,(t-turn)/(1-turn)),p=f-Math.sin(2*Math.PI*f)*.093
- let door=back?0:[0,0,-.50,.50][n]
- let z=p*2.55,phase=p*Math.PI*15,weight=Math.sin(f*Math.PI)
- let x=door*smooth(z/.91)+.0038*weight*Math.sin(phase)
- let yaw=back?-Math.PI/2*(1-smooth(t/turn)):door*.75*Math.sin(Math.PI*Math.min(1,z/.85))
+ let f=Math.max(0,(t-turn)/(1-turn)),p=f-Math.sin(2*Math.PI*f)*.023
+ let door=back||n===4?0:[0,0,-.50,.50][n]
+ let z=p*2.55,phase=f*Math.PI*14,weight=Math.sin(f*Math.PI)
+ let x=door*smooth(z/.91)+.006*weight*Math.sin(phase)
+ let yaw=turn>0?-Math.PI/2*(1-smooth(t/turn)):door*.75*Math.sin(Math.PI*Math.min(1,z/.85))
  gl.uniform1f(u('wing'),n);gl.uniform2f(u('res'),w,h);gl.uniform1f(u('door'),door);gl.uniform1f(u('back'),+back)
  gl.uniform1f(u('progress'),p);gl.uniform1f(u('heading'),yaw+.002*weight*Math.sin(phase))
- gl.uniform3f(u('eye'),x,.0032*weight*Math.sin(2*phase),z)
+ gl.uniform3f(u('eye'),x,.0055*weight*Math.sin(2*phase),z)
  gl.uniform1f(u('viewMode'),look===null?0:1)
  if(look!==null){
   let aspect=Math.min(1,w/h/1.77778),amount=Math.abs(look)
@@ -182,4 +185,53 @@ function drawFrame(n,back,t,look=null,focus=1){
   gl.uniform1f(u('viewMode'),zoom)
  }
  gl.drawArrays(gl.TRIANGLES,0,3)
+}
+
+// CSS perspective hallway for browsers without a working WebGL context.
+function corridorFallback(n,back,t){
+ const room=document.querySelector('.room')
+ let stage=document.getElementById('passage')
+ if(n===4){
+  if(!stage){
+   stage=document.createElement('div');stage.id='passage'
+   stage.style.cssText='position:absolute;inset:0;background:center/cover url(0.webp);pointer-events:none'
+   document.querySelector('main').prepend(stage)
+  }
+  const p=back?t:1-t,step=p*10*Math.PI
+  room.style.backgroundImage='url(5.webp)'
+  room.style.transformOrigin='50% 70%'
+  room.style.transform='translateY('+(-20*p)+'%) translate('+Math.sin(step)*3+'px,'+Math.sin(step*2)*5+'px) scale('+(1/(1-.94*p))+')'
+  room.style.opacity=Math.min(1,(1-p)*6)
+  stage.style.transform='scale('+(1+.12*(p-1))+')'
+  return
+ }
+ if(!stage){
+  stage=document.createElement('div');stage.id='passage'
+  stage.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#e6cfaa;perspective:650px;perspective-origin:50% 56%'
+  stage.innerHTML='<div style="position:absolute;left:50%;top:56%;transform-style:preserve-3d"></div>'
+  document.querySelector('main').prepend(stage)
+  const plane=(css,html='')=>{let el=document.createElement('div');el.style.cssText='position:absolute;backface-visibility:visible;'+css;el.innerHTML=html;stage.firstChild.append(el)}
+  for(let side of [-1,1]){
+   let html=''
+   for(let j=0;j<6;j++){
+    let id=(2*j+(side>0?1:0)+n*3+(back?7:0))%16
+    html+='<div style="position:absolute;left:'+((side>0?j:5-j)*620+118)+'px;top:'+(145+j%3*34)+'px;width:'+(345-38*(j%3))+'px;height:'+(292+j%2*68)+'px;background:url(4.webp) '+(id%4*100/3)+'% '+(Math.floor(id/4)*100/3)+'%/400% 400%;border:15px ridge #b38b51;box-shadow:0 9px 22px #59371577"></div>'
+   }
+   plane('width:3720px;height:800px;left:-1860px;top:-510px;transform:translate3d('+(side*420)+'px,0,-1860px) rotateY('+(side*90)+'deg);background:repeating-linear-gradient(90deg,#ad8865,#fff2cf 24px,#dfc7a0 45px,#f4e5ce 280px,#e1c69b 620px)',html)
+  }
+  for(let y of [-510,290])plane('width:842px;height:3720px;left:-421px;top:-1860px;transform:translate3d(0,'+y+'px,-1860px) rotateX(90deg);background:'+(y>0?'repeating-conic-gradient(#b69a79 0 25%,#f6e6c8 0 50%) 0 0/190px 190px':'repeating-linear-gradient(#b49167,#f7e7cc 25px,#e4c492 310px)'))
+  plane('width:844px;height:802px;top:-511px;left:-422px;transform:translateZ(-3720px);background:center/cover url('+(back?0:n===4?5:n)+'.webp)')
+ }
+ const file=n===4?5:n
+ const weight=Math.sin(t*Math.PI)
+ const phase=t*14*Math.PI
+ const dir=back?0:[0,0,1,-1][n]
+ const drift=dir*75*Math.sin(Math.min(t*3.5,1)*Math.PI)
+ const scale=Math.min(innerWidth/1050,innerHeight/680,1.35)
+ stage.style.perspective=(scale*650)+'px'
+ stage.firstChild.style.transform='scale3d('+scale+','+scale+','+scale+') translate3d('+(drift+Math.sin(phase)*11*weight)+'px,'+Math.cos(phase*2)*8*weight+'px,'+(-570+4620*t)+'px)'
+ room.style.backgroundImage='url('+(t<.5?(back?file:0):(back?0:file))+'.webp)'
+ room.style.transformOrigin=t<.5?((50-dir*25)+'% 65%'):'50% 60%'
+ room.style.transform=t<.5?'translate('+dir*t*52+'%,'+(-t*13)+'%) scale('+(1+t*t*18)+')':'scale('+(1+.16*(t-.78))+')'
+ room.style.opacity=Math.min(1,Math.max(0,(.265-t)/.115,(t-.81)/.13))
 }

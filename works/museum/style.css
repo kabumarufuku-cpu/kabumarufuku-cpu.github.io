@@ -78,3 +78,11 @@ body[data-page="4"] .control{background:#fff3dcdb;box-shadow:0 0 13px 7px #fff3d
 .walking .sample-return{display:none}
 @media(max-width:850px){.sample-return{top:14vh;bottom:auto;font-size:13px;padding:8px 11px}}
 @media(max-height:510px){.sample-return{top:17vh;bottom:auto}}
+
+.travel{position:absolute;left:3vw;bottom:calc(4vh + 52px);font-size:14px;background:#fff9e9ec;border:1px solid #947c54;padding:9px 13px;z-index:2}
+.travel[aria-pressed="false"]{background:#473727;color:white}.walking .travel{display:none}
+@media(max-width:850px){.travel{top:calc(14vh + 44px);bottom:auto;font-size:13px;padding:8px 10px}}
+@media(max-height:530px){.travel{top:calc(17vh + 44px);bottom:auto}}
+.walking #scene{overflow:visible}
+.walking .room{will-change:transform,opacity}
+#passage>div{will-change:transform}
