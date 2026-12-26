@@ -20,7 +20,7 @@ function updateSpin(){
 }
 function paintView(){
  if(!current||current===4||moving)return
- if(canDraw){drawFrame(current,false,0,angle,focusDepth);canvas.classList.add('active')}
+ if(canDraw){drawFrame(current,angle,focusDepth);canvas.classList.add('active')}
  else active.style.transform='scale('+(1+.23*Math.abs(angle))+') translateX('+(-8*angle)+'%)'
 }
 function lookAround(now){
@@ -48,7 +48,7 @@ stage.addEventListener('pointerdown',e=>{
  drag={x:e.clientX,angle};stage.setPointerCapture(e.pointerId)
 })
 stage.addEventListener('pointermove',e=>{
- if(!drag)return
+ if(!drag||Math.abs(drag.x-e.clientX)<4)return
  paused=true;focusDepth=1;updateSpin()
  angle=Math.max(-1,Math.min(1,drag.angle+(drag.x-e.clientX)*2/innerWidth))
  phase=Math.PI-Math.asin(angle);paintView()
@@ -92,97 +92,66 @@ $('#copy').onclick=async()=>{let msg=['イベントについてのご相談','�
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').hidden=true}}
 if(!document.fullscreenEnabled)$('#full').hidden=true
 document.onfullscreenchange=()=>$('#full span').textContent=document.fullscreenElement?'解除':'全画面'
-let walkEnabled=true
-const travelButton=document.createElement('button')
-travelButton.className='travel'
-function travelLabel(){travelButton.textContent='歩行演出 '+(walkEnabled?'ON':'OFF');travelButton.setAttribute('aria-pressed',String(walkEnabled))}
-travelButton.onclick=()=>{walkEnabled=!walkEnabled;travelLabel()}
-travelLabel();document.querySelector('main').append(travelButton)
-let trip=0
-const footsteps=document.createElement('video')
-footsteps.id='footsteps'
-footsteps.playsInline=true
-footsteps.setAttribute('aria-label','自分の目線で館内を歩く')
-footsteps.preload='none'
-document.querySelector('main').append(footsteps)
-function walk(i,push=true){
+function visit(i,push=true){
  modal.close()
  if(moving)finish(false)
  if(i===current)return
- const token=++trip,from=current,openForm=i===3&&from!==0
- cancelAnimationFrame(viewFrame);drag=null;moving=true
- document.body.classList.add('walking');$('main').inert=true
+ const from=current,openForm=i===3&&from!==0
+ cancelAnimationFrame(viewFrame)
+ drag=null;moving=true
+ document.body.classList.add('changing')
+ $('main').inert=true
+ let animations=[],timer,sequence=0
  const stops=from&&i?[0,i]:[i]
- let leg=0,anim=[],next,timeout,raf
- const clear=()=>{
-  clearTimeout(timeout);cancelAnimationFrame(raf)
-  footsteps.pause();footsteps.style.opacity='0'
-  anim.forEach(a=>a.cancel());anim=[]
+ function clear(){
+  clearTimeout(timer)
+  for(const animation of animations)animation.cancel()
+  animations=[]
+  canvas.classList.remove('active')
+  $('#scene').style.visibility=''
  }
  finish=(commit=true)=>{
-  ++trip;clear();$('#scene').style.visibility='';canvas.classList.remove('active')
-  $('#scene').replaceChildren();active=room(i);ambience(i);current=i
+  if(!moving)return
+  clear()
+  $('#scene').replaceChildren()
+  active=room(i);current=i;ambience(i)
   if(commit&&push&&location.protocol!=='file:')history.pushState({},'',pages[i][0]+'.html')
-  moving=false;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true
+  moving=false;render();document.body.classList.remove('changing')
+  $('main').inert=false;$('#skip').hidden=true
   if(commit&&openForm)details()
  }
- if(!walkEnabled)return finish()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish()
  $('#skip').hidden=false;$('#skip').onclick=()=>finish()
- const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
- function playLeg(){
-  if(token!==trip)return
-  const to=stops[leg],origin=leg?0:from,entry=origin===4
-  const dir=origin===0?(to===2?1:to===3?-1:0):0
-  const src=entry?4:to===4?5:to
-  const duration=entry?8400:10800
-  const steps=entry?15:19
-  next=room(to);next.style.opacity='0';next.style.backgroundSize='cover'
-  // Move the original scene immediately, even when no media has decoded.
-  const startFrames=[],endFrames=[]
-  const count=steps*12
-  for(let j=0;j<=count;j++){
-   const t=j/count,step=t*steps*Math.PI,weight=Math.sin(t*Math.PI)
-   const p=smooth(t/.83),zoom=1+(entry?5.3:2.45)*p+.14*t
-   const dx=dir*25*(zoom-1),dy=-(entry?20:12)*(zoom-1)
-   const bob='translate('+(4.3*weight*Math.sin(step))+'px,'+(5*weight*Math.sin(2*step))+'px) '
-   startFrames.push({transform:bob+'translate('+dx+'%,'+dy+'%) scale('+zoom+')'})
-   endFrames.push({opacity:smooth((t-.37)/.35),transform:bob+'scale('+(1+.012*weight)+')'})
+ function transition(){
+  const origin=sequence?0:from,to=stops[sequence]
+  const outgoing=canvas.classList.contains('active')?canvas:active
+  const next=room(to)
+  next.style.opacity='0'
+  if(outgoing===canvas){active.style.visibility='hidden';$('#scene').style.visibility='visible'}
+  const x=origin===0?([50,50,25,75,50][to]):50
+  const y=origin===4?70:62
+  outgoing.style.transformOrigin=x+'% '+y+'%'
+  const initial=getComputedStyle(outgoing).transform
+  const duration=4400
+  const zoom=origin===4?3.2:origin===0?2.65:1.55
+  const shift=origin===0?(50-x)*.72:0
+  const exit=outgoing.animate([
+   {transform:initial==='none'?'scale(1)':initial},
+   {transform:'translateX('+shift+'%) scale('+zoom+')'}
+  ],{duration,fill:'both',easing:'cubic-bezier(.4,0,.28,1)'})
+  const enter=next.animate([{opacity:0,offset:0},{opacity:0,offset:.32},{opacity:1,offset:.83},{opacity:1,offset:1}],{duration,fill:'both',easing:'ease-in-out'})
+  animations=[exit,enter]
+  timer=setTimeout(()=>ambience(to),duration*.34)
+  enter.onfinish=()=>{
+   if(!moving||!animations.includes(enter))return
+   if(++sequence===stops.length)return finish()
+   clear();active.remove();active=next;active.style.opacity='1'
+   timer=setTimeout(transition,450)
   }
-  active.style.transformOrigin='50% 50%';next.style.transformOrigin='50% 56%'
-  anim=[active.animate(startFrames,{duration,fill:'both'}),next.animate(endFrames,{duration,fill:'both'})]
-  if(canvas.classList.contains('active')){
-   $('#scene').style.visibility='visible'
-   anim.push($('#scene').animate([{opacity:0},{opacity:1}],{duration:480,fill:'both'}))
-  }
-  const start=performance.now()
-  let attempted=false,switched=false,last=-1,changed=start
-  footsteps.muted=document.getElementById('sound').getAttribute('aria-pressed')!=='true'
-  footsteps.volume=.74;footsteps.src='route'+src+'.mp4?v=pov4';footsteps.load()
-  function tick(now){
-   if(token!==trip)return
-   const t=(now-start)/duration
-   if(t>.08&&canvas.classList.contains('active')){canvas.classList.remove('active');$('#scene').style.visibility=''}
-   if(!attempted&&t>=.16){
-    attempted=true
-    footsteps.play().catch(()=>{if(token===trip&&!footsteps.muted){footsteps.muted=true;footsteps.play().catch(()=>{})}})
-   }
-   if(footsteps.currentTime!==last){last=footsteps.currentTime;changed=now}
-   const live=attempted&&footsteps.readyState>=2&&!footsteps.paused&&last>0&&now-changed<450
-   const opacity=live?smooth((t-.17)/.16)*(1-smooth((t-.82)/.17)):0
-   footsteps.style.opacity=opacity
-   if(!switched&&t>.55){ambience(to);switched=true}
-   if(t<1)raf=requestAnimationFrame(tick)
-   else{
-    if(++leg>=stops.length){finish();return}
-    clear();active.remove();active=next;active.style.opacity='1';active.style.transform=''
-    timeout=setTimeout(playLeg,480)
-   }
-  }
-  raf=requestAnimationFrame(tick)
  }
- playLeg()
+ transition()
 }
-document.addEventListener('click',e=>{let a=e.target.closest('a[data-i]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();walk(+a.dataset.i)}})
-window.onpopstate=()=>walk(route(),false)
+document.addEventListener('click',e=>{let a=e.target.closest('a[data-i]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();visit(+a.dataset.i)}})
+window.onpopstate=()=>visit(route(),false)
 document.addEventListener('keydown',e=>{if(moving&&e.key==='Escape')finish()})
 pages.forEach((p,i)=>{let img=new Image();img.src=(i===4?5:i)+'.webp'})
