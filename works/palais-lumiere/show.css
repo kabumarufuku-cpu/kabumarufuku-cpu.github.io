@@ -1,0 +1,52 @@
+.inside.room:not(.walking) .guide{position:fixed;display:flex;bottom:15px;left:50%;transform:translateX(-50%);background:#fff6e1f7;box-shadow:0 4px 20px #21160866;border:1px solid #995f36;padding:3px 9px;border-radius:40px;z-index:4;white-space:nowrap}
+.guide button{background:none;color:#2d4032;font-size:14px;padding:7px 15px;margin:0}
+.guide button:hover{color:#a44525}
+.room .pause{display:block}
+.reading .letter{z-index:7;top:49%;max-height:74dvh}
+.reading .guide,.reading .direction{visibility:hidden}
+.dismiss{float:right;position:sticky;top:0;background:#21483f;color:white;font-size:13px;padding:6px 14px;z-index:1}
+.pan nav a:first-child{font-size:max(1.92vw,3.4dvh);letter-spacing:.04em}
+@media(max-aspect-ratio:6/5){body[data-page=world] .direction{bottom:82px}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+.guide button{padding:6px 12px;font-size:13px}
+.reading .letter{top:auto;bottom:6%;max-height:76dvh}
+.room .art{height:100dvh;background-size:max(101vw,202dvh) auto}
+}
+@media(max-height:560px){.guide{bottom:4px!important}}
+body.room .bar .pause{display:block}
+@media(max-width:390px){.bar>*{padding:7px 6px;font-size:11px}}
+.reading .letter{overflow:auto}
+.greeting{position:fixed;z-index:6;top:13%;left:50%;transform:translateX(-50%);max-width:94vw;padding:8px 20px;color:#463424;border-radius:30px;background:#fff8e6f5;border:2px solid #c89f5f;font:600 clamp(15px,1.5vw,24px)/1.6 "Yu Mincho",serif;white-space:nowrap;pointer-events:none;box-shadow:0 5px 20px #36261244}
+.reading .greeting:not([hidden]){display:block}
+@media(max-height:530px){.greeting{top:18%}}
+.sunrise{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 50% 47%,#fffef8 0%,#fffbe6 30%,#ffebaecc 62%,#ffcd7733 100%)}
+.sunrise:before,.sunrise:after{content:"";position:absolute;inset:-55%;background:repeating-conic-gradient(from 3deg at 50% 49%,#fffdea00 0deg,#fffeefaa 3deg,#fffff500 7deg,#fff7ca00 17deg);filter:blur(8px)}
+.sunrise:after{background:radial-gradient(ellipse closest-side,#fff 2%,#fffef8 22%,transparent 70%)}
+.sunrise.bloom{animation:dawn 2.15s both}
+.sunrise.bloom:before{animation:ray 2.15s both}
+@keyframes dawn{
+0%{opacity:0;transform:translateY(4%) scale(.055,.44);border-radius:50%;filter:blur(20px)}
+22%{opacity:.56;transform:scale(.3,.88);border-radius:50%;filter:blur(28px)}
+48%{opacity:.98;transform:scale(1.55);filter:blur(5px)}
+60%{opacity:.89;transform:scale(1.6)}
+100%{opacity:0;transform:scale(1.85)}}
+@keyframes ray{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){.sunrise{display:none}}
+.guide{display:none}
+.art #live{display:block;position:absolute;inset:auto;left:var(--fx);top:var(--fy);width:max(101vw,202dvh);height:auto;max-width:none;transform:translate(calc(-1 * var(--fx)),calc(-1 * var(--fy)));opacity:1;transition:none;pointer-events:none}
+.room .art{height:100dvh;background-size:max(101vw,202dvh) auto}
+.room .greeting{top:auto;bottom:13%;font-size:clamp(14px,1.25vw,22px)}
+@media (max-height:520px){.room .greeting{bottom:20%}}
+body.room .art{animation:none;transform:none}
+body[data-page=world] .guide{display:none}
+body.room .letter{right:3%;width:min(43vw,555px);max-height:72dvh;top:52%}
+body.room .greeting{left:26%;bottom:6%}
+body.room .spark{display:none}
+@media(max-width:820px){
+body.room .letter{width:94%;max-height:46dvh;bottom:2%;top:auto}
+body.room .greeting{left:50%;bottom:50%}
+}
+@media(max-aspect-ratio:6/5){body[data-page=world] .direction{bottom:12px}}
+
+.walking .pan nav,.walking .direction{pointer-events:none}
+@media(max-width:820px){.letter .dismiss{position:relative;display:block;float:none;margin:0 0 0 auto;padding:4px 12px}.letter section{padding-top:2px}.letter h1{margin-top:5px}}

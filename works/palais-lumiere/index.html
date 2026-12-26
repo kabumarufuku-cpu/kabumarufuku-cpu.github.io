@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="book.css"><title>Palais Lumière｜イベント企画運営</title>
+<body class="entry"><div class="book">
+<div class="mast"><span class="brand">✴ Palais Lumière</span><span>イベント企画運営</span></div>
+<div class="scene"><img src="festival.webp" alt="楽団が演奏するお祭りの広場"><div class="doors"><i></i><i></i></div><a class="enter" href="#world"><span>✧　扉を開ける　✧</span></a>
+</div></div>
+<div class="walk"><div class="pan"><img src="plaza-base.webp" alt="お祭りの広場"><canvas width="1672" height="941" aria-hidden="true"></canvas>
+<nav aria-label="広場の看板"><a href="#company">会社案内</a><a href="#contact">イベント相談</a><a href="#service">企画運営</a></nav></div></div>
+<div class="places"><div class="art"><canvas id="live" aria-hidden="true" width="2048" height="1024"></canvas></div><div class="spark"></div></div>
+<div class="bar"><a class="back" href="#top">← 入口へ</a><button class="pause">動きを止める</button><button class="sound">♫ 音楽 ON</button></div>
+<div class="direction"><button class="left">‹ 会社案内</button><button class="right">企画運営 ›</button></div>
+<audio loop preload="auto" src="Parade.mp3"></audio>
+<link rel="stylesheet" href="journey.css">
+<div tabindex="-1" class="letter" data-place="company" hidden><section class="company"><div><small>✴　About us</small><h1>会社案内</h1><h2>Palais Lumière</h2><p>音楽に誘われて足を止めたら、隣のお店の人と話が弾んだ。帰り道、子どもに「また来ようね」と言われた。</p><p>私たちがつくりたいのは、そんな小さな出会いのある一日です。主催者の方の想いを伺い、来場する人の目線で、会場のつくり方から当日の進行まで一緒に考えます。</p><dl><dt>屋号</dt><dd>Palais Lumière（仮称）</dd><dt>事業内容</dt><dd>イベントの企画運営</dd></dl></div><img src="festival.webp" alt="イベント相談を囲む人々"></section></div><div tabindex="-1" class="letter" data-place="contact" hidden><section id="contact"><h1>イベントのご相談</h1><small>✴　Contact</small><h2>どんな一日にしましょうか。</h2><p>決まっているところだけご記入ください。<br>相談文をコピーして、Threadsのメッセージに貼り付けてお送りください。</p>
+<textarea aria-label="相談文">イベントについて相談したいです。
+開催時期：
+場所：
+予定人数：
+やってみたいこと：</textarea>
+<button>相談文をコピー</button> <a class="btn" href="https://www.threads.com/@chi_t_omi" target="_blank" rel="noopener">Threadsを開く ↗</a><output aria-live="polite"></output></section>
+<script>const field=document.querySelector('textarea');document.querySelector('#contact button').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(field.value)}catch{field.select();ok=document.execCommand('copy')}document.querySelector('output').textContent=ok?'コピーしました。メッセージはまだ送信されていません。':'相談文を選択してコピーしてください。'}</script></div><div tabindex="-1" class="letter" data-place="service" hidden><section><small>✴　Events</small><h1>イベント企画運営</h1><p>街のマルシェからイベント相談イベントまで、企画と当日の運営をお手伝いします。</p></section><section id="service"><small>✴　Our Services</small><h2>イベントづくりで、できること</h2><div class="grid">
+<div><i>01</i><h3>企画を考える</h3><p>誰に来てほしいか、どんな時間を過ごしてほしいか。お話を伺い、季節や場所に合う催しを一緒に考えます。</p></div>
+<div><i>02</i><h3>会場をつくる</h3><p>入口から見える景色や、お店を巡る順路、ひと休みできる場所まで。来場者の目線で会場の配置を考えます。</p></div>
+<div><i>03</i><h3>当日を支える</h3><p>開場前の準備から来場者のご案内、イベント相談の進行まで。スタッフの役割と時間を決め、当日の運営を支えます。</p></div></div></section>
+<section id="flow"><small>✴　How it works</small><h2>ご相談の流れ</h2>
+<details open><summary>01　ご希望をお聞かせください</summary><p>「商店街に親子で楽しめる週末をつくりたい」など、きっかけをひと言から。日程や会場が決まっていなくても大丈夫です。</p></details>
+<details><summary>02　企画とお見積もり</summary><p>ご予算や参加人数を伺い、イベントの内容と費用をご提案します。主催者さまと私たちの役割もここで確認します。</p></details>
+<details><summary>03　準備から開催当日まで</summary><p>内容が決まったら、会場の配置や進行表を整えます。当日は関係者と流れを確認して、お客さまを迎えます。</p></details></section>
+<center><a class="btn" href="#contact" data-info="contact">イベントを相談する →</a></center></div><div class="guide"><button data-info="company">会社案内</button><button data-info="service">企画運営</button><button data-info="contact">イベント相談</button></div>
+<link rel="stylesheet" href="show.css"><script src="cast.js"></script><script src="story.js"></script></body></html>

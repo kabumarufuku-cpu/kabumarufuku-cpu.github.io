@@ -1,0 +1,57 @@
+.entry{overflow:hidden}
+.walk,.places,.art,.spark{position:fixed;inset:0}
+.walk{overflow:auto;scrollbar-width:none;background:#edcf96;opacity:0;pointer-events:none;transition:opacity .7s}
+.inside .walk{opacity:1;pointer-events:auto}
+.inside.walking .walk{transition-delay:.65s}
+.room .walk{pointer-events:none}
+.inside .book{display:grid;place-items:center;overflow:hidden;opacity:0;transition:opacity 1.8s,transform 2s;transform:scale(2.6);pointer-events:none}
+.inside .scene{width:min(94vw,calc(100svh - 125px))}
+.pan{position:relative;width:max(100vw,177.69dvh);aspect-ratio:1672/941;overflow:hidden}
+.pan img{width:100%;height:100%;max-height:none}
+.pan nav a:not(.btn){position:absolute;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%) rotate(2deg);left:17.8%;top:40%;width:26%;height:38%;color:#ffedbd;font:600 max(2.1vw,3.73dvh) "Yu Mincho",serif;letter-spacing:.12em;text-shadow:0 2px 3px #301c09;transition:.3s}
+.pan nav a:nth-child(2){left:50.3%;top:36.9%;transform:translate(-50%,-50%);letter-spacing:.03em;font-size:max(1.73vw,3.08dvh)}
+.pan nav a:nth-child(3){left:84.4%;top:41.2%;transform:translate(-50%,-50%) rotate(-5deg)}
+.pan nav a:hover,.pan nav a:focus-visible{color:white;text-shadow:0 0 16px #ffbb35,0 0 6px #ffd66a}
+.bar,.direction{position:fixed;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:10px;pointer-events:none;z-index:5}
+.bar>*,.direction>*{pointer-events:auto;color:#fff7e4;background:#203e36eb;border:1px solid #dec490;border-radius:30px;padding:8px 15px;margin:0;font-size:13px;line-height:1.8}
+.bar .back{margin-right:auto}
+.sound{margin-left:0}.bar button:hover,.direction button:hover{color:#fff;background:#843d29}
+body:not(.inside) .bar>*:not(.sound),body.room .pause,.direction{display:none}
+body:not(.inside) .sound{margin-left:auto;background:#493e36}
+@media(max-aspect-ratio: 6/5){body[data-page=world] .direction{display:flex;top:auto;bottom:20px;justify-content:space-between}}
+.places{opacity:0;pointer-events:none;overflow:hidden;transition:opacity .65s}
+.room .places{opacity:1}
+.room.walking .places{transition-delay:1.25s}
+.art{background:url(rooms.webp) 30% 0/ max(101vw,202dvh) auto no-repeat;transform:scale(1.02)}
+.room .art{animation:breathe 18s ease-in-out infinite alternate}
+[data-page=contact] .art{background-position:44% 50%}
+[data-page=service] .art{background-position:31% 100%}
+@keyframes breathe{to{transform:scale(1.085) translateX(1%)}}
+.spark b{position:absolute;width:6px;height:6px;background:#fff4c6;border-radius:50%;box-shadow:0 0 15px 5px #ffdf70;animation:glint 5s infinite}
+[data-page=contact] .spark b{animation-name:fall;border-radius:0;background:#ffd36c;height:12px;box-shadow:none}
+[data-page=service] .spark b{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:22px;height:22px}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.2)}50%{transform:translate(20px,-40px);opacity:.95}}
+@keyframes fall{from{transform:translateY(-105vh) rotate(0)}to{transform:translate(60px,100vh) rotate(740deg)}}
+.letter{position:fixed;right:5%;top:53%;transform:translateY(-50%);width:min(44%,590px);max-height:76dvh;overflow:auto;background:#fff7e6f5;color:#264237;box-shadow:0 20px 80px #220f0966;outline:1px solid #b08048;outline-offset:-8px;padding:30px;animation:read .65s both;border-radius:5px}
+@keyframes read{from{opacity:0;top:59%}}
+.letter section{padding:12px;background:none!important;color:inherit!important}
+.letter h1{font-size:clamp(24px,2.4vw,36px)}.letter h2{font-size:23px;margin:8px 0 16px}
+.letter .grid,.letter .company{display:block}.letter .company img{display:none}
+.letter #contact small{display:none}.letter textarea{height:175px}.letter .btn,.letter button{font-size:14px;padding:11px 16px}
+.still *{animation:none!important;transition:none!important}
+@media(max-width:760px){
+.letter{width:94%;right:3%;bottom:2%;top:auto;transform:none;max-height:58dvh;padding:16px;font-size:14px;animation:appear .65s}
+.art{background-position-x:20%}
+.bar,.direction{left:8px;right:8px;gap:4px;top:8px}.bar>*{font-size:11px;padding:9px 10px}
+body:not(.inside) .bar{top:auto;bottom:10px}
+}
+.room .places{background:#55412d}
+@media(max-aspect-ratio:3/4){
+.art{height:65dvh;background-size:132dvh auto}
+[data-page=company] .art{background-position-x:18%}
+[data-page=contact] .art{background-position-x:42%}
+[data-page=service] .art{background-position-x:22%}
+.letter{max-height:53dvh}
+}
+body:not(.inside) .walk{visibility:hidden}
+.inside .book{visibility:hidden;transition:opacity 1.8s,transform 2s,visibility 0s 1.8s}
