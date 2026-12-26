@@ -71,6 +71,7 @@
   reveal(location.hash)
   const frames=[
     ['miseru-lp-coffee','hana-to-yohaku','珈琲室 ユゲノワ','花と余白'],
+    ['/works/museum/5.webp','/works/museum/1.webp','美術館風デザイン・正面玄関','美術館風デザイン・絵画の回廊'],
     ['hp-restaurant','lp-cosme','炭火と季節料理 熾梨','水玻'],
     ['lp-cafe','miseru-lp-magazine','読書喫茶 栞庭','美容室 ルネト'],
     ['miseru-lp-bread','emo-hp','麦こまど焙房','夜便喫茶']
@@ -91,7 +92,7 @@
     const row=frames[next]
     const fresh=screens.map((_,i)=>{
       const img=new Image()
-      img.src='/assets/screens/'+row[i]+(i?'-sp':'')+'.webp'
+      img.src=row[i].startsWith('/')?row[i]:'/assets/screens/'+row[i]+(i?'-sp':'')+'.webp'
       return img
     })
     try {await Promise.all(fresh.map(i=>i.decode()))}catch{clock();return}
@@ -107,6 +108,15 @@
       img.src=fresh[i].src
       img.alt=row[2+i]+(i?'のスマートフォン表示':'のパソコン表示')
     })
+    const pair=find('.showcase .pair')
+    pair.querySelector('.museum-preview')?.remove()
+    if(row[0]==='/works/museum/5.webp'){
+      const link=document.createElement('a')
+      link.className='museum-preview'
+      link.href='/works/museum/'
+      link.innerHTML='<span>PALAIS LUMIÈRE</span><b>美術館風デザインを体験する</b>'
+      pair.append(link)
+    }
     current=next
     clock()
   }

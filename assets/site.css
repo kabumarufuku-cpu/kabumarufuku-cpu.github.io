@@ -289,3 +289,15 @@ article strong{font-weight:750}
 .thumb[data-work="museum"] .ph{position:relative;overflow:hidden;background:#f7e8cd}
 .thumb[data-work="museum"] .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .thumb[data-work="museum"] .ph:after{content:"PALAIS LUMIÈRE";position:absolute;inset:0 0 auto;text-align:center;color:#392b21;letter-spacing:.15em;padding:4% 0 8%;background:linear-gradient(#fff2daee,transparent);font:normal clamp(13px,1.25vw,21px) Georgia,serif}
+
+.showcase .pair{container-type:inline-size}
+.showcase .wide img{aspect-ratio:3/2;object-fit:cover}
+.showcase .tall img{aspect-ratio:840/1818;object-fit:cover}
+.showcase .tall img[src$="/works/museum/1.webp"]{object-position:84% center}
+.showcase .museum-preview{position:absolute;inset:0;display:block;color:#382b20;text-align:center;animation:museum-in .9s ease both}
+.museum-preview span,.museum-preview b{position:absolute;left:44%;transform:translateX(-50%);white-space:nowrap}
+.museum-preview span{top:3%;font:normal 3cqw Georgia,serif;letter-spacing:.14em;text-shadow:0 0 5px #fff7e9}
+.museum-preview b{bottom:13%;background:#433427;color:#fff9ea;padding:.45em 1.45em;border:1px solid #493a26;outline:1px solid #c8a671;outline-offset:-4px;font:normal clamp(12px,2.25cqw,18px)/1.8 "Yu Mincho",serif;letter-spacing:.06em}
+.museum-preview:hover b{background:#62472f}
+@keyframes museum-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.showcase .museum-preview{animation:none}}
