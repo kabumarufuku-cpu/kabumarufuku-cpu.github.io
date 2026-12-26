@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Palais Lumière｜イベント企画・運営</title>
+<link rel="preload" as="image" href="pages.webp">
+<style>
+*{box-sizing:border-box}
+:root{--red:#ae4227;--green:#284b43;--gold:#b5771f;--edge:#d9cbb0}
+body{margin:0;color:var(--green);background:#fcf6e9;font:16px/2 Georgia,"YuMincho","Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.045em}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 175 175' width='175' height='175' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h175v175H0z'/%3E%3C/svg%3E")}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;letter-spacing:inherit}button{padding:0;background:none;border:none}
+a:focus-visible,button:focus-visible{outline:2px dashed var(--red);outline-offset:5px}
+header,footer,nav,.actions{display:flex;align-items:center}
+header,footer{width:min(90%,1460px);margin:auto;justify-content:space-between;font-size:14px}
+header{min-height:90px;border-bottom:1px solid var(--edge);gap:27px}
+.logo{font-size:clamp(22px,2.15vw,36px);line-height:1;letter-spacing:-.04em;margin-right:auto}
+.logo i{color:var(--red);font-style:normal;font-size:1.15em;margin-right:.32em}
+nav{gap:clamp(24px,3.5vw,60px)}
+nav a:hover,a[aria-current],footer a:hover,button:hover{color:var(--red)}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:8px}
+#music{border:1px solid #b9b195;border-radius:40px;padding:4px 15px;font-size:13px}
+section{width:min(84%,1350px);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - 172px);gap:5vw;padding:4vh 0;animation:page .62s ease-out}
+[hidden]{display:none!important}
+@keyframes page{from{opacity:0;transform:translateY(9px)}}
+.art{display:block;width:100%;aspect-ratio:1;background:url(pages.webp) left top/200% 200% no-repeat;mix-blend-mode:normal;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+#cover .art{background:url(cover.webp) center/contain no-repeat;grid-column:2;grid-row:1;width:min(43vw,72svh,680px);justify-self:center;mask-image:radial-gradient(ellipse 70% 70%,black 70%,transparent 99%)}
+#cover .words{padding-left:2vw}
+#about .art{background-position:100% 0}
+#events .art{background-position:0 100%}
+#contact .art{background-position:100% 100%}
+.words{max-width:550px}
+small{display:flex;gap:12px;align-items:center;color:var(--red);font-size:14px;letter-spacing:.16em}
+small:before{content:'✳';font:24px Georgia;color:var(--gold)}
+h1,h2{font-weight:500;line-height:1.55;letter-spacing:.045em;margin:.48em 0;font-size:clamp(32px,3.25vw,54px);text-wrap:balance}
+h1{font-size:clamp(36px,4vw,72px);line-height:1.54;white-space:nowrap}
+p,dl{color:#504a3e;margin:1em 0 1.7em;font-size:clamp(15px,1.18vw,20px);line-height:2.1}
+.btn{display:inline-flex;align-items:center;gap:32px;border-radius:50px;background:var(--red);color:#fff8ea;padding:12px 30px;font-size:16px;transition:background .25s}
+.btn:hover{background:#84341d;color:#fff}
+.btn:after{content:'→';font:22px Georgia}
+footer{height:82px;border-top:1px solid var(--edge);position:relative}
+#number{position:absolute;left:50%;transform:translateX(-50%);color:#897452;font:italic 16px Georgia;white-space:nowrap}
+footer a{padding:10px 0}
+#contents .words>a{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--edge);padding:13px 2px;font-size:21px}
+#contents .words>a:after{content:'→';margin-left:auto}
+#contents .words>a:hover{color:var(--red)}
+em{color:var(--red);font-size:17px}
+dt{font-weight:600;color:var(--green)}dd{margin:0 0 13px;line-height:1.85}
+textarea{width:100%;height:145px;padding:12px 16px;border:1px solid #b8a98b;border-radius:5px;background:#fffcf5;font:15px/1.55 sans-serif;color:#403827;resize:vertical}
+.actions{gap:22px;margin-top:12px;flex-wrap:wrap}
+#copy{font-size:14px;border-bottom:1px solid}output{font:13px/2 sans-serif}
+@media(max-width:800px){
+header{flex-wrap:wrap;min-height:0;gap:14px;padding:18px 0 10px}nav{order:3;width:100%;justify-content:space-around;font-size:13px;gap:5px}
+section{grid-template-columns:100%;min-height:auto;gap:8px;padding:24px 0 32px;width:88%}
+.art,#cover .art{width:min(78vw,38svh);margin:auto;grid-column:1;grid-row:1}
+#cover .words,.words{width:100%;padding:0;margin:auto}
+#cover .words{text-align:center}#cover small{justify-content:center}
+h1{font-size:clamp(29px,8.3vw,42px);margin:.34em 0}h2{font-size:27px}
+small{font-size:12px}p,dl{font-size:15px;line-height:1.95;margin:.7em 0 1.2em}#cover p{font-size:14px}
+#contents .words>a{font-size:18px;padding:10px 0}
+.btn{font-size:15px;padding:10px 24px;gap:20px}
+footer{font-size:12px;height:65px}#number{font-size:14px}.actions{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style></head>
+<body>
+<header><a class="logo" href="#cover"><i>✳</i>Palais Lumière</a><nav aria-label="ページ"><a href="#about">会社案内</a><a href="#events">企画運営</a><a href="#contact">イベント相談</a></nav><button id="music" aria-pressed="false">♫ 音楽を聴く</button></header>
+<main>
+<section id="cover">
+<a class="art" href="#contents" aria-label="赤い風船の子と扉を開く"></a>
+<div class="words"><small>イベント企画・運営</small>
+<h1>扉のむこうに、<br>お祭りが待ってる。</h1>
+<p>街角のマルシェから、広場の音楽会まで。<br>心に残る一日を、一緒につくります。</p>
+<a class="btn" href="#contents">扉を開ける</a></div></section>
+<section hidden id="contents">
+<div class="art" role="img" aria-label="赤いテントの前で手をつないで踊る子どもたち"></div>
+<div class="words"><small>もくじ</small><h2>お祭りの広場へ、<br>ようこそ。</h2>
+<a href="#about"><em>01</em> 会社案内</a><a href="#events"><em>02</em> 企画運営</a><a href="#contact"><em>03</em> イベント相談</a></div></section>
+<section hidden id="about"><div class="art" role="img" aria-label="赤い風船を持った子どもの話に耳を傾ける人"></div>
+<div class="words"><small>01　会社案内</small><h2>「また来ようね」が<br>聞こえる一日を。</h2>
+<p>音楽に誘われて足を止めたら、隣のお店の人と話が弾んだ。帰り道、子どもが「また来ようね」と笑った。</p><p>Palais Lumière は、そんな出会いのあるイベントを企画・運営します。まずは、どんな人に来てほしいか、お話を聞かせてください。</p><a class="btn" href="#events">できることを見る</a></div></section>
+<section hidden id="events"><div class="art" role="img" aria-label="チューバと太鼓とアコーディオンの小さな楽隊"></div>
+<div class="words"><small>02　企画運営</small><h2>お祭りができるまで。</h2>
+<dl><dt>企画を考える</dt><dd>開催の目的やご予算を伺い、街のマルシェや親子で楽しめる催しなど、場所に合う企画をご提案します。</dd>
+<dt>会場をつくる</dt><dd>入口からの眺め、お店を巡る道、ひと休みできる場所。訪れる人の目線で配置を考えます。</dd>
+<dt>当日を支える</dt><dd>スタッフと進行表を確認し、開場準備から来場者のご案内、ステージの進行までお手伝いします。</dd></dl>
+<a class="btn" href="#contact">イベントを相談する</a></div></section>
+<section hidden id="contact"><div class="art" role="img" aria-label="背伸びして赤いポストに手紙を入れる子ども"></div>
+<div class="words"><small>03　イベント相談</small><h2>どんな一日に<br>しましょうか。</h2>
+<p>まだアイデアだけでも大丈夫です。下の相談文にわかる範囲で書き込み、コピーしてThreadsのメッセージに貼り付けてください。</p>
+<textarea aria-label="イベントの相談文">イベントについて相談したいです。
+開催時期：
+場所：
+参加人数：
+やってみたいこと：</textarea>
+<div class="actions"><button id="copy">相談文をコピー</button><a class="btn" href="https://www.threads.com/@chi_t_omi" target="_blank" rel="noopener">Threadsを開く</a></div><output aria-live="polite"></output></div></section>
+</main>
+<footer><a id="prev" href="#cover"></a><span id="number"></span><a id="next" href="#contents"></a></footer>
+<audio src="Parade.mp3" loop preload="none"></audio>
+<script>
+const get=s=>document.querySelector(s),all=[...document.querySelectorAll('section')],music=get('#music'),song=get('audio'),prev=get('#prev'),next=get('#next');
+function turn(){
+ let i=Math.max(0,all.findIndex(a=>'#'+a.id===location.hash));
+ all.forEach((s,n)=>s.hidden=n!==i);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+all[i].id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ prev.style.visibility=i?"visible":"hidden";prev.textContent=i?'← 前のページ':'もくじ';prev.href='#'+all[i?i-1:1].id;
+ next.textContent=i===4?'表紙へ ↶':'次のページ →';next.href='#'+all[(i+1)%5].id;
+ get('#number').textContent=['✴','—　✴　—','— 01 —','— 02 —','— 03 —'][i];
+ document.title=all[i].querySelector('small').innerText+'｜Palais Lumière';
+ window.scrollTo(0,0);
+}
+window.onhashchange=turn;turn();
+window.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.metaKey||e.altKey)return;if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft'&&location.hash!=='#cover')prev.click()});
+song.volume=.17;
+music.onclick=async()=>{if(song.paused){try{await song.play()}catch{music.textContent='再生できません';return}}else song.pause();music.textContent=song.paused?'♫ 音楽を聴く':'Ⅱ 音楽を止める';music.setAttribute('aria-pressed',String(!song.paused))};
+get('#copy').onclick=async()=>{let field=get('textarea'),ok=true;try{await navigator.clipboard.writeText(field.value)}catch{field.select();ok=document.execCommand('copy')}get('output').textContent=ok?'コピーしました。まだ送信されていません。':'相談文を選択してコピーしてください。'};
+</script></body></html>
