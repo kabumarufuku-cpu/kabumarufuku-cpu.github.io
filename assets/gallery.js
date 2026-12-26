@@ -121,7 +121,7 @@
       if(!still.matches){
         const preview=document.createElement('video')
         preview.muted=true;preview.autoplay=true;preview.playsInline=true
-        preview.src='/works/museum/preview.mp4'
+        preview.src='/works/museum/preview.mp4?v=pov4'
         preview.title='美術館の廊下を歩くプレビュー'
         preview.tabIndex=-1
         preview.style.cssText='position:absolute;inset:0;border:0;width:100%;height:100%;object-fit:cover;pointer-events:none'

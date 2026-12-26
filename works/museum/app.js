@@ -92,7 +92,7 @@ $('#copy').onclick=async()=>{let msg=['イベントについてのご相談','�
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').hidden=true}}
 if(!document.fullscreenEnabled)$('#full').hidden=true
 document.onfullscreenchange=()=>$('#full span').textContent=document.fullscreenElement?'解除':'全画面'
-let walkEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let walkEnabled=true
 const travelButton=document.createElement('button')
 travelButton.className='travel'
 function travelLabel(){travelButton.textContent='歩行演出 '+(walkEnabled?'ON':'OFF');travelButton.setAttribute('aria-pressed',String(walkEnabled))}
@@ -102,68 +102,83 @@ let trip=0
 const footsteps=document.createElement('video')
 footsteps.id='footsteps'
 footsteps.playsInline=true
-footsteps.setAttribute('aria-label','案内人について館内を歩く')
+footsteps.setAttribute('aria-label','自分の目線で館内を歩く')
 footsteps.preload='none'
 document.querySelector('main').append(footsteps)
-const retry=document.createElement('button')
-retry.id='resumeWalk';retry.textContent='案内人と歩く';retry.hidden=true;document.body.append(retry)
 function walk(i,push=true){
  modal.close()
- if(moving)finish()
+ if(moving)finish(false)
  if(i===current)return
  const token=++trip,from=current,openForm=i===3&&from!==0
- if(push&&location.protocol!=='file:')history.pushState({},'',pages[i][0]+'.html')
- cancelAnimationFrame(viewFrame);drag=null;moving=true;document.body.classList.add('walking');$('main').inert=true
- let frame,timer,leg=0
+ cancelAnimationFrame(viewFrame);drag=null;moving=true
+ document.body.classList.add('walking');$('main').inert=true
  const stops=from&&i?[0,i]:[i]
- const cleanup=()=>{
-  clearTimeout(timer);cancelAnimationFrame(frame);retry.hidden=true
-  footsteps.onended=footsteps.onerror=footsteps.onplaying=footsteps.ontimeupdate=null
-  footsteps.pause();footsteps.classList.remove('playing')
-  document.getElementById('passage')?.remove()
+ let leg=0,anim=[],next,timeout,raf
+ const clear=()=>{
+  clearTimeout(timeout);cancelAnimationFrame(raf)
+  footsteps.pause();footsteps.style.opacity='0'
+  anim.forEach(a=>a.cancel());anim=[]
  }
- finish=()=>{++trip;cleanup();canvas.classList.remove('active');active.remove();active=room(i);ambience(i);current=i;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true;moving=false;if(openForm)details()}
+ finish=(commit=true)=>{
+  ++trip;clear();$('#scene').style.visibility='';canvas.classList.remove('active')
+  $('#scene').replaceChildren();active=room(i);ambience(i);current=i
+  if(commit&&push&&location.protocol!=='file:')history.pushState({},'',pages[i][0]+'.html')
+  moving=false;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true
+  if(commit&&openForm)details()
+ }
  if(!walkEnabled)return finish()
- $('#skip').hidden=false;$('#skip').onclick=finish
+ $('#skip').hidden=false;$('#skip').onclick=()=>finish()
+ const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
  function playLeg(){
   if(token!==trip)return
-  const to=stops[leg],origin=leg?0:from
-  const route=origin===4?4:to===4?5:to
-  const sound=document.getElementById('sound').getAttribute('aria-pressed')==='true'
-  const done=()=>{
-   if(token!==trip)return
-   cleanup()
-   if(++leg>=stops.length)return finish()
-   canvas.classList.remove('active');active.remove();active=room(0);ambience(0)
-   timer=setTimeout(playLeg,800)
+  const to=stops[leg],origin=leg?0:from,entry=origin===4
+  const dir=origin===0?(to===2?1:to===3?-1:0):0
+  const src=entry?4:to===4?5:to
+  const duration=entry?8400:10800
+  const steps=entry?15:19
+  next=room(to);next.style.opacity='0';next.style.backgroundSize='cover'
+  // Move the original scene immediately, even when no media has decoded.
+  const startFrames=[],endFrames=[]
+  const count=steps*12
+  for(let j=0;j<=count;j++){
+   const t=j/count,step=t*steps*Math.PI,weight=Math.sin(t*Math.PI)
+   const p=smooth(t/.83),zoom=1+(entry?5.3:2.45)*p+.14*t
+   const dx=dir*25*(zoom-1),dy=-(entry?20:12)*(zoom-1)
+   const bob='translate('+(4.3*weight*Math.sin(step))+'px,'+(5*weight*Math.sin(2*step))+'px) '
+   startFrames.push({transform:bob+'translate('+dx+'%,'+dy+'%) scale('+zoom+')'})
+   endFrames.push({opacity:smooth((t-.37)/.35),transform:bob+'scale('+(1+.012*weight)+')'})
   }
-  function fallback(){
+  active.style.transformOrigin='50% 50%';next.style.transformOrigin='50% 56%'
+  anim=[active.animate(startFrames,{duration,fill:'both'}),next.animate(endFrames,{duration,fill:'both'})]
+  if(canvas.classList.contains('active')){
+   $('#scene').style.visibility='visible'
+   anim.push($('#scene').animate([{opacity:0},{opacity:1}],{duration:480,fill:'both'}))
+  }
+  const start=performance.now()
+  let attempted=false,switched=false,last=-1,changed=start
+  footsteps.muted=document.getElementById('sound').getAttribute('aria-pressed')!=='true'
+  footsteps.volume=.74;footsteps.src='route'+src+'.mp4?v=pov4';footsteps.load()
+  function tick(now){
    if(token!==trip)return
-   cleanup();canvas.classList.remove('active')
-   const start=performance.now()
-   function tick(now){
-    let t=Math.min(1,(now-start)/9000)
-    corridorFallback(origin||to,!!origin,t)
-    if(t===1)done();else frame=requestAnimationFrame(tick)
+   const t=(now-start)/duration
+   if(t>.08&&canvas.classList.contains('active')){canvas.classList.remove('active');$('#scene').style.visibility=''}
+   if(!attempted&&t>=.16){
+    attempted=true
+    footsteps.play().catch(()=>{if(token===trip&&!footsteps.muted){footsteps.muted=true;footsteps.play().catch(()=>{})}})
    }
-   frame=requestAnimationFrame(tick)
+   if(footsteps.currentTime!==last){last=footsteps.currentTime;changed=now}
+   const live=attempted&&footsteps.readyState>=2&&!footsteps.paused&&last>0&&now-changed<450
+   const opacity=live?smooth((t-.17)/.16)*(1-smooth((t-.82)/.17)):0
+   footsteps.style.opacity=opacity
+   if(!switched&&t>.55){ambience(to);switched=true}
+   if(t<1)raf=requestAnimationFrame(tick)
+   else{
+    if(++leg>=stops.length){finish();return}
+    clear();active.remove();active=next;active.style.opacity='1';active.style.transform=''
+    timeout=setTimeout(playLeg,480)
+   }
   }
-  footsteps.muted=!sound
-  footsteps.volume=.74
-  footsteps.onplaying=()=>{retry.hidden=true;footsteps.classList.add('playing')}
-  footsteps.ontimeupdate=()=>{
-    let remaining=footsteps.duration-footsteps.currentTime
-    if(remaining<3.5)ambience(to)
-    if(remaining<.65){canvas.classList.remove('active');active.style.backgroundImage='url('+(to===4?5:to)+'.webp)';active.style.transform='';footsteps.classList.remove('playing')}
-  }
-  footsteps.onended=done;footsteps.onerror=fallback
-  footsteps.src='route'+route+'.mp4'
-  const play=()=>footsteps.play().catch(e=>{
-    if(token!==trip||e.name==='AbortError'||footsteps.error)return
-    if(e.name==='NotAllowedError'){retry.hidden=false;retry.onclick=play}
-    else fallback()
-  })
-  play()
+  raf=requestAnimationFrame(tick)
  }
  playLeg()
 }
