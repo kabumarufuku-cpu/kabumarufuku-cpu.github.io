@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Palais Lumière｜イベント企画・運営</title>
+<link rel="stylesheet" href="pages.css"></head><body>
+<main id="view" aria-label="お祭りの広場"><div id="land">
+<img id="base" src="meadow.webp" alt="丘の上に赤いテントが立つ、花いっぱいの広場">
+<div class="backdrop"></div><div class="crease"></div><img hidden id="figures" src="figures.webp" alt="">
+<canvas width="1672" height="941" aria-hidden="true"></canvas>
+<nav><a href="#about" aria-label="会社案内"><span>会社案内</span></a><a href="#events" aria-label="企画運営"><span>企画運営</span></a><a href="#contact" aria-label="イベント相談"><span>イベント相談</span></a></nav>
+</div></main>
+<header><a href="#cover" id="home">← 表紙へ</a><button id="pause">動きを止める</button><button id="music">♫ 音楽を聴く</button></header>
+<div class="sides"><button id="left">‹ 会社案内</button><button id="right">イベント相談 ›</button></div>
+<div id="cover"><div class="brand">Palais Lumière<small>イベント企画・運営</small></div><a href="#world" class="entry"><div class="portal" role="img" aria-label="星と月の扉の前に立つ、赤い風船を持った子ども">
+<svg viewBox="0 0 530 530" aria-hidden="true">
+<defs>
+<image id="print" width="530" height="530" href="cover.webp"/>
+<clipPath id="arch"><path d="M70 500V198A186 177 0 0 1 442 198V500Q264 467 70 500"/></clipPath>
+<clipPath id="west"><path d="M66 503V190Q79 45 242 11L212 487Z"/></clipPath>
+<clipPath id="east"><path d="M287 13Q417 17 445 174V502L295 487Z"/></clipPath>
+<clipPath id="child"><path d="M227 358Q250 301 278 355L271 367L258 373L266 376L276 395L286 381L290 384L284 410L271 415L282 455L262 462L258 492L265 501L227 504L233 464L210 457L216 439L211 430L237 378L248 374Z"/></clipPath>
+<clipPath id="red"><path d="M298 300C266 279 288 231 320 245C345 257 325 302 302 299L304 305H294Z"/></clipPath>
+<clipPath id="patch"><path d="M292 240H333V280L325 299L294 309Z"/></clipPath></defs>
+<use href="#print"/>
+<g clip-path="url(#arch)"><image href="meadow.webp" x="-174" y="18" width="875" height="485" preserveAspectRatio="xMidYMid slice"/></g>
+<g class="wing west"><use href="#print" clip-path="url(#west)"/></g>
+<g class="wing east"><g clip-path="url(#east)"><use href="#print"/><g clip-path="url(#patch)"><use href="#print" y="-87"/></g><path d="M292 238L294 308" stroke="#83694d" stroke-width="2"/></g></g>
+<g class="floater"><path d="M284 386Q296 340 299 302" fill="none" stroke="#694825" stroke-width="1.5"/><use href="#print" clip-path="url(#red)"/></g>
+<use href="#print" clip-path="url(#child)"/>
+</svg></div><span>扉を開ける　→</span></a></div>
+<div class="light"></div>
+<section hidden id="about">
+<div class="words"><a href="#world" class="close">← 広場へ戻る</a><small>01　会社案内</small><h2>「また来ようね」が<br>聞こえる一日を。</h2>
+<p>音楽に誘われて足を止めたら、隣のお店の人と話が弾んだ。帰り道、子どもが「また来ようね」と笑った。</p><p>Palais Lumière は、そんな出会いのあるイベントを企画・運営します。まずは、どんな人に来てほしいか、お話を聞かせてください。</p><a class="btn" href="#events">できることを見る</a></div></section>
+<section hidden id="events">
+<div class="words"><a href="#world" class="close">← 広場へ戻る</a><small>02　企画運営</small><h2>お祭りができるまで。</h2>
+<dl><dt>企画を考える</dt><dd>開催の目的やご予算を伺い、街のマルシェや親子で楽しめる催しなど、場所に合う企画をご提案します。</dd>
+<dt>会場をつくる</dt><dd>入口からの眺め、お店を巡る道、ひと休みできる場所。訪れる人の目線で配置を考えます。</dd>
+<dt>当日を支える</dt><dd>スタッフと進行表を確認し、開場準備から来場者のご案内、ステージの進行までお手伝いします。</dd></dl>
+<a class="btn" href="#contact">イベントを相談する</a></div></section>
+<section hidden id="contact">
+<div class="words"><a href="#world" class="close">← 広場へ戻る</a><small>03　イベント相談</small><h2>どんな一日に<br>しましょうか。</h2>
+<p>まだアイデアだけでも大丈夫です。下の相談文にわかる範囲で書き込み、コピーしてThreadsのメッセージに貼り付けてください。</p>
+<textarea aria-label="イベントの相談文">イベントについて相談したいです。
+開催時期：
+場所：
+参加人数：
+やってみたいこと：</textarea>
+<div class="actions"><button id="copy">相談文をコピー</button><a class="btn" href="https://www.threads.com/@chi_t_omi" target="_blank" rel="noopener">Threadsを開く</a></div><output aria-live="polite"></output></div></section>
+<audio src="Parade.mp3" loop preload="none"></audio><script src="play.js"></script></body></html>
