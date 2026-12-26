@@ -36,6 +36,7 @@ function paint(t){
  let f=(t*.88)%1,h=4*f*(1-f)*47,x=824+63*sin(t*1.33);
  oval(x-6,790,24-h*.15,5,'#55332560');
  g.save();g.translate(x,769-h);g.rotate(sin(t*1.33)*3);g.beginPath();g.arc(0,0,20.5,0,2*PI);g.clip();g.drawImage(im,-831,-769);g.restore();
+ summerSky(t);
 }
 const pause=document.querySelector('.pause'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let stopped=motion.matches,time=0,last=0,raf;
@@ -172,3 +173,54 @@ welcome.addEventListener('click',e=>{
 });
 sun.onanimationend=()=>sun.classList.remove('bloom');
 window.addEventListener('hashchange',()=>{if(location.hash!=='#world')sun.classList.remove('bloom')});
+function summerSky(t){
+ g.save();g.setTransform(1,0,0,1,0,0);
+ // Separate launches, each followed by a slow shower of embers.
+ const shows=[[0,578,190,87,'#de713d'],[1.62,1069,151,72,'#9a4740'],[6.8,898,163,103,'#cc7045'],[11.9,725,178,78,'#a74742'],[13.3,1150,203,66,'#b47628']];
+ for(const [offset,x,y,r,col] of shows){
+ const age=(t+18-offset)%18;
+ if(age>3.28)continue;
+ g.save();g.translate(x,y);
+ if(age<.88){
+ for(let j=0;j<15;j++){
+ const a=Math.max(0,age/.88-j*.024);
+ g.globalAlpha=(1-j/15)*.97;
+ oval(6*sin(a*PI),165*(1-a)**1.4,2-j*.09,3.4,j===0?'#fff9d5':'#edac42')
+ }
+ }else{
+ const u=(age-.88)/2.4;
+ g.globalAlpha=.17*(1-u);
+ let glow=g.createRadialGradient(0,0,0,0,0,r*1.18);
+ glow.addColorStop(0,'#fff2aa');glow.addColorStop(1,'#ffdc6100');
+ g.fillStyle=glow;g.fillRect(-r*1.2,-r*1.2,r*2.4,r*2.4);
+ for(let j=0;j<48;j++){
+ const theta=j*2.39996+x,rad=r*(.64+.34*sin(j*13.73)),a=cos(theta)*rad,b=sin(theta)*rad;
+ const pt=v=>[a*(1-Math.exp(-5*v))+v*8,b*(1-Math.exp(-5*v))+v*v*57];
+ const end=pt(u),start=pt(Math.max(0,u-.09)),mid=pt(Math.max(0,u-.045));
+ g.globalAlpha=Math.max(0,1-u**1.6)*(.86+.14*sin(j+t*14));
+ line(j%3?col:'#d78f1d',2.65,start,mid,end);line('#fff2ad',1.25,mid,end);
+ oval(...end,1.9,1.9,'#fffde2');
+ if(u>.36){g.globalAlpha*=.68;oval(...start,1.25,1.25,'#fff9b9')}
+ }
+ }
+ g.restore()
+ }
+ // Flight paths dip near the flower stalls, below the painted signs.
+ const paths=[[433,586,277,104,.31,0,'#d96b29'],[1228,616,302,121,.26,1.6,'#edaf37'],[832,604,209,76,.38,3.9,'#489a9e'],[861,229,263,53,.23,1.4,'#bf5031']];
+ paths.forEach(([cx,cy,rx,ry,s,p,color],i)=>{
+ const a=t*s+p,x=cx+rx*sin(a)+18*sin(5*a),y=cy+ry*sin(2*a+.3)+13*cos(t*2.6+p)+6*sin(t*4+i);
+ const flap=.16+.84*Math.abs(sin(t*(9+i*.83)+p));
+ g.save();g.translate(x,y);g.rotate(.83*cos(a)+.27*sin(t*2+p));
+ const size=i===3?.61:i===2?.86:1;
+ g.scale(size,size);g.shadowColor='#583d2266';g.shadowBlur=2;g.shadowOffsetY=2;
+ for(let d of [-1,1]){
+ g.save();g.scale(d*flap,1);
+ const wing=new Path2D('M0 0Q6 -18 20 -17Q25 -5 12 1C24 9 9 20 1 6Z');
+ g.fillStyle=color;g.fill(wing);g.strokeStyle='#4e3226';g.lineWidth=1.65;g.stroke(wing);g.shadowBlur=0;g.shadowOffsetY=0;
+ line('#744421',.9,[1,1],[12,-8],[18,-14]);line('#734527',.8,[1,1],[12,1]);
+ oval(16,-11,2.4,2,'#fff3bd');oval(10,7,2.8,2.8,'#622c22');oval(10,7,1.4,1.4,'#ffe69d');g.restore()
+ }
+ oval(0,0,1.8,8,'#462b20');line('#472c20',1,[-4,-11],[0,-6],[4,-11]);g.restore()
+ });
+ g.restore()
+}
