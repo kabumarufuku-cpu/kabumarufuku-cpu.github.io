@@ -99,45 +99,73 @@ function travelLabel(){travelButton.textContent='歩行演出 '+(walkEnabled?'ON
 travelButton.onclick=()=>{walkEnabled=!walkEnabled;travelLabel()}
 travelLabel();document.querySelector('main').append(travelButton)
 let trip=0
-async function walk(i,push=true){
+const footsteps=document.createElement('video')
+footsteps.id='footsteps'
+footsteps.playsInline=true
+footsteps.setAttribute('aria-label','案内人について館内を歩く')
+footsteps.preload='none'
+document.querySelector('main').append(footsteps)
+const retry=document.createElement('button')
+retry.id='resumeWalk';retry.textContent='案内人と歩く';retry.hidden=true;document.body.append(retry)
+function walk(i,push=true){
  modal.close()
  if(moving)finish()
  if(i===current)return
  const token=++trip,from=current,openForm=i===3&&from!==0
  if(push&&location.protocol!=='file:')history.pushState({},'',pages[i][0]+'.html')
  cancelAnimationFrame(viewFrame);drag=null;moving=true;document.body.classList.add('walking');$('main').inert=true
- let frame
- finish=()=>{++trip;cancelAnimationFrame(frame);document.getElementById('passage')?.remove();canvas.classList.remove('active');active.remove();active=room(i);ambience(i);current=i;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true;moving=false;if(openForm)details()}
+ let frame,timer,leg=0
+ const stops=from&&i?[0,i]:[i]
+ const cleanup=()=>{
+  clearTimeout(timer);cancelAnimationFrame(frame);retry.hidden=true
+  footsteps.onended=footsteps.onerror=footsteps.onplaying=footsteps.ontimeupdate=null
+  footsteps.pause();footsteps.classList.remove('playing')
+  document.getElementById('passage')?.remove()
+ }
+ finish=()=>{++trip;cleanup();canvas.classList.remove('active');active.remove();active=room(i);ambience(i);current=i;render();document.body.classList.remove('walking');$('main').inert=false;$('#skip').hidden=true;moving=false;if(openForm)details()}
  if(!walkEnabled)return finish()
  $('#skip').hidden=false;$('#skip').onclick=finish
- let ok=canDraw
- if(token!==trip)return
- const legs=[]
- if(from)legs.push([from,true,from===4?6500:10600])
- if(i)legs.push([i,false,i===4?5600:i===1?9000:9500])
- if(from&&ok&&focusDepth>.001){
- const begin=performance.now(),initial=angle
- await new Promise(resolve=>{
- function center(now){
- if(token!==trip)return resolve()
- const progress=Math.min(1,(now-begin)/900)
- drawFrame(from,false,0,initial*(1+Math.cos(progress*Math.PI))/2,focusDepth*(1+Math.cos(progress*Math.PI))/2)
- if(progress>=1)resolve();else requestAnimationFrame(center)
+ function playLeg(){
+  if(token!==trip)return
+  const to=stops[leg],origin=leg?0:from
+  const route=origin===4?4:to===4?5:to
+  const sound=document.getElementById('sound').getAttribute('aria-pressed')==='true'
+  const done=()=>{
+   if(token!==trip)return
+   cleanup()
+   if(++leg>=stops.length)return finish()
+   canvas.classList.remove('active');active.remove();active=room(0);ambience(0)
+   timer=setTimeout(playLeg,800)
+  }
+  function fallback(){
+   if(token!==trip)return
+   cleanup();canvas.classList.remove('active')
+   const start=performance.now()
+   function tick(now){
+    let t=Math.min(1,(now-start)/9000)
+    corridorFallback(origin||to,!!origin,t)
+    if(t===1)done();else frame=requestAnimationFrame(tick)
+   }
+   frame=requestAnimationFrame(tick)
+  }
+  footsteps.muted=!sound
+  footsteps.volume=.74
+  footsteps.onplaying=()=>{retry.hidden=true;footsteps.classList.add('playing')}
+  footsteps.ontimeupdate=()=>{
+    let remaining=footsteps.duration-footsteps.currentTime
+    if(remaining<3.5)ambience(to)
+    if(remaining<.65){canvas.classList.remove('active');active.style.backgroundImage='url('+(to===4?5:to)+'.webp)';active.style.transform='';footsteps.classList.remove('playing')}
+  }
+  footsteps.onended=done;footsteps.onerror=fallback
+  footsteps.src='route'+route+'.mp4'
+  const play=()=>footsteps.play().catch(e=>{
+    if(token!==trip||e.name==='AbortError'||footsteps.error)return
+    if(e.name==='NotAllowedError'){retry.hidden=false;retry.onclick=play}
+    else fallback()
+  })
+  play()
  }
- requestAnimationFrame(center)
- })
- if(token!==trip)return
- }
- let start=performance.now(),idx=0
- function tick(now){
-  const [n,reverse,ms]=legs[idx],t=Math.max(0,Math.min(1,(now-start)/ms))
-  if(t>.48)ambience(reverse?0:n);
-  canvas.classList.remove('active')
-  corridorFallback(n,reverse,t)
-  if(t===1){if(++idx===legs.length)return finish();document.getElementById("passage")?.remove();start=now+850}
-  frame=requestAnimationFrame(tick)
- }
- frame=requestAnimationFrame(tick)
+ playLeg()
 }
 document.addEventListener('click',e=>{let a=e.target.closest('a[data-i]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();walk(+a.dataset.i)}})
 window.onpopstate=()=>walk(route(),false)

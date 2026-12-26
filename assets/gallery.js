@@ -82,9 +82,11 @@
   find('.playback').hidden=false
   function clock(){
     clearTimeout(timer)
+    const video=find('.pair video')
+    if(video){if(playing&&!document.hidden)video.play().catch(()=>{});else video.pause()}
     toggle.setAttribute('aria-label',playing?'自動再生を停止':'自動再生を開始')
     toggle.textContent=playing?'Ⅱ':'▶'
-    if(playing&&!document.hidden)timer=setTimeout(()=>show(1),7600)
+    if(playing&&!document.hidden)timer=setTimeout(()=>show(1),current===1?10300:7600)
   }
   async function show(dir){
     const token=++serial
@@ -110,18 +112,19 @@
     })
     const pair=find('.showcase .pair')
     pair.querySelector('.museum-preview')?.remove()
-    pair.querySelector('iframe')?.remove()
+    pair.querySelector('video')?.remove()
     if(row[0]==='/works/museum/5.webp'){
       const link=document.createElement('a')
       link.className='museum-preview'
       link.href='/works/museum/'
       link.innerHTML='<span>PALAIS LUMIÈRE</span><b>美術館風デザインを体験する</b>'
       if(!still.matches){
-        const preview=document.createElement('iframe')
-        preview.src='/works/museum/tour.html'
+        const preview=document.createElement('video')
+        preview.muted=true;preview.autoplay=true;preview.playsInline=true
+        preview.src='/works/museum/preview.mp4'
         preview.title='美術館の廊下を歩くプレビュー'
         preview.tabIndex=-1
-        preview.style.cssText='position:absolute;inset:0;border:0;width:100%;height:100%;pointer-events:none'
+        preview.style.cssText='position:absolute;inset:0;border:0;width:100%;height:100%;object-fit:cover;pointer-events:none'
         pair.querySelector('.wide').append(preview)
       }
       pair.append(link)
