@@ -1,5 +1,23 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>きみの声-AI読み上げスタジオ-</title><link rel="icon" href="icon.svg"><meta name="theme-color" content="#fff7df"><meta name="description" content="文章を入れて、日本語の音声を無料で作成。話す速さや間を調整して、ナレーションをWAVで保存できます。">
 <link rel="canonical" href="https://kabumarufuku-cpu.github.io/kiminokoe/"><meta property="og:title" content="きみの声-AI読み上げスタジオ-"><meta property="og:image" content="https://kabumarufuku-cpu.github.io/kiminokoe/meadow.webp">
+<script>
+(()=>{
+ if(!isSecureContext||!('serviceWorker' in navigator)||window!==top||navigator.hardwareConcurrency<4)return
+ const sw=navigator.serviceWorker
+ let touched=false
+ for(const type of ['input','pointerdown','keydown','focusin','scroll','touchstart'])addEventListener(type,()=>touched=true,{once:true,capture:true,passive:true})
+ async function enable(){
+  const allow=!crossOriginIsolated&&!sw.controller&&!sessionStorage.getItem('koe-iso-once')&&!location.hash
+  if(allow)sw.addEventListener('controllerchange',()=>{
+   if(!sw.controller?.scriptURL.endsWith('/parallel.js')||touched||document.hidden||performance.now()>2000||Array.from(document.querySelectorAll('textarea')).some(t=>t.value))return
+   sessionStorage.setItem('koe-iso-once','1')
+   location.reload()
+  },{once:true})
+  await sw.register('./parallel.js',{scope:'./',updateViaCache:'none'})
+ }
+ enable().catch(()=>{})
+})()
+</script>
 <script type="importmap">
 {
   "imports": {
@@ -47,7 +65,7 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 <div class="cols" id="voices"></div></dialog>
 <div id="help" hidden><div class="row"><strong id="fileHint"></strong><button class="clear" id="stopWarm" hidden>先読みを停止</button><button class="clear" id="forget">削除</button></div>
 <progress hidden id="meter" aria-label="声の準備" max="100"></progress><p role="status" id="notice"></p>
-<p>入力が落ち着くと、冒頭の短い一文を端末内で先に合成します。</p>
+<p>入力が落ち着くと、冒頭の短い文を最大3文まで端末内で先に合成します。</p>
 <p>なりすまし・虚偽広告などの禁止事項をご確認ください。<a id="hub" target="_blank" rel="noopener">配布元</a>・<a href="credits.txt" target="_blank" rel="noopener">利用条件</a></p></div>
 <div class="modes"><button>自然</button><button>ゆったり</button><button>ショート</button></div>
 <div id="sliders"></div>
@@ -69,7 +87,7 @@ function preset(i){buttons.forEach((b,j)=>b.classList.toggle('active',i===j));id
 buttons.forEach((b,i)=>b.onclick=()=>preset(i));$('reset').onclick=()=>{preset(0)}
 document.oninput=e=>{if(ids.includes(e.target.id))buttons.forEach(b=>b.classList.remove('active'));update()}
 $('sample').onclick=()=>{if(!txt.value||confirm('今の原稿を例文に置き換えますか？')){txt.value='森のはずれに、小さな放送局がありました。\n今日は、うさぎさんからのお便りです。';update()}}
-$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';if(active?.loaded){active.last=null;active.worker.postMessage({op:'clear'})}update();txt.focus()}}
+$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';if(active?.loaded){active.last=null;active.primed?.clear();active.worker.postMessage({op:'clear'})}update();txt.focus()}}
 function draw(){let w=c.width=c.clientWidth*2,h=c.height=112,r=p.currentTime/p.duration||0;for(let x=0;x<w;x+=8){let y=bars.length?Math.max(4,100*bars[Math.floor(x/w*bars.length)]):5;ctx.fillStyle=x/w<r?'#dbfa99':'#88aca3';ctx.fillRect(x,(h-y)/2,4,y)}}
 function time(t){return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
 p.ontimeupdate=p.onloadedmetadata=()=>{$('clock').textContent=time(p.currentTime)+' / '+time(p.duration||0);draw()}
@@ -217,7 +235,7 @@ sampler.onended=resetSamples;p.addEventListener('play',resetSamples);$('quick').
 const catalog={"F": ["morioki", "baaae3c0-7b22-4605-8ba5-80c959b41a48", "1.0.0", "352858a737b23fe0bd0b7bd73a4956be262aad9bb24a7bf0d1eae9a71a466469"], "K": ["コハク", "22e8ed77-94fe-4ef2-871f-a86f94e9a579", "1.1.0", "3f5c08b52bb8a64efd361268580c81510f96c927cd6905aa7dbae6851333270a"], "A": ["まお", "a59cb814-0083-4369-8542-f51a29e72af7", "1.2.0", "f87ccea2e8e2de0e0bfe52e803945af903b4086bf25621a015111628f00e4119"], "F4": ["まい", "e9339137-2ae3-4d41-9394-fb757a7e61e6", "1.0.0", "eca53a500a70746f649572ec186d3b98665606b13e8e8e648f9b10fa8c0000c4"], "F5": ["花音", "a670e6b8-0852-45b2-8704-1bc9862f2fe6", "1.0.0", "557984929a6a14ace0cfb1e2456a4c2f022653b55fe35cc8c2473e52723be394"], "F6": ["凛音エル", "f5017410-fbb5-49e1-97cb-e785f42e15f5", "1.0.0", "e7ac9e2636f59d6f6512016d0752f9e9f89c2b3ffd2012a6a1b92791330e23bc"], "F7": ["みちのくあいり", "1b2830f4-8cf1-4184-a0d9-3a1bace3a844", "1.0.0", "9f329209d12b048d1da9f37b6836d47d964014906531fa206118a7e15fca03c5"], "F8": ["るな", "4f281e78-eba6-495a-8e50-5c322d02b5b1", "1.0.0", "d89da50ca3426bbc289608f7afd6912778c4f840e4fa4435cedf9d285c437cb8"], "M": ["fumifumi", "71e72188-2726-4739-9aa9-39567396fb2a", "1.0.0", "dec42930f9fdd5948831a271fcc8b377f56001273c6d3035cf68465b6dbaf91a"], "M2": ["阿井田 茂", "47e53151-a378-46f3-abee-ce13aa07feb1", "1.0.0", "6dabe29de5ec2c1715e12a430805e1bff6ec64a315cccec2d26fad029df83243"], "M3": ["にせ", "6d11c6c2-f4a4-4435-887e-23dd60f8b8dd", "1.0.0", "6ff7eaa61c24d37434e2c6ab672fc3ba189ecc9118c08918a486ed5316e5c9d3"], "M4": ["ろてじん（長老ボイス）", "696c98a2-c0b7-4fe7-8cf2-c7e9b8a9bd82", "1.0.0", "9d23aa4901a9d6ace2ec35fa8933dbaaebdb76f8cfa7d60da0153864497d2bc2"], "M5": ["Lux", "3dabea2b-cc10-41da-955b-4618ce84e716", "0.2.0", "499085a46e43066a2ad736dd54af8cc81ebb20019c0e4252c773b4403031f1ca"], "M6": ["猩々博士 (雑談ボイス)", "70a875a9-feae-41e6-a586-8cf9e47c6c0b", "1.0.0", "17b6317c08d372ce0b46cc383238a55b06dadcf97e05dff4c83484944d30e1b5"], "M7": ["yukyu", "1f04a608-916c-4d9e-bf6e-b9da5c176f85", "1.0.0", "93dc8ab3372ad30f0a63e57bbdb4b2f714d371be3b5897be67073f61697737fb"], "M8": ["宗周定昌", "00f29eb2-e12b-4f64-a5e8-4188be62de33", "0.0.1", "9accc3be3b8a97b31be9e918ab4e15bafc295e40f3b47b2d30df9a9bedd4b1ad"]}
 const files=new Map(),cached=new Set(),cacheName='kiminokoe-aivmx-v1'
 const key=k=>new URL('./models/'+catalog[k][3],location.href).href
-let reader,readingFile=false
+let readingFile=false
 function syncCast(){
  const k=$('voice').value,normal=k==='ja',ready=files.has(k)||cached.has(k)
  $('who').textContent=normal?'日本語ナレーション':people[k]
@@ -245,10 +263,10 @@ function selectCast(k){
  $('voice').value=k;$('error').textContent='';$('notice').textContent=''
  if($('bank').open)$('bank').close()
  resetSamples();stopQuick();p.pause()
- if(k!==active?.id)stopJob()
+ if(k!==active?.id)stopJob(k!=='ja')
  if(k!=='ja'&&!active){
   $('notice').textContent='先読みを開始します…'
-  chooseTimer=setTimeout(()=>begin(k),300)
+  chooseTimer=setTimeout(()=>begin(k),140)
  }
  syncCast()
 }
@@ -303,10 +321,11 @@ async function getVoice(id,signal,progress){
  }
  }
  }
- await Promise.all([get(),get(),get(),get()])
+ await Promise.all(Array.from({length:navigator.connection?.saveData?2:5},get))
  signal.throwIfAborted()
  const file=new Blob(parts,{type:'application/octet-stream'})
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
+ const buffer=await file.arrayBuffer()
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),x=>x.toString(16).padStart(2,'0')).join('')
  if(hash!==catalog[id][3])throw Error('transfer')
  signal.throwIfAborted()
  try{
@@ -314,19 +333,29 @@ async function getVoice(id,signal,progress){
  if(signal.aborted)return file
  cached.add(id)
  }catch{if(!signal.aborted){files.clear();files.set(id,file)}}
- return file
+ return buffer
 }
-let active,primeTimer,chooseTimer
-function stopJob(){
+let active,primeTimer,chooseTimer,standby,releaseTimer
+function stopJob(keep=false){
  clearTimeout(chooseTimer);clearTimeout(primeTimer)
  const j=active;active=null
- if(j){j.controller.abort();j.worker.terminate();j.reject?.(Error('cancel'))}
+ if(!keep&&standby){standby.terminate();standby=null}
+ if(j){
+  j.controller.abort()
+  if(keep&&j.loaded&&!j.priming&&!j.sent){
+   standby=j.worker;standby.onmessage=standby.onerror=null
+   standby.postMessage({op:'clear'})
+   clearTimeout(releaseTimer)
+   releaseTimer=setTimeout(()=>{standby?.terminate();standby=null},15000)
+  }else j.worker.terminate()
+  j.reject?.(Error('cancel'))
+ }
  $('stopWarm').hidden=$('meter').hidden=true
  $('notice').textContent=''
 }
 function describe(){
  const j=active;if(!j)return
- const hint=j.loaded?(j.priming?'冒頭を準備中…':'声の準備完了'):j.loading?'声を起動中…':'声 '+j.voice+'% ・ 共通 '+j.common+'%'
+ const hint=j.loaded?(j.priming?'原稿を準備中…':'声の準備完了'):j.loading?'声を起動中…':j.common===100&&!j.commonReady?'日本語AIを起動中…':'声 '+j.voice+'% ・ 共通 '+j.common+'%'
  $('fileHint').textContent=hint
  $('meter').hidden=j.loaded
  $('meter').value=Math.floor((j.voice+j.common)/2)
@@ -338,13 +367,13 @@ function describe(){
 function begin(id){
  clearTimeout(chooseTimer)
  if(active?.id===id)return active
- stopJob()
- const j=active={id,worker:new Worker('voice-start.js',{type:'module'}),controller:new AbortController(),common:0,voice:0}
+ const previousWorker=standby;standby=null;clearTimeout(releaseTimer);stopJob()
+ const j=active={id,worker:previousWorker||new Worker('voice-quick.js',{type:'module'}),controller:new AbortController(),common:0,voice:0}
  function drive(){
   if(active!==j)return
   if(j.commonReady&&j.file&&!j.loading&&!j.loaded){
    j.loading=true
-   j.worker.postMessage({op:'load',id,file:j.file})
+   j.worker.postMessage({op:'load',id,file:j.file},j.file instanceof ArrayBuffer?[j.file]:[])
    j.file=null
   }
   describe()
@@ -372,7 +401,7 @@ function begin(id){
   }
   drive()
  }
- j.worker.postMessage({op:'warm'})
+ if(previousWorker){j.commonReady=true;j.common=100}else j.worker.postMessage({op:'warm'})
  getVoice(id,j.controller.signal,n=>{if(active===j){j.voice=n;describe()}}).then(file=>{
   if(active!==j)return
   j.voice=100;j.file=file;syncCast();drive()
@@ -387,13 +416,14 @@ function schedulePrime(){
  primeTimer=setTimeout(()=>{
   if(active!==j||busy||!txt.value.trim()||document.hidden)return
   const t=reading();if(t.length>1000)return
-  const first=splitText(t).find(x=>/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(x))
-  if(!first||first.length>60)return
+  const lines=splitText(t).filter(x=>/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(x))
+  const first=lines.slice(0,3).find(x=>x.length<=60&&!j.primed?.has(JSON.stringify([x,+$('speed').value,+$('tone').value,+$('pause').value])))
+  if(!first)return
   const req={op:'prime',id:j.id,pieces:[first],speed:+$('speed').value,tone:+$('tone').value,gap:+$('pause').value}
   const sig=JSON.stringify(req)
   if(j.last===sig)return
-  j.last=sig;j.priming=true;describe();j.worker.postMessage(req)
- },900)
+  j.last=sig;j.priming=true; j.primed??=new Set();if(j.primed.size>=24)j.primed.delete(j.primed.values().next().value);j.primed.add(JSON.stringify([first,req.speed,req.tone,req.gap]));describe();j.worker.postMessage(req)
+ },650)
 }
 $('stopWarm').onclick=()=>{stopJob();syncCast();$('notice').textContent='先読みを停止しました。読み上げ時に再開します。'}
 async function renderCast(id,pieces,speed,tone,gap){
@@ -401,7 +431,7 @@ async function renderCast(id,pieces,speed,tone,gap){
  const j=begin(id)
  return new Promise((resolve,reject)=>{
   $('cancelCast').hidden=false
-  $('cancelCast').onclick=stopJob
+  $('cancelCast').onclick=()=>stopJob()
   j.resolve=resolve;j.reject=reject;j.request={op:'render',id,pieces,speed,tone,gap}
   j.drive()
  })
