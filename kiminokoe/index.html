@@ -62,10 +62,13 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 <dialog id="bank" aria-labelledby="chooseTitle"><div class="row"><h2 id="chooseTitle">声を選ぶ</h2><button id="finish" aria-label="閉じる">×</button></div>
 <p class="small">▶ で試聴、名前を押して選択。緑の丸は保存済みです。</p>
 <p class="small">声を選ぶと先読みを始めます。初回は共通約280MBと声ごとに約250MB。試聴だけなら先読みは始まりません。</p><button class="textbtn" id="light">高速・日本語ナレーションを選ぶ</button>
+<details style="margin:12px 0;background:#f3f6e9;border-radius:12px;padding:10px 14px"><summary>16人の声を事前に保存</summary>
+<p class="small">全員で約4.1GB＋共通約280MB。Wi-Fi推奨。次回から保存した声のダウンロードを省けます。声の選択や読み上げで一括保存は停止します。保存した声は個別に削除できます。</p>
+<button type="button" class="textbtn" id="pack">16人の声をまとめて保存</button><p class="small" role="status" id="packNote"></p></details>
 <div class="cols" id="voices"></div></dialog>
 <div id="help" hidden><div class="row"><strong id="fileHint"></strong><button class="clear" id="stopWarm" hidden>先読みを停止</button><button class="clear" id="forget">削除</button></div>
 <progress hidden id="meter" aria-label="声の準備" max="100"></progress><p role="status" id="notice"></p>
-<p>冒頭の短い文を最大3文まで端末内で先に合成します。速さを優先する場合は「試聴・変更」から「高速・日本語ナレーション」を選べます。</p>
+<label class="kanaOpt"><input type="checkbox" id="resumeCast">次回も最後に選んだ保存済みの声を起動</label><p>冒頭の短い文を最大3文まで端末内で先に合成します。速さを優先する場合は「試聴・変更」から「高速・日本語ナレーション」を選べます。</p>
 <p>なりすまし・虚偽広告などの禁止事項をご確認ください。<a id="hub" target="_blank" rel="noopener">配布元</a>・<a href="credits.txt" target="_blank" rel="noopener">利用条件</a></p></div>
 <div class="modes"><button>自然</button><button>ゆったり</button><button>ショート</button></div>
 <div id="sliders"></div>
@@ -82,19 +85,19 @@ const $=id=>document.getElementById(id),txt=$('script'),p=new Audio(),c=$('wave'
 let bars=[],previous='',current='',busy=false
 ids.forEach((id,i)=>{$('sliders').insertAdjacentHTML('beforeend','<div class="setting"><label class="row" for="'+id+'">'+['話す速さ','抑揚','文の間'][i]+'<output id="v'+id+'"></output></label><input type="range" id="'+id+'" min="'+[.7,.5,.3][i]+'" max="'+[1.4,1.5,2][i]+'" step=".01"></div>')})
 function payload(){return JSON.stringify({text:txt.value,voice:$('voice').value,dictionary:$('dict').value,kana:$('autoKana').checked,...Object.fromEntries(ids.map(id=>[id,+$(id).value]))})}
-function update(){updateReading();ensureEnglish();schedulePrime();ids.forEach(id=>$('v'+id).textContent=(+$(id).value).toFixed(2)+' ×');$('count').textContent=txt.value.length.toLocaleString()+' / 600 文字';if(!busy&&previous)$('state').textContent=previous===payload()?current:'変更前の音声です'}
+function update(){updateReading();ensureEnglish();schedulePrime();if(active?.loaded)describe();ids.forEach(id=>$('v'+id).textContent=(+$(id).value).toFixed(2)+' ×');$('count').textContent=txt.value.length.toLocaleString()+' / 600 文字';if(!busy&&previous)$('state').textContent=previous===payload()?current:'変更前の音声です'}
 function preset(i){buttons.forEach((b,j)=>b.classList.toggle('active',i===j));ids.forEach((id,j)=>$(id).value=[[1,1,1],[.93,.95,1.27],[1.08,1.05,.82]][i][j]);update()}
 buttons.forEach((b,i)=>b.onclick=()=>preset(i));$('reset').onclick=()=>{preset(0)}
-document.oninput=e=>{if(ids.includes(e.target.id))buttons.forEach(b=>b.classList.remove('active'));update()}
+document.oninput=e=>{if(ids.includes(e.target.id))buttons.forEach(b=>b.classList.remove('active'));update();if(e.target===txt&&e.inputType==='insertFromPaste')schedulePrime(true)}
 $('sample').onclick=()=>{if(!txt.value||confirm('今の原稿を例文に置き換えますか？')){txt.value='森のはずれに、小さな放送局がありました。\n今日は、うさぎさんからのお便りです。';update()}}
-$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';if(active?.loaded){active.last=null;active.primed?.clear();active.worker.postMessage({op:'clear'})}update();txt.focus()}}
+$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';if(active?.loaded){active.done=null;active.last=null;active.primed?.clear();active.worker.postMessage({op:'clear'})}update();txt.focus()}}
 function draw(){let w=c.width=c.clientWidth*2,h=c.height=112,r=p.currentTime/p.duration||0;for(let x=0;x<w;x+=8){let y=bars.length?Math.max(4,100*bars[Math.floor(x/w*bars.length)]):5;ctx.fillStyle=x/w<r?'#dbfa99':'#88aca3';ctx.fillRect(x,(h-y)/2,4,y)}}
 function time(t){return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
 p.ontimeupdate=p.onloadedmetadata=()=>{$('clock').textContent=time(p.currentTime)+' / '+time(p.duration||0);draw()}
 p.onplay=()=>$('play').textContent='Ⅱ';p.onpause=()=>$('play').textContent='▶';$('play').onclick=()=>p.paused?p.play():p.pause()
 c.onclick=e=>{if(p.duration)p.currentTime=e.offsetX/c.clientWidth*p.duration}
 $('make').onclick=async()=>{if(!txt.value.trim()){txt.focus();$('error').textContent='原稿を入力してください。';return}
-let data=payload(),name=$('who').textContent;p.pause();busy=$('make').disabled=true;syncCast();$('label').textContent='音声を作成中…';$('state').textContent='初回は起動に時間がかかります';$('error').textContent=''
+haltPack();let data=payload(),name=$('who').textContent;p.pause();busy=$('make').disabled=true;syncCast();$('label').textContent='音声を作成中…';$('state').textContent='初回は起動に時間がかかります';$('error').textContent=''
 try{const file=await makeFile(),a=new Int16Array(await file.arrayBuffer(),44);bars=[];let step=Math.max(1,Math.floor(a.length/720));for(let i=0;i<a.length;i+=step){let m=0;for(let j=i;j<Math.min(i+step,a.length);j++)m=Math.max(m,Math.abs(a[j]));bars.push(Math.sqrt(m/32768))}
 if(p.src)URL.revokeObjectURL(p.src);p.src=$('save').href=URL.createObjectURL(file);$('save').download='きみの声-'+name+'-'+Date.now()+'.wav';$('play').disabled=false;previous=data;current=name+' ・ 作成済み';draw();if(previous===payload()&&!utter&&sampler.paused)p.play().catch(()=>{})}
 catch(e){if(e.message==='cancel'){$('state').textContent='中止しました';return}if(e.message==='transfer'){$('state').textContent='通信を確認してください';$('error').textContent='声を準備できませんでした。通信環境を確認して、もう一度「AIで読み上げる」を押してください。';return}console.warn(e.name);$('error').textContent='AI音声を作れませんでした。日本語の短い文章で再度お試しください。通信環境や端末によっては「端末の声で試す」も使えます。';$('state').textContent='作成できませんでした'}
@@ -291,6 +294,7 @@ const files=new Map(),cached=new Set(),cacheName='kiminokoe-aivmx-v1'
 const key=k=>new URL('./models/'+catalog[k][3],location.href).href
 let readingFile=false
 function syncCast(){
+ progressPack()
  const k=$('voice').value,normal=k==='ja',ready=files.has(k)||cached.has(k)
  $('who').textContent=normal?'高速・日本語ナレーション':people[k]
  $('help').hidden=normal
@@ -317,7 +321,10 @@ function selectCast(k){
  $('voice').value=k;$('error').textContent='';$('notice').textContent=''
  if($('bank').open)$('bank').close()
  resetSamples();stopQuick();p.pause()
+ if(k!=='ja'&&$('resumeCast').checked)try{localStorage.setItem('koe-resume',k)}catch{}
+ if(k==='ja'){$('resumeCast').checked=false;$('resumeCast').onchange()}
  if(k!==active?.id)stopJob(k!=='ja')
+ haltPack()
  if(k!=='ja'&&!active){
   $('notice').textContent='先読みを開始します…'
   chooseTimer=setTimeout(()=>begin(k),140)
@@ -339,13 +346,13 @@ $('forget').onclick=async()=>{
 }
 const sizes={"F": 251126564, "K": 255326987, "A": 258037076, "F4": 250837473, "F5": 252672654, "F6": 252769346, "F7": 256760730, "F8": 254667291, "M": 270174574, "M2": 251137086, "M3": 250240153, "M4": 252925401, "M5": 257451317, "M6": 260740301, "M7": 250712332, "M8": 250590310}
 const fileOrigin='https://kiminokoe-voices.glowingdance1.chatgpt.site/v1/'
-async function getVoice(id,signal,progress){
- if(files.has(id))return files.get(id)
+async function getVoice(id,signal,progress,saveOnly=false){
+ if(!saveOnly&&files.has(id))return files.get(id)
  let cache
  try{
  cache=await caches.open(cacheName)
  const hit=await cache.match(key(id))
- if(hit){const f=await hit.blob();signal.throwIfAborted();cached.add(id);return f}
+ if(hit){const f=saveOnly?null:await hit.arrayBuffer();signal.throwIfAborted();cached.add(id);return f}
  }catch{}
  cached.delete(id)
  const count=Math.ceil(sizes[id]/8000000),parts=Array(count)
@@ -386,18 +393,24 @@ async function getVoice(id,signal,progress){
  await cache.put(key(id),new Response(file))
  if(signal.aborted)return file
  cached.add(id)
- }catch{if(!signal.aborted){files.clear();files.set(id,file)}}
+ }catch{if(!saveOnly&&!signal.aborted){files.clear();files.set(id,file)}}
  return buffer
 }
 let active,primeTimer,chooseTimer,standby,releaseTimer
 function stopJob(keep=false){
  clearTimeout(chooseTimer);clearTimeout(primeTimer)
  const j=active;active=null
+ if(keep&&preheat&&!j){standby=preheat;preheat=null;clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>{standby?.terminate();standby=null},15000)}
+ if(!keep&&preheat){preheat.terminate();preheat=null}
  if(!keep&&standby){standby.terminate();standby=null}
  if(j){
   j.controller.abort()
-  if(keep&&j.loaded&&!j.priming&&!j.sent){
-   standby=j.worker;standby.onmessage=standby.onerror=null
+  if(keep&&!j.sent){
+   standby=j.worker
+   const w=standby
+   w.ready=j.commonReady
+   w.onmessage=({data})=>{if(data.common)w.ready=true;if(data.failed)w.bad=true}
+   w.onerror=()=>{w.bad=true}
    standby.postMessage({op:'clear'})
    clearTimeout(releaseTimer)
    releaseTimer=setTimeout(()=>{standby?.terminate();standby=null},15000)
@@ -409,7 +422,7 @@ function stopJob(keep=false){
 }
 function describe(){
  const j=active;if(!j)return
- const hint=j.loaded?(j.priming?'原稿を準備中…':'声の準備完了'):j.loading?'声を起動中…':j.common===100&&!j.commonReady?'日本語AIを起動中…':'声 '+j.voice+'% ・ 共通 '+j.common+'%'
+ const hint=j.loaded?(j.priming?'原稿を準備中…':j.done===payload()?'原稿の合成完了':'声の準備完了'):j.loading?'声を起動中…':j.common===100&&!j.commonReady?'日本語AIを起動中…':'声 '+j.voice+'% ・ 共通 '+j.common+'%'
  $('fileHint').textContent=hint
  $('meter').hidden=j.loaded
  $('meter').value=Math.floor((j.voice+j.common)/2)
@@ -421,6 +434,7 @@ function describe(){
 function begin(id){
  clearTimeout(chooseTimer)
  if(active?.id===id)return active
+ if(standby?.bad){standby.terminate();standby=null}
  const previousWorker=standby;standby=null;clearTimeout(releaseTimer);stopJob()
  const j=active={id,worker:previousWorker||new Worker('voice-quick.js',{type:'module'}),controller:new AbortController(),common:0,voice:0}
  function drive(){
@@ -445,8 +459,8 @@ function begin(id){
   if(data.failed)return fail('voice')
   if(data.pct!==undefined)j.common=data.pct
   if(data.common){j.commonReady=true;j.common=100}
-  if(data.loaded){j.loading=false;j.loaded=true;schedulePrime(true)}
-  if('primed' in data){j.priming=false;schedulePrime(true)}
+  if(data.loaded&&data.loaded===id){j.loading=false;j.loaded=true;progressPack();schedulePrime(true)}
+  if('primed' in data&&j.loaded){if(data.primed)j.done=j.pending;j.priming=false;schedulePrime(true)}
   if(data.message){say(data.message);return}
   if(data.wav){
    j.resolve(new Blob([data.wav],{type:'audio/wav'}))
@@ -455,7 +469,7 @@ function begin(id){
   }
   drive()
  }
- if(previousWorker){j.commonReady=true;j.common=100}else j.worker.postMessage({op:'warm'})
+ if(previousWorker){if(previousWorker.ready){j.commonReady=true;j.common=100}}else j.worker.postMessage({op:'warm'})
  getVoice(id,j.controller.signal,n=>{if(active===j){j.voice=n;describe()}}).then(file=>{
   if(active!==j)return
   j.voice=100;j.file=file;syncCast();drive()
@@ -476,7 +490,7 @@ function schedulePrime(next=false){
   const req={op:'prime',id:j.id,pieces:[first],speed:+$('speed').value,tone:+$('tone').value,gap:+$('pause').value}
   const sig=JSON.stringify(req)
   if(j.last===sig)return
-  j.last=sig;j.priming=true; j.primed??=new Set();if(j.primed.size>=24)j.primed.delete(j.primed.values().next().value);j.primed.add(JSON.stringify([first,req.speed,req.tone,req.gap]));describe();j.worker.postMessage(req)
+  j.pending=lines.length===1?payload():null;j.last=sig;j.priming=true; j.primed??=new Set();if(j.primed.size>=24)j.primed.delete(j.primed.values().next().value);j.primed.add(JSON.stringify([first,req.speed,req.tone,req.gap]));describe();j.worker.postMessage(req)
  },next?0:/[。！？!?]\s*$/.test(txt.value)?90:600)
 }
 $('stopWarm').onclick=()=>{stopJob();syncCast();$('notice').textContent='先読みを停止しました。読み上げ時に再開します。'}
@@ -490,11 +504,69 @@ async function renderCast(id,pieces,speed,tone,gap){
   j.drive()
  })
 }
+let batch,preheat
+function progressPack(note=''){
+ const remain=Object.keys(sizes).filter(k=>!cached.has(k))
+ const mb=Math.ceil(remain.reduce((v,k)=>v+sizes[k],0)/1e6)
+ $('packNote').textContent=(16-remain.length)+' / 16人を保存済み'+(note?'　'+note:mb?'　残り約'+mb.toLocaleString()+'MB':'')
+ $('pack').textContent=batch?'保存を停止':cached.size?'未保存の声をまとめて保存':'16人の声をまとめて保存'
+ $('pack').disabled=!batch&&(!remain.length||busy||!!active&&!active.loaded)
+}
+function heat(){
+ if(active||standby||preheat)return
+ const w=preheat=new Worker('voice-quick.js',{type:'module'})
+ const stop=()=>{if(preheat===w){preheat=null;w.terminate()}}
+ w.onerror=()=>{w.bad=true;stop()}
+ w.onmessage=({data})=>{
+  if(data.failed){w.bad=true;return stop()}
+  if(data.common){w.ready=true;setTimeout(stop,180000)}
+ }
+ w.postMessage({op:'warm'})
+}
+function haltPack(){
+ if(!batch)return
+ batch.abort()
+ if(preheat){preheat.terminate();preheat=null}
+}
+$('pack').onclick=async()=>{
+ if(batch){haltPack();return}
+ const todo=Object.keys(sizes).filter(k=>!cached.has(k))
+ if(!todo.length||!confirm('Wi-Fi推奨。未保存の声を順番に保存します。全員で約4.1GB、共通データは別途約280MBです。タブを開いたままにしてください。途中で止めても保存済みの声は残ります。'))return
+ const token=batch=new AbortController()
+ let note=''
+ try{
+  const info=await navigator.storage?.estimate?.().catch(()=>null)
+  if(info?.quota-info?.usage<todo.reduce((n,k)=>n+sizes[k],0)+300e6)throw Error('space')
+  token.signal.throwIfAborted()
+  heat()
+  for(const k of todo){
+   token.signal.throwIfAborted()
+   if(cached.has(k))continue
+   await getVoice(k,token.signal,n=>{if(!token.signal.aborted)progressPack(people[k]+' '+n+'%')},true)
+   token.signal.throwIfAborted()
+   if(!cached.has(k))throw Error('space')
+   syncCast()
+  }
+  note='声の保存が完了しました。'
+ }catch(e){note=token.signal.aborted?'停止しました。':e.message==='space'?'保存できません。空き容量とブラウザの設定を確認してください。':'通信を確認して、残りの声を再開してください。'}
+ finally{batch=null;progressPack(note)}
+}
+$('resumeCast').onchange=()=>{
+ try{
+  if($('resumeCast').checked)localStorage.setItem('koe-resume',$('voice').value)
+  else localStorage.removeItem('koe-resume')
+ }catch{$('resumeCast').checked=false}
+}
+
 syncCast()
 ;(async()=>{try{
  const keys=await (await caches.open(cacheName)).keys()
  for(const [id] of Object.entries(catalog))if(keys.some(req=>req.url===key(id)))cached.add(id)
  syncCast()
+ const last=localStorage.getItem('koe-resume')
+ if(last&&cached.has(last)&&!active&&!busy&&!batch&&!$('bank').open&&$('voice').value==='ja'&&!txt.value&&!navigator.connection?.saveData){
+  $('resumeCast').checked=true;selectCast(last)
+ }
 }catch{}})()
 
 preset(0);window.onresize=draw;draw()
