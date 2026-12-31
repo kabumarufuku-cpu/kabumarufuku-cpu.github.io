@@ -1,0 +1,161 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>きみの声-AI読み上げスタジオ-</title><link rel="icon" href="icon.svg"><meta name="theme-color" content="#fff7df"><meta name="description" content="文章を入れて、日本語の音声を無料で作成。話す速さや間を調整して、ナレーションをWAVで保存できます。">
+<link rel="canonical" href="https://kabumarufuku-cpu.github.io/kiminokoe/"><meta property="og:title" content="きみの声-AI読み上げスタジオ-"><meta property="og:image" content="https://kabumarufuku-cpu.github.io/kiminokoe/meadow.webp">
+<script type="importmap">
+{
+  "imports": {
+    "piper-plus": "https://unpkg.com/piper-plus@0.9.1/src/index.js",
+    "@piper-plus/g2p": "https://cdn.jsdelivr.net/npm/@piper-plus/g2p@0.5.0/src/index.js",
+    "onnxruntime-web": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#222d30;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}button,input,textarea,select,a{font:inherit;color:inherit}button,a,summary,select{cursor:pointer}button,a{border:0;background:none;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,a:hover{filter:brightness(.93)}button:disabled{opacity:.55;cursor:wait}header,main{max-width:1140px;margin:auto;padding:0 32px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:94px}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:750;letter-spacing:.06em}.brand svg{background:#155e50;border-radius:14px;padding:7px;width:42px;height:42px}small,.small,footer{font-size:13px;color:#697572}.dot{display:inline-block;height:8px;width:8px;border-radius:100%;background:#268a68;margin-right:8px}h1{font-size:clamp(24px,3vw,32px);margin:24px 0 22px;letter-spacing:.025em}h2{font-size:17px;margin:0}section{background:white;border:1px solid #e2e5de;border-radius:21px;padding:26px;box-shadow:0 4px 13px #2b402b04}.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}.paper{display:flex;flex-direction:column;min-width:0}.textbtn{font-size:13px;color:#126252;background:#ecf5f0;border-radius:9px;padding:7px 12px}.clear{color:#65706d;font-size:13px}textarea{resize:vertical;width:100%;border:none;outline-color:#a1ccbd;line-height:2;font-size:18px;padding:14px 4px;background:transparent}#script{flex:1;min-height:244px;margin:12px 0}textarea::placeholder{color:#949d99}details{border-top:1px solid #eee;margin-top:15px;padding-top:15px;font-size:14px}summary{font-weight:600}#dict{font-size:15px;background:#f7f8f5;border-radius:10px;padding:12px}select{border:1px solid #dfe4dd;border-radius:11px;padding:13px 10px;width:100%;background:#fafbf9;font-weight:600;margin:17px 0}.modes{display:flex;padding:4px;border-radius:11px;background:#f2f4ef}.modes button{flex:1;font-size:13px;padding:7px 0;border-radius:8px}.modes .active{background:white;box-shadow:0 1px 5px #28463523;color:#135d50}.setting{margin-top:17px;font-size:14px;font-weight:550}output{color:#155e50;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#186553;margin:9px 0 0;cursor:pointer}.primary{width:100%;background:#145e50;color:white;height:54px;border-radius:13px;margin-top:22px;font-size:16px}.player{margin-top:20px;background:#1b3432;color:white;padding:24px 28px}.player small{color:#bed3cc}.play{background:#dafa92;color:#14352b;border-radius:100%;height:52px;width:52px;flex-shrink:0}.save{border:1px solid #67807b;padding:11px 16px;border-radius:12px;font-size:14px;white-space:nowrap}.save:not([href]){opacity:.45;pointer-events:none}canvas{width:100%;height:56px;display:block;cursor:pointer}.wave{flex:1;min-width:60px}.clock{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.player .row+.row{margin-top:18px;gap:20px}footer{padding:22px 0 40px}svg{width:20px;height:20px}#error{color:#ac3827;font-size:14px}#error:empty{display:none}button:focus-visible,a:focus-visible{outline:3px solid #95cbad} @media(max-width:760px){header,main{padding:0 16px}header{height:72px}.grid{grid-template-columns:1fr}section,.player{padding:19px}h1{margin:15px 0}#script{min-height:180px}.player .row+.row{flex-wrap:wrap;gap:12px}.save{width:100%}.brand{font-size:20px}header small{font-size:11px}}
+
+#voice{display:none}#choose{display:flex;width:100%;text-align:left;justify-content:space-between;padding:13px 14px;border:1px solid #dfe4dd;background:#fafbf9;border-radius:11px;margin:17px 0}#choose small{font-weight:500}#which{font-weight:500;font-size:12px;color:#1c6152;background:#e0f0e8;border-radius:6px;padding:2px 6px}#choose span:nth-child(2){flex:1}#bank{color:#203931;border:0;border-radius:22px;max-height:92vh;width:min(720px,95vw);padding:23px 26px;box-shadow:0 22px 90px #132c2442}#bank::backdrop{background:#10251fc2}#finish{font-size:24px;padding:0 9px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cols h3{font-size:14px;letter-spacing:.06em;color:#366c60;margin:16px 0 7px}.entry{display:flex;gap:6px;align-items:center;padding:4px 0;border-top:1px solid #ecf0ed}.person{justify-content:flex-start;padding:7px 8px;font-size:14px;text-align:left;flex:1;border-radius:8px;font-weight:500;min-width:0}.person[aria-pressed=true]{background:#e1f1e9;color:#125948;font-weight:700}.person[aria-pressed=true]:after{content:"✓";margin-left:auto}.person:hover{background:#f2f6f3}.audition{border-radius:50%;width:32px;height:32px;background:#e9f3ee;color:#145e50;font-size:12px;flex:none}.audition:hover,.sounding{background:#155e50;color:#e2ffa0}#previewMessage{display:block;color:#49655c}#bank .row{position:sticky;top:-23px;z-index:2;background:white}#bank h2{font-size:21px}
+@media(max-width:615px){.cols{grid-template-columns:1fr;gap:0}#bank{padding:18px}#bank .row{top:-18px}}
+body{background:#fff7df;color:#483525;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;background-image:radial-gradient(#a7732b15 .8px,transparent .8px);background-size:7px 7px}
+.hero{position:relative;margin:auto;max-width:1540px;background:url(meadow.webp) center 46%/cover no-repeat;height:clamp(240px,24vw,360px);display:grid;place-items:center;isolation:isolate}
+.hero:after{position:absolute;content:"";bottom:-2px;left:0;right:0;height:16px;background:radial-gradient(14px 12px at 50% 100%,#fff7df 96%,transparent) 0 0/26px 16px repeat-x}
+.hero h1{width:min(43vw,495px);margin:-2% 0 0;filter:drop-shadow(1px 3px 6px #fff0cf)}.hero img{display:block;width:100%}
+main{max-width:1140px;margin:18px auto 0;padding-bottom:22px}
+.greeting{margin:0 0 18px;font-size:14px;font-weight:600;color:#635340;text-align:center;letter-spacing:.05em}
+section:not(.player){background:#fffef7;border:2px solid #edd9b3;border-radius:24px;box-shadow:0 5px 0 #ead7b0;padding:23px 26px}
+h2{font-weight:800;letter-spacing:.04em}.paper h2:before,.settings h2:before{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;background:#df603b;color:white;border-radius:48% 52% 47% 54%;font:bold 17px Georgia;margin-right:10px;content:"1";transform:rotate(-7deg)}.settings h2:before{background:#29766a;content:"2";transform:rotate(7deg)}
+#script{line-height:38px;padding:4px 3px;background:repeating-linear-gradient(transparent 0 37px,#d7e5df 37px 38px);font-size:17px;min-height:217px}
+.textbtn,.modes button.active{color:#974320;background:#ffeed4}.modes{background:#f5f1e4}.modes button.active{background:#fffdf4;box-shadow:0 1px 4px #86652f38}.setting{margin-top:12px}.primary{background:#ce4e2e;box-shadow:0 4px 0 #973920;border-radius:30px;margin:17px 0 3px;letter-spacing:.07em;transition:.15s}.primary:active{transform:translateY(3px);box-shadow:none}
+.player{background:#224e48;border-radius:23px;margin-top:23px;box-shadow:0 5px 0 #153832;padding:19px 27px}.player .row+.row{margin-top:9px}.play{background:#ffdc80;color:#3d422f}.player small{color:#d5e5d8}.save{border-color:#dce8c69e}.save:hover{background:#34635c}#choose,select{margin:13px 0;border-color:#ebdbba;background:#fcf9ef}.small,small,.clear,footer{color:#76634c}
+details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;padding:6px 14px 16px;font-size:14px}.booknote details{margin:10px 0}.booknote a,footer a{color:#226359;text-decoration:underline}.booknote summary{font-size:15px}footer{flex-wrap:wrap;padding:9px 2px}
+#bank{background:#fffdf4}#bank .row{background:#fffdf4}
+@media(max-width:760px){.hero{height:35vw;background-size:cover}.hero h1{width:48vw}.hero:after{height:10px;background-size:19px 10px}main{margin:10px auto 0}.greeting{font-size:12px;margin-bottom:12px;letter-spacing:0}section:not(.player){padding:17px 16px}.grid{gap:16px}#script{min-height:145px;font-size:16px;margin:8px 0;line-height:32px;background-size:100% 32px;background-image:linear-gradient(transparent 31px,#d7e5df 31px)}.paper details{margin-top:8px;padding-top:9px}.player{padding:17px}.booknote{padding:0 3px 15px}}
+@media(max-width:480px){.hero{height:42vw;background-size:112% 100%}.hero h1{width:51vw}.textbtn{font-size:12px}.hero h1{margin-top:0}}
+</style>
+<div class="hero"><h1><img src="logo.svg" alt="きみの声-AI読み上げスタジオ-"></h1></div>
+<main><p class="greeting">書いたことばを、声にしてみよう。　無料・登録不要</p>
+<div class="grid"><section class="paper"><div class="row"><h2>読む文章</h2><button class="textbtn" id="sample">絵本の例文</button></div>
+<textarea maxlength="600" id="script" placeholder="ここに読み上げたい文章を入力してください。&#10;改行すると、ひと呼吸おいて読みます。" aria-label="原稿"></textarea><div class="row"><small id="count"></small><button id="quick" class="textbtn">端末の声で試す</button><button class="clear" id="clear">クリア</button></div>
+<details><summary>読み方の指定</summary><p class="small">固有名詞などを「表記=よみ」の形で、1行ずつ入力します。</p><textarea id="dict" rows="3" placeholder="例）上通=かみとおり" aria-label="読み方の指定"></textarea></details></section>
+<section class="settings"><div class="row"><h2>声の設定</h2><button id="reset" class="clear">初期値に戻す</button></div>
+<input type="hidden" id="voice" value="ja"><div style="margin:12px 0;font-size:14px">日本語ナレーション　<button class="textbtn" id="listen16">16人を試聴</button></div>
+<div class="modes"><button>自然</button><button>ゆったり</button><button>ショート</button></div>
+<div id="sliders"></div>
+<button class="primary" id="make"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4"/></svg><span id="label">AIで読み上げる</span></button><p class="small" style="margin:13px 0 0">音声と辞書の準備には約120MBの通信が必要です。Wi-Fi環境がおすすめです。</p><p id="error" role="alert"></p></section></div>
+<section class="player"><div class="row"><h2>AI音声</h2><small id="state" aria-live="polite">音声はまだありません</small></div><div class="row">
+<button class="play" id="play" disabled aria-label="再生または一時停止">▶</button><div class="wave"><canvas id="wave" aria-label="再生位置"></canvas></div><span class="clock" id="clock">0:00 / 0:00</span><a class="save" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>WAVを保存</a></div></section>
+<div class="booknote">
+<details><summary>使い方とプライバシー</summary><p>日本語の文章を入力し、声の速さや間を調整して「AIで読み上げる」を押します。AI音声はブラウザ上で作成し、WAV形式で保存できます。初回の準備には数分かかることがあります。最新版のChromeを推奨します。</p><p>AI版では、外部の配信元から音声モデルと辞書を取得します。原稿を当社のサーバーに送信しません。「端末の声で試す」はブラウザやOSの読み上げ機能を使うため、設定によっては音声サービスに文章が送られます。端末の声は保存できません。個人情報や機密情報は入力しないでください。</p></details>
+<details><summary>音声を使うときのお願い</summary><p>使用する文章の権利を確認してください。なりすましや誹謗中傷、虚偽広告など、第三者に害を与える使い方はお断りします。読み違いがないか、公開前に聞いてご確認ください。</p><p>ブラウザ版の音声合成は <a href="https://github.com/ayutaz/piper-plus" target="_blank" rel="noopener">piper-plus</a> と <a href="https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang" target="_blank" rel="noopener">CSS10 Japanese</a> を使用しています。Mac版はAivisSpeechで、音声の利用条件が異なります。</p></details>
+<details id="castPanel"><summary>16人の声を聴き比べる・Mac版のご案内</summary><p>ブラウザ版のAIは1種類です。Mac版なら女性8人・男性8人から選べます。ここでは声の見本を聴けます。自分の文章をこの16人で読み上げるには、Mac版と各モデルの導入が必要です。</p><div class="cols" id="voices"></div><p><a download href="kiminokoe-mac.zip">無料のMac版キットを保存</a>（Python 3.11以降・AivisSpeechが必要）</p><p>各モデルは <a href="https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md">ACML 1.0</a> の条件に従ってください。</p></details>
+</div><footer class="row"><a href="/">アップメンテナンス公式HP</a><span>きみの声　・　ブラウザ版</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),txt=$('script'),p=new Audio(),c=$('wave'),ctx=c.getContext('2d'),buttons=[...document.querySelectorAll('.modes button')],ids=['speed','tone','pause']
+let bars=[],previous='',current='',busy=false
+ids.forEach((id,i)=>{$('sliders').insertAdjacentHTML('beforeend','<div class="setting"><label class="row" for="'+id+'">'+['話す速さ','抑揚','文の間'][i]+'<output id="v'+id+'"></output></label><input type="range" id="'+id+'" min="'+[.7,.5,.3][i]+'" max="'+[1.4,1.5,2][i]+'" step=".01"></div>')})
+function payload(){return JSON.stringify({text:txt.value,voice:$('voice').value,dictionary:$('dict').value,...Object.fromEntries(ids.map(id=>[id,+$(id).value]))})}
+function update(){ids.forEach(id=>$('v'+id).textContent=(+$(id).value).toFixed(2)+' ×');$('count').textContent=txt.value.length.toLocaleString()+' / 600 文字';if(!busy&&previous)$('state').textContent=previous===payload()?current:'変更前の音声です'}
+function preset(i){buttons.forEach((b,j)=>b.classList.toggle('active',i===j));ids.forEach((id,j)=>$(id).value=[[1,1,1],[.93,.95,1.27],[1.08,1.05,.82]][i][j]);update()}
+buttons.forEach((b,i)=>b.onclick=()=>preset(i));$('reset').onclick=()=>{preset(0)}
+document.oninput=e=>{if(ids.includes(e.target.id))buttons.forEach(b=>b.classList.remove('active'));update()}
+$('sample').onclick=()=>{if(!txt.value||confirm('今の原稿を例文に置き換えますか？')){txt.value='森のはずれに、小さな放送局がありました。\n今日は、うさぎさんからのお便りです。';update()}}
+$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';update();txt.focus()}}
+function draw(){let w=c.width=c.clientWidth*2,h=c.height=112,r=p.currentTime/p.duration||0;for(let x=0;x<w;x+=8){let y=bars.length?Math.max(4,100*bars[Math.floor(x/w*bars.length)]):5;ctx.fillStyle=x/w<r?'#dbfa99':'#88aca3';ctx.fillRect(x,(h-y)/2,4,y)}}
+function time(t){return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
+p.ontimeupdate=p.onloadedmetadata=()=>{$('clock').textContent=time(p.currentTime)+' / '+time(p.duration||0);draw()}
+p.onplay=()=>$('play').textContent='Ⅱ';p.onpause=()=>$('play').textContent='▶';$('play').onclick=()=>p.paused?p.play():p.pause()
+c.onclick=e=>{if(p.duration)p.currentTime=e.offsetX/c.clientWidth*p.duration}
+$('make').onclick=async()=>{if(!txt.value.trim()){txt.focus();$('error').textContent='原稿を入力してください。';return}
+let data=payload(),name='日本語';p.pause();busy=$('make').disabled=true;$('label').textContent='音声を作成中…';$('state').textContent='初回は起動に時間がかかります';$('error').textContent=''
+try{const file=await makeFile(),a=new Int16Array(await file.arrayBuffer(),44);bars=[];let step=Math.max(1,Math.floor(a.length/720));for(let i=0;i<a.length;i+=step){let m=0;for(let j=i;j<Math.min(i+step,a.length);j++)m=Math.max(m,Math.abs(a[j]));bars.push(Math.sqrt(m/32768))}
+if(p.src)URL.revokeObjectURL(p.src);p.src=$('save').href=URL.createObjectURL(file);$('save').download='きみの声-'+name+'-'+Date.now()+'.wav';$('play').disabled=false;previous=data;current=name+' ・ 作成済み';draw();if(!utter&&sampler.paused)p.play().catch(()=>{})}
+catch(e){console.warn(e.name);$('error').textContent='AI音声を作れませんでした。日本語の短い文章で再度お試しください。通信環境や端末によっては「端末の声で試す」も使えます。';$('state').textContent='作成できませんでした'}
+finally{busy=$('make').disabled=false;$('label').textContent='AIで読み上げる';update()}}
+let engine,utter
+function reading(){
+ let t=txt.value.trim()
+ for(const line of $('dict').value.split('\n')){
+  const i=line.indexOf('='),from=line.slice(0,i).trim(),to=line.slice(i+1).trim()
+  if(i>0&&from&&to)t=t.replaceAll(from,to)
+ }
+ for(const [key,val] of Object.entries({HP:'ホームページ',SNS:'エスエヌエス',AI:'エーアイ',LINE:'ライン',YouTube:'ユーチューブ',TikTok:'ティックトック',Instagram:'インスタグラム'}))
+   t=t.replace(new RegExp('(?<![a-z])'+key+'(?![a-z])','gi'),val)
+ return t.replace(/\n+/g,'。').replace(/([。！？])。/g,'$1')
+}
+function stopQuick(){
+ if(utter){utter.onend=utter.onerror=null;utter=null;speechSynthesis.cancel()}
+ $('quick').textContent='端末の声で試す'
+}
+$('quick').onclick=()=>{
+ if(utter){stopQuick();return}
+ const t=reading()
+ if(!t){$('error').textContent='読む文章を入力してください。';return}
+ if(!window.speechSynthesis){$('error').textContent='この端末では簡易再生を利用できません。';return}
+ p.pause();$('error').textContent=''
+ utter=new SpeechSynthesisUtterance(t);utter.lang='ja-JP'
+ const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ja'))
+ if(voices.length)utter.voice=voices.find(v=>v.localService)||voices[0]
+ utter.rate=+$('speed').value
+ utter.onend=stopQuick;utter.onerror=()=>{stopQuick();$('error').textContent='日本語の音声を再生できません。AI読み上げをお試しください。'}
+ $('quick').textContent='■ 停止';speechSynthesis.speak(utter)
+}
+p.addEventListener('play',stopQuick)
+function say(v){$('state').textContent=v;$('label').textContent=v}
+async function makeFile(){
+ resetSamples();const t=reading(),speed=+$('speed').value,tone=+$('tone').value,gap=+$('pause').value
+ if(!/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(t))throw Error('日本語の文章を入力してください。')
+ stopQuick()
+ if(t.length>1000)throw Error('length')
+ if(!engine){
+  say('AIを準備中…')
+  const [{PiperPlus},ort]=await Promise.all([import('piper-plus'),import('onnxruntime-web')])
+  ort.env.wasm.numThreads=1
+  engine=await PiperPlus.initialize({ort,model:'ayousanz/piper-plus-css10-ja-6lang',onProgress:e=>{
+    say(({model:'声を準備中…',phonemizer:'辞書を準備中…',session:'AIを起動中…'})[e.stage]||'AIを準備中…')
+  }})
+ }
+ say('声を作成中…')
+ const pieces=[]
+ // Keep individual utterances short without interpreting user input as markup.
+ for(let chunk of t.replace(/[<>]/g,' ').split(/(?<=[。！？!?])/u)){
+  while(chunk.length>85){
+   let split=chunk.lastIndexOf('、',80)+1
+   if(split<25)split=76
+   pieces.push(chunk.slice(0,split));chunk=chunk.slice(split)
+  }
+  if(chunk.trim())pieces.push(chunk)
+ }
+ let hz=0,audios=[]
+ for(let i=0;i<pieces.length;i++){
+  if(!/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(pieces[i]))continue
+  say('読み上げ中 '+(i+1)+' / '+pieces.length)
+  const clip=await engine.synthesize(pieces[i],{language:'ja',lengthScale:1.19/speed,noiseScale:.52*tone,noiseW:.48*tone,sentenceSilence:0})
+  hz=clip.sampleRate
+  if(audios.length)audios.push(new Uint8Array(44+2*Math.round(hz*gap*(/[。！？!?]$/.test(pieces[i-1])?.26:.085))))
+  audios.push(new Uint8Array(clip.toWav()))
+ }
+ if(!audios.length||audios[0].length<46)throw Error('音声が空です。文章を確認してください。')
+ audios.push(new Uint8Array(44+2*Math.round(hz*.16)))
+ const wav=new Blob([audios[0],...audios.slice(1).map(b=>b.slice(44))])
+ const buf=await wav.arrayBuffer(),v=new DataView(buf)
+ v.setUint32(4,buf.byteLength-8,true);v.setUint32(40,buf.byteLength-44,true)
+ return new Blob([buf],{type:'audio/wav'})
+}
+
+$('listen16').onclick=()=>{const el=$('castPanel');el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true})}
+const sampler=new Audio()
+const people={"F": "morioki", "K": "コハク", "A": "まお", "F4": "まい", "F5": "花音", "F6": "凛音エル", "F7": "みちのくあいり", "F8": "るな", "M": "fumifumi", "M2": "阿井田 茂", "M3": "にせ", "M4": "ろてじん（長老ボイス）", "M5": "Lux", "M6": "猩々博士 (雑談ボイス)", "M7": "yukyu", "M8": "宗周定昌"}
+const sampleButtons=[]
+function resetSamples(){sampler.pause();for(const b of sampleButtons)b.textContent='▶'}
+for(const sex of ['女性','男性']){
+ const col=document.createElement('div'),title=document.createElement('h3')
+ title.textContent=sex;col.append(title);$('voices').append(col)
+ for(const [key,name] of Object.entries(people)){
+ if((sex==='男性')!==key.startsWith('M'))continue
+ const row=document.createElement('div'),b=document.createElement('button')
+ row.className='entry';b.className='audition';b.textContent='▶';b.setAttribute('aria-label',name+'を試聴')
+ sampleButtons.push(b);row.append(b,document.createTextNode(name));col.append(row)
+ b.onclick=()=>{const same=b.textContent!=='▶';resetSamples();if(same)return;p.pause();stopQuick();sampler.src='samples/'+key+'.wav';b.textContent='Ⅱ';sampler.play().catch(resetSamples)}
+ }}
+sampler.onended=resetSamples;p.addEventListener('play',resetSamples);$('quick').addEventListener('click',resetSamples)
+
+preset(0);window.onresize=draw;draw()
+</script></html>
