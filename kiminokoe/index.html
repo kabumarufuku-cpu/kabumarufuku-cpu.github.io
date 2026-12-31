@@ -58,8 +58,8 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 <main><div class="creator-banner" aria-labelledby="creator-heading"><p class="creator-kicker">動画制作者・クリエイター向け AI音声</p><h2 id="creator-heading">商用利用無料<span>・登録不要</span></h2><p class="creator-lead">YouTube・SNS動画・解説・絵本のナレーションに。<br class="creator-break">収益化した動画にも使えるWAV音声を、無料で作成できます。</p><p class="creator-tags"><span>選べる16人の声＋標準音声</span><span>速さ・抑揚・間を調整</span><span>WAVで保存</span></p><p class="creator-note">※選択した音声モデルの利用条件に従う場合。なりすまし・虚偽広告・第三者への攻撃などは禁止です。<a href="#voice-terms" onclick="document.getElementById('voice-terms').open=true">詳しい利用条件</a></p></div>
 <div id="koe-bgm" role="region" aria-label="待ち時間のBGM">
 <div class="koe-bgm-label"><span aria-hidden="true">♫</span><div><b>音の森のBGM</b><small>待ち時間に、ほっとひと息。</small></div></div>
-<div class="koe-bgm-tracks"><button type="button" data-track="window" aria-pressed="false">▶ 静かな窓辺</button><button type="button" data-track="forest" aria-pressed="false">▶ 木漏れ日の小径</button><button type="button" id="koe-bgm-stop" disabled>■ 停止</button></div>
-<label class="koe-bgm-volume">音量 <input type="range" id="koe-bgm-level" min="0" max="100" value="45" aria-label="BGMの音量"></label><small id="koe-bgm-status" role="status">お好みで再生できます。読み上げと試聴時は停止します。</small></div>
+<div class="koe-bgm-tracks"><button type="button" data-track="window" aria-pressed="false">▶ やわらかな光の森</button><button type="button" data-track="forest" aria-pressed="false">▶ 星降る小径</button><button type="button" id="koe-bgm-stop" disabled>■ 停止</button></div>
+<label class="koe-bgm-volume">音量 <input type="range" id="koe-bgm-level" min="0" max="100" value="45" aria-label="BGMの音量"></label><small id="koe-bgm-status" role="status">お好みで再生できます。読み上げと試聴時は停止します。音源：VSCO 2 CE（CC0）</small></div>
 <div class="grid"><section class="paper"><div class="row"><h2>読む文章</h2><button class="textbtn" id="sample">絵本の例文</button></div>
 <textarea maxlength="600" id="script" placeholder="ここに読み上げたい文章を入力してください。&#10;改行すると、ひと呼吸おいて読みます。" aria-label="原稿"></textarea><div class="row"><small id="count"></small><button class="clear" id="clear">クリア</button></div>
 <label class="kanaOpt"><input id="autoKana" type="checkbox" checked>英語をカタカナで読む</label><div id="kanaPreview" hidden></div><details><summary>読み方の指定</summary><p class="small">固有名詞などを「表記=よみ」の形で、1行ずつ入力します。ここで指定した読み方が自動変換より優先されます。</p><textarea id="dict" rows="3" placeholder="例）上通=かみとおり" aria-label="読み方の指定"></textarea></details></section>
@@ -647,4 +647,4 @@ syncCast()
 }catch{}})()
 
 preset(0);window.onresize=draw;draw()
-</script><script src="panda-guide.js?v=3" defer></script><script src="studio-extras.js?v=1" defer></script></html>
+</script><script src="panda-guide.js?v=3" defer></script><script src="studio-extras.js?v=2" defer></script></html>

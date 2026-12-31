@@ -5,7 +5,7 @@ function titleIn(){if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matc
 document.addEventListener('koe-guide-arrived',titleIn);
 setTimeout(()=>{if(!titleRun&&!document.getElementById('panda-intro')?.matches(':not([hidden])'))titleIn()},2900);
 const box=document.getElementById('koe-bgm');if(!box)return;
-const tracks={window:{title:'静かな窓辺',src:'bgm/window.mp3'},forest:{title:'木漏れ日の小径',src:'bgm/forest.mp3'}};
+const tracks={window:{title:'やわらかな光の森',src:'bgm/soft-forest.mp3'},forest:{title:'星降る小径',src:'bgm/starlit-path.mp3'}};
 const audio=new Audio();audio.preload='none';audio.loop=true;
 const buttons=[...box.querySelectorAll('[data-track]')],stop=box.querySelector('#koe-bgm-stop'),vol=box.querySelector('#koe-bgm-level'),status=box.querySelector('#koe-bgm-status');
 let selected='',seq=0;
