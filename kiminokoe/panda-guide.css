@@ -1,0 +1,71 @@
+/* Isolated guide: no changes to the speech editor's own styling. */
+#panda-guide {
+  --pg-ink: #466251;
+  --pg-paper: #fffaf0;
+  --pg-border: #d5dfc4;
+  --pg-green: #355b4b;
+  --pg-shadow: 0 18px 48px #614b3128;
+  color: var(--pg-ink);
+  font: 14px/1.65 "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+}
+#panda-guide *,#panda-guide *::before,#panda-guide *::after{box-sizing:border-box}
+#panda-guide [hidden]{display:none!important}
+#panda-guide button{font:inherit;color:inherit;cursor:pointer;border:0}
+#panda-guide button:focus-visible,#panda-guide input:focus-visible{outline:3px solid #97a95d;outline-offset:3px}
+#panda-intro{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 20%,#fffdf1,#ede6cd 70%,#dfddba);overflow:hidden;
+  transition:opacity .55s ease}
+#panda-intro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+  background:radial-gradient(#a4a07b40 .8px,transparent 1px);background-size:7px 7px}
+#panda-intro.pg-fading{opacity:0;pointer-events:none}
+#panda-intro .pg-scene{position:relative;width:min(660px,92vw);height:min(550px,82dvh);text-align:center;
+  background:radial-gradient(ellipse at 50% 60%,#ffffff78,transparent 72%)}
+#panda-intro .pg-welcome{position:absolute;top:3%;left:0;right:0;letter-spacing:.16em;font-size:clamp(15px,2.7vw,21px);font-weight:700;margin:0;z-index:2}
+#panda-intro .pg-welcome small{display:block;font-size:11px;color:#897c5b;letter-spacing:.2em;font-weight:normal;margin-bottom:4px}
+#panda-intro .pg-floor{position:absolute;left:2%;right:2%;bottom:8%;height:26%;border-radius:50%;background:radial-gradient(ellipse,#bec8a95c,transparent 65%);transform:rotate(-3deg)}
+#panda-intro .pg-doorframe{position:absolute;top:19%;bottom:17%;left:50%;width:38%;min-width:130px;transform:translateX(-50%);border:11px solid #aa8961;border-bottom-width:8px;border-radius:49% 49% 6px 6px / 23% 23% 3px 3px;box-shadow:0 8px 15px #63584120,inset 0 0 0 3px #e6d2a4;overflow:hidden;perspective:600px;background:linear-gradient(#fef8b0,#fff0c2,#f1e6ad)}
+#panda-intro .pg-light{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,#fffce8,#ffe8ab 60%,#c1cfac);opacity:.85}
+#panda-intro .pg-leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#b59265 0 2px,#d2b483 2px 7%,#c6a777 7% 8%,#d5b98a 8% 15%);border:1px solid #9e7c55;box-shadow:inset 0 0 0 4px #d7b887;transition:transform .95s cubic-bezier(.23,.7,.22,1)}
+#panda-intro .pg-leaf:after{content:"";position:absolute;top:58%;width:9px;height:9px;border-radius:50%;background:linear-gradient(130deg,#fef0a8,#a28334);box-shadow:0 1px 2px #654b43}
+#panda-intro .pg-left{left:0;transform-origin:left}#panda-intro .pg-left:after{right:9%}
+#panda-intro .pg-right{right:0;transform-origin:right}#panda-intro .pg-right:after{left:9%}
+#panda-intro.pg-opening .pg-left{transform:rotateY(-104deg)}
+#panda-intro.pg-opening .pg-right{transform:rotateY(104deg)}
+#panda-intro .pg-leaves{position:absolute;bottom:17%;left:13%;height:20%;width:12%;border-radius:70% 28% 70% 28%;background:#aebe91;transform:rotate(-33deg);opacity:.55;box-shadow:20px -18px 0 -7px #8fa982}
+#panda-intro .pg-leaves.pg-other{left:auto;right:13%;transform:scaleX(-1) rotate(-33deg)}
+#panda-intro .pg-caption{position:absolute;bottom:1%;left:0;right:0;font-size:12px;letter-spacing:.11em;color:#776c50}
+#panda-guide .pg-skip{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));border-radius:100px;padding:8px 16px;background:#fffaf1c9;border:1px solid #d3c8a9;font-size:12px;z-index:126}
+#panda-actor{position:fixed;z-index:92;left:0;top:0;width:180px;height:180px;object-fit:contain;pointer-events:none;will-change:transform,width,height;transform-origin:0 0;filter:drop-shadow(0px 7px 8px #4c3d2540)}
+#panda-guide.pg-arriving #panda-actor{z-index:124}
+#panda-dock{position:fixed;z-index:93;right:max(14px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));width:122px;height:144px;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+#panda-guide .pg-launch{pointer-events:auto;width:100%;height:100%;border-radius:23px;background:transparent;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0}
+#panda-guide .pg-launch-label{background:#fdf8e9;border:1px solid #c2cfb3;border-radius:16px;box-shadow:0 4px 15px #6a5b2425;padding:5px 12px;position:relative;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.3}
+#panda-guide .pg-launch:hover .pg-launch-label{background:#e9f0ce}
+#panda-guide .pg-bubble{position:absolute;top:-48px;right:0;white-space:nowrap;box-shadow:0 3px 12px #4b3a2024;padding:6px 10px;background:#fffaf0;border:1px solid #d1ddbf;border-radius:12px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s}
+#panda-guide .pg-bubble.pg-show{opacity:1}
+#panda-guide .pg-bubble::after{content:"";position:absolute;right:31px;bottom:-5px;width:8px;height:8px;background:#fffaf0;border-bottom:1px solid #d1ddbf;border-right:1px solid #d1ddbf;transform:rotate(45deg)}
+#panda-chat{position:fixed;z-index:90;right:max(16px,env(safe-area-inset-right));bottom:158px;width:min(334px,calc(100vw - 28px));height:min(478px,calc(100dvh - 178px));border:1px solid var(--pg-border);border-radius:24px;background:var(--pg-paper);box-shadow:var(--pg-shadow);display:flex;flex-direction:column;overflow:hidden}
+#panda-chat .pg-header{background:linear-gradient(125deg,#e6edd4,#f9f4e2);padding:15px 14px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #dce3cd}
+#panda-chat h2{margin:0;font-size:16px;letter-spacing:.03em;line-height:1.35}
+#panda-chat .pg-sub{display:block;font-weight:normal;font-size:10px;color:#687760;margin-top:3px}
+#panda-chat .pg-close{margin-left:auto;border-radius:50%;width:32px;height:32px;background:#fff9e5;font-size:19px;line-height:1}
+#panda-chat .pg-log{flex:1;overflow:auto;overscroll-behavior:contain;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#panda-chat .pg-answer,#panda-chat .pg-question{max-width:94%;border-radius:13px;padding:9px 11px;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#panda-chat .pg-answer{align-self:flex-start;background:#eef1dd;border:1px solid #e1e7ce;color:#344f40}
+#panda-chat .pg-question{align-self:flex-end;background:#e5d4bb;color:#523b25}
+#panda-chat .pg-action{background:#426753;color:#fffaf0;border-radius:9px;padding:6px 10px;margin-top:7px;font-size:11px;display:block;text-align:center}
+#panda-chat .pg-quick{display:flex;gap:5px;flex-wrap:wrap;padding:8px 12px 0;border-top:1px solid #e8e4d0}
+#panda-chat .pg-chip{border:1px solid #cdd7b5;padding:4px 7px;border-radius:100px;background:#f4f5e4;font-size:10px;color:#405c47}
+#panda-chat .pg-form{display:flex;gap:6px;padding:9px 12px 10px;align-items:center}
+#panda-chat input{min-width:0;flex:1;width:auto;padding:8px;border:1px solid #d7dcca;border-radius:9px;background:#fffdf6;color:#38523e;font:inherit;font-size:12px}
+#panda-chat .pg-send{padding:8px 10px;background:#41624c;color:#fffaf0;border-radius:9px;white-space:nowrap;font-size:12px}
+#panda-chat .pg-footer{display:flex;justify-content:space-between;align-items:center;padding:0 12px 9px;gap:6px;font-size:9px;color:#7c775d}
+#panda-chat .pg-footer button{padding:2px 4px;font-size:10px;background:transparent;text-decoration:underline;color:#59744e}
+@media(min-width:1230px){#panda-dock{right:clamp(22px,3vw,70px);bottom:24px;width:150px;height:174px}#panda-chat{right:clamp(18px,2vw,44px);bottom:205px}}
+@media(max-width:615px){#panda-dock{width:82px;height:100px;bottom:max(9px,env(safe-area-inset-bottom))}#panda-guide .pg-launch-label{padding:4px 7px;font-size:10px}#panda-chat{bottom:114px;height:min(440px,calc(100dvh - 128px))}#panda-intro .pg-scene{height:min(440px,76dvh)}}
+@media(prefers-reduced-motion:reduce){#panda-guide *,#panda-guide *::before,#panda-guide *::after{animation:none!important;transition:none!important}#panda-actor{will-change:auto}}
+
+#panda-guide.pg-no-art #panda-dock{height:36px;width:125px}
+#panda-guide.pg-no-art .pg-launch-label{background:#f8f2df;border:1px solid #c8d1b5;padding:8px 12px}
+#panda-intro .pg-doorframe::after{content:"";position:absolute;inset:1px;border-radius:inherit;border:2px solid #efdda78c;pointer-events:none}
+#panda-intro .pg-scene::before{content:"";position:absolute;left:29%;width:42%;top:16%;bottom:15%;border:1px solid #b4a27a44;border-radius:45% 45% 8px 8px / 23% 23% 8px 8px;box-shadow:0 0 22px #b4a27a18;pointer-events:none}
