@@ -23,7 +23,7 @@
   "imports": {
     "piper-plus": "https://unpkg.com/piper-plus@0.9.1/src/index.js",
     "@piper-plus/g2p": "https://cdn.jsdelivr.net/npm/@piper-plus/g2p@0.5.0/src/index.js",
-    "onnxruntime-web": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.mjs"
+    "onnxruntime-web": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs"
   }
 }
 </script>
@@ -61,19 +61,19 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 <button id="listen16" aria-haspopup="dialog"><span id="who"></span><span>試聴・変更 ▾</span></button>
 <dialog id="bank" aria-labelledby="chooseTitle"><div class="row"><h2 id="chooseTitle">声を選ぶ</h2><button id="finish" aria-label="閉じる">×</button></div>
 <p class="small">▶ で試聴、名前を押して選択。緑の丸は保存済みです。</p>
-<p class="small">声を選ぶと先読みを始めます。初回は共通約280MBと声ごとに約250MB。試聴だけなら先読みは始まりません。</p><button class="textbtn" id="light">日本語ナレーションに戻す</button>
+<p class="small">声を選ぶと先読みを始めます。初回は共通約280MBと声ごとに約250MB。試聴だけなら先読みは始まりません。</p><button class="textbtn" id="light">高速・日本語ナレーションを選ぶ</button>
 <div class="cols" id="voices"></div></dialog>
 <div id="help" hidden><div class="row"><strong id="fileHint"></strong><button class="clear" id="stopWarm" hidden>先読みを停止</button><button class="clear" id="forget">削除</button></div>
 <progress hidden id="meter" aria-label="声の準備" max="100"></progress><p role="status" id="notice"></p>
-<p>入力が落ち着くと、冒頭の短い文を最大3文まで端末内で先に合成します。</p>
+<p>冒頭の短い文を最大3文まで端末内で先に合成します。速さを優先する場合は「試聴・変更」から「高速・日本語ナレーション」を選べます。</p>
 <p>なりすまし・虚偽広告などの禁止事項をご確認ください。<a id="hub" target="_blank" rel="noopener">配布元</a>・<a href="credits.txt" target="_blank" rel="noopener">利用条件</a></p></div>
 <div class="modes"><button>自然</button><button>ゆったり</button><button>ショート</button></div>
 <div id="sliders"></div>
-<button class="primary" id="make"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4"/></svg><span id="label">AIで読み上げる</span></button><p class="small" id="defaultHelp" style="margin:13px 0 0">「試聴・変更」から女性8人・男性8人を無料で選べます。標準の音声と辞書の準備には約120MBの通信が必要です。Wi-Fi環境がおすすめです。</p><button id="cancelCast" hidden class="textbtn">読み上げを中止</button><p id="error" role="alert"></p></section></div>
+<button class="primary" id="make"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4"/></svg><span id="label">AIで読み上げる</span></button><p class="small" id="defaultHelp" style="margin:13px 0 0">速さ優先の標準音声です。初回の準備は約120MB。音声データはブラウザに保存して再利用します。女性8人・男性8人は「試聴・変更」から選べます。</p><button id="cancelCast" hidden class="textbtn">読み上げを中止</button><p id="error" role="alert"></p></section></div>
 <section class="player"><div class="row"><h2>AI音声</h2><small id="state" aria-live="polite">音声はまだありません</small></div><div class="row">
 <button class="play" id="play" disabled aria-label="再生または一時停止">▶</button><div class="wave"><canvas id="wave" aria-label="再生位置"></canvas></div><span class="clock" id="clock">0:00 / 0:00</span><a class="save" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>WAVを保存</a></div></section>
 <div class="booknote">
-<details><summary>使い方とプライバシー</summary><p>日本語の文章を入力し、声の速さや間を調整して「AIで読み上げる」を押します。AI音声はブラウザ上で作成し、WAV形式で保存できます。初回の準備には数分かかることがあります。最新版のChromeを推奨します。</p><p>AI版では、外部の配信元から音声モデルと辞書を取得します。原稿を当社のサーバーに送信しません。英語は端末内の辞書でカタカナに変換します。固有名詞や略語は読み方を確認してください。<a href="cmu-license.txt" target="_blank" rel="noopener">発音辞書の出典</a>。「端末の声で試す」はブラウザやOSの読み上げ機能を使うため、設定によっては音声サービスに文章が送られます。端末の声は保存できません。個人情報や機密情報は入力しないでください。</p></details>
+<details><summary>使い方とプライバシー</summary><p>日本語の文章を入力し、声の速さや間を調整して「AIで読み上げる」を押します。AI音声はブラウザ上で作成し、WAV形式で保存できます。初回の準備には数分かかることがあります。最新版のChromeを推奨します。</p><p>AI版では、外部の配信元から音声モデルと辞書を取得します。原稿を当社のサーバーに送信しません。英語は端末内の辞書でカタカナに変換します。固有名詞や略語は読み方を確認してください。<a href="cmu-license.txt" target="_blank" rel="noopener">発音辞書の出典</a>。「端末の声で試す」はブラウザが端末内の音声として提供する日本語音声のみを使います。端末の声は保存できません。個人情報や機密情報は入力しないでください。</p></details>
 <details><summary>音声を使うときのお願い</summary><p>使用する文章の権利を確認してください。なりすましや誹謗中傷、虚偽広告など、第三者に害を与える使い方はお断りします。読み違いがないか、公開前に聞いてご確認ください。</p><p>標準の日本語ナレーションは <a href="https://github.com/ayutaz/piper-plus" target="_blank" rel="noopener">piper-plus</a> と <a href="https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang" target="_blank" rel="noopener">CSS10 Japanese</a> を使用しています。16人の声は <a href="credits.txt">ACML 1.0・ライセンス一覧</a> をご確認ください。声の主が実際に発言したと誤認させる利用は禁止です。</p></details>
 <details id="castPanel"><summary>16人の声の使い方・Mac版のご案内</summary><p>「試聴・変更」で声を選ぶとデータを先読みします。原稿を入力して「AIで読み上げる」を押します。初回は準備に数分かかる場合があります。合成は端末内で行うため、メモリの少ない端末では動作しない場合があります。</p><p>同じ声と設定なら、直近24文をメモリ内で再利用します。原稿をクリアするか別の声を選ぶと破棄します。声は可能な場合にこのブラウザに保存します。選択中の声の「削除」で保存データを消せます。プライベートブラウズや空き容量の不足により、次回もう一度データを取得することがあります。</p><p><a download href="kiminokoe-mac.zip">無料のMac版キットを保存</a>（Python 3.11以降・AivisSpeechが必要）</p><p>各モデルは <a href="https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md">ACML 1.0</a> の条件に従ってください。</p></details>
 </div><footer class="row"><a href="/">アップメンテナンス公式HP</a><span>きみの声　・　ブラウザ版</span></footer></main>
@@ -160,8 +160,9 @@ $('quick').onclick=()=>{
  if(!window.speechSynthesis){$('error').textContent='この端末では簡易再生を利用できません。';return}
  p.pause();$('error').textContent=''
  utter=new SpeechSynthesisUtterance(t);utter.lang='ja-JP'
- const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ja'))
- if(voices.length)utter.voice=voices.find(v=>v.localService)||voices[0]
+ const local=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('ja'))
+ if(!local){utter=null;$('error').textContent='端末内の日本語音声が見つかりません。AI読み上げをお試しください。';return}
+ utter.voice=local
  utter.rate=+$('speed').value
  utter.onend=stopQuick;utter.onerror=()=>{stopQuick();$('error').textContent='日本語の音声を再生できません。AI読み上げをお試しください。'}
  $('quick').textContent='■ 停止';speechSynthesis.speak(utter)
@@ -181,6 +182,52 @@ function splitText(t){
  }
  return pieces
 }
+let startup
+$('listen16').addEventListener('click',()=>{
+ if(navigator.connection?.saveData||document.querySelector('#cast-connect'))return
+ const link=document.createElement('link')
+ link.id='cast-connect';link.rel='preconnect';link.href=new URL(fileOrigin).origin;link.crossOrigin='anonymous';document.head.append(link)
+})
+
+async function modelBytes(url){
+ let cache
+ try{cache=await caches.open('koe-light-1')}catch{}
+ const valid=async r=>{
+  if(!r?.ok)throw Error('model')
+  const b=new Uint8Array(await r.arrayBuffer())
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('')
+  if(hash!=='5ebc51dbf897238523f3df0d6e0f6c93033bc5cda3f8602a8379ebe2a4738c42')throw Error('model')
+  return b
+ }
+ try{if(cache)return await valid(await cache.match(url))}catch{}
+ const bytes=await valid(await fetch(url,{credentials:'omit'}))
+ if(cache)cache.put(url,new Response(bytes)).catch(()=>{})
+ return bytes
+}
+async function startLight(){
+ const root='https://unpkg.com/piper-plus@0.9.1/'
+ const lexicon=import(root+'dist/rust-wasm/piper_plus_wasm.js').then(async m=>{await m.default();return m})
+ lexicon.catch(()=>{})
+ const url='https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang/resolve/bd0d812d4db9182ecdb907ef074becf9e230c17f/css10-ja-6lang-fp16.onnx'
+ let bin=fetch('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm').then(async r=>r.ok?new Uint8Array(await r.arrayBuffer()):undefined).catch(()=>undefined)
+ let bytes=modelBytes(url).catch(()=>null)
+ const [{PiperPlus},runtime]=await Promise.all([import('piper-plus'),import('onnxruntime-web')])
+ runtime.env.wasm.numThreads=1
+ const ort={...runtime,InferenceSession:{async create(path,opts){
+  const data=bytes&&path.endsWith('/css10-ja-6lang-fp16.onnx')?await bytes:null
+  bytes=null
+  runtime.env.wasm.wasmBinary=await bin;bin=null
+  try{return await runtime.InferenceSession.create(data||path,{...opts,graphOptimizationLevel:'disabled'})}
+  finally{runtime.env.wasm.wasmBinary=undefined}
+ }}}
+ return PiperPlus.initialize({ort,model:'ayousanz/piper-plus-css10-ja-6lang',wasmLoader:()=>lexicon,onProgress:e=>{
+  if(busy&&$('voice').value==='ja')say(({model:'声を準備中…',phonemizer:'辞書を準備中…',session:'AIを起動中…'})[e.stage]||'AIを準備中…')
+ }})
+}
+function lightEngine(){
+ if(!startup)startup=startLight().then(x=>engine=x).catch(e=>{startup=null;throw e})
+ return startup
+}
 async function makeFile(){
  if(extended&&!lex.size&&/[a-zＡ-Ｚａ-ｚ]/i.test(reading())){const before=payload();await Promise.race([extended,new Promise(r=>setTimeout(r,400))]);if(before!==payload())throw Error('cancel')}
  resetSamples();const t=reading(),speed=+$('speed').value,tone=+$('tone').value,gap=+$('pause').value
@@ -190,11 +237,7 @@ async function makeFile(){
  const id=$('voice').value
  if(id==='ja'&&!engine){
   say('AIを準備中…')
-  const [{PiperPlus},ort]=await Promise.all([import('piper-plus'),import('onnxruntime-web')])
-  ort.env.wasm.numThreads=1
-  engine=await PiperPlus.initialize({ort,model:'ayousanz/piper-plus-css10-ja-6lang',onProgress:e=>{
-    say(({model:'声を準備中…',phonemizer:'辞書を準備中…',session:'AIを起動中…'})[e.stage]||'AIを準備中…')
-  }})
+  await lightEngine()
  }
  say('声を作成中…')
  const pieces=splitText(t)
@@ -203,6 +246,17 @@ async function makeFile(){
  for(let i=0;i<pieces.length;i++){
   if(!/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(pieces[i]))continue
   say('読み上げ中 '+(i+1)+' / '+pieces.length)
+  if(!engine.padded){
+    const encode=engine._textToPhonemeIds.bind(engine)
+    engine._textToPhonemeIds=async(...args)=>{
+     const r=await encode(...args)
+     // Leave four blank tokens before the first consonant on CSS10 Japanese.
+     r.phonemeIds.splice(1,0,0,0,0,0)
+     r.prosodyFeatures?.splice(1,0,...Array(4).fill([0,0,0]))
+     return r
+    }
+    engine.padded=true
+  }
   const clip=await engine.synthesize(pieces[i],{language:'ja',lengthScale:1.19/speed,noiseScale:.52*tone,noiseW:.48*tone,sentenceSilence:0})
   hz=clip.sampleRate
   if(audios.length)audios.push(new Uint8Array(44+2*Math.round(hz*gap*(/[。！？!?]$/.test(pieces[i-1])?.26:.085))))
@@ -238,7 +292,7 @@ const key=k=>new URL('./models/'+catalog[k][3],location.href).href
 let readingFile=false
 function syncCast(){
  const k=$('voice').value,normal=k==='ja',ready=files.has(k)||cached.has(k)
- $('who').textContent=normal?'日本語ナレーション':people[k]
+ $('who').textContent=normal?'高速・日本語ナレーション':people[k]
  $('help').hidden=normal
  $('defaultHelp').hidden=!normal
  $('forget').hidden=!ready
@@ -391,8 +445,8 @@ function begin(id){
   if(data.failed)return fail('voice')
   if(data.pct!==undefined)j.common=data.pct
   if(data.common){j.commonReady=true;j.common=100}
-  if(data.loaded){j.loading=false;j.loaded=true;schedulePrime()}
-  if('primed' in data){j.priming=false;schedulePrime()}
+  if(data.loaded){j.loading=false;j.loaded=true;schedulePrime(true)}
+  if('primed' in data){j.priming=false;schedulePrime(true)}
   if(data.message){say(data.message);return}
   if(data.wav){
    j.resolve(new Blob([data.wav],{type:'audio/wav'}))
@@ -409,7 +463,7 @@ function begin(id){
  describe()
  return j
 }
-function schedulePrime(){
+function schedulePrime(next=false){
  clearTimeout(primeTimer)
  const j=active
  if(busy||!j?.loaded||j.priming||document.hidden)return
@@ -423,7 +477,7 @@ function schedulePrime(){
   const sig=JSON.stringify(req)
   if(j.last===sig)return
   j.last=sig;j.priming=true; j.primed??=new Set();if(j.primed.size>=24)j.primed.delete(j.primed.values().next().value);j.primed.add(JSON.stringify([first,req.speed,req.tone,req.gap]));describe();j.worker.postMessage(req)
- },650)
+ },next?0:/[。！？!?]\s*$/.test(txt.value)?90:600)
 }
 $('stopWarm').onclick=()=>{stopJob();syncCast();$('notice').textContent='先読みを停止しました。読み上げ時に再開します。'}
 async function renderCast(id,pieces,speed,tone,gap){
