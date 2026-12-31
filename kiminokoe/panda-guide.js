@@ -54,7 +54,7 @@
  function hideChat(){chat.hidden=true;launch.setAttribute('aria-expanded','false')}
  function showDock(){dock.hidden=false;host.classList.toggle('pg-no-art',!available);host.classList.remove('pg-arriving');actor.hidden=!available;if(available){put(dockTarget());setPose(idleImage)}}
  function finishIntro({restoreFocus=false}={}){
-   dock.style.visibility='visible';serial++;anim?.cancel();anim=null;stopFrames();hideIntro();state='dock';markSeen();showDock();
+   dock.style.visibility='visible';serial++;anim?.cancel();anim=null;stopFrames();hideIntro();state='dock';markSeen();showDock();document.dispatchEvent(new Event('koe-guide-arrived'));
    if(restoreFocus){const f=lastFocus;if(f&&f!==document.body&&f.isConnected)f.focus({preventScroll:true});else launch.focus({preventScroll:true})}
  }
  async function enter(replay=false){
