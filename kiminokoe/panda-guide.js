@@ -22,7 +22,7 @@
  </aside>`;
  document.body.append(host);
  const find=s=>host.querySelector(s),intro=find('#panda-intro'),actor=find('#panda-actor'),dock=find('#panda-dock'),chat=find('#panda-chat'),launch=find('.pg-launch'),skip=find('.pg-skip'),bubble=find('.pg-bubble'),log=find('.pg-log'),input=find('.pg-form input');
- const motion=matchMedia('(prefers-reduced-motion: reduce)');let state='idle',serial=0,anim=null,frameTimer=null,bubbleTimer=null,lastFocus=null,lastNudge=0,available=false;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');let state='idle',serial=0,anim=null,frameTimer=null,bubbleTimer=null,lastFocus=null,lastNudge=0,available=false,sceneReady=false;
  const assets=new URL('panda-guide-assets/',document.baseURI);
  const file=(key,i)=>new URL(i?key+String(i).padStart(2,'0')+'.webp':key+'.webp',assets).href;
  const groups={walk:[],turn:[],threat:[]};let idleImage='';
@@ -58,7 +58,7 @@
    if(restoreFocus){const f=lastFocus;if(f&&f!==document.body&&f.isConnected)f.focus({preventScroll:true});else launch.focus({preventScroll:true})}
  }
  async function enter(replay=false){
-   if(!available||groups.walk.length!==8||motion.matches||document.hidden||(!replay&&(previouslySeen()||location.hash))){finishIntro();return}
+   if(!available||!sceneReady||groups.walk.length!==8||motion.matches||document.hidden||(!replay&&(previouslySeen()||location.hash))){finishIntro();return}
    const id=++serial;lastFocus=document.activeElement;hideChat();host.classList.add('pg-arriving');state='intro';markSeen();dock.hidden=false;dock.style.visibility='hidden';intro.hidden=false;actor.hidden=false;intro.classList.remove('pg-opening','pg-fading');skip.focus({preventScroll:true});
    const r=intro.querySelector('.pg-doorframe').getBoundingClientRect(),size=Math.min(176,Math.max(100,r.height*.46));
    const from={x:Math.max(4,r.left-size*.85),y:r.bottom-size*.86,w:size,h:size};
@@ -112,7 +112,7 @@
  find('.pg-form').addEventListener('submit',e=>{e.preventDefault();respond(input.value);input.value='';input.focus()});
  launch.onclick=()=>{if(!chat.hidden){hideChat();launch.focus();return}chat.hidden=false;launch.setAttribute('aria-expanded','true');greetPose();(matchMedia('(pointer: coarse)').matches?find('.pg-close'):input).focus({preventScroll:true});log.scrollTop=log.scrollHeight};
  find('.pg-close').onclick=()=>{hideChat();launch.focus({preventScroll:true})};
- find('.pg-replay').onclick=()=>{if(motion.matches){add('動きを減らす設定のため、扉の演出を省略しています。');return}if(!available||groups.walk.length!==8){add('扉の演出用の画像を読み込めませんでした。音声づくりはそのまま使えるよ。');return}enter(true)};
+ find('.pg-replay').onclick=()=>{if(motion.matches){add('動きを減らす設定のため、扉の演出を省略しています。');return}if(!available||!sceneReady||groups.walk.length!==8){add('扉の演出用の画像を読み込めませんでした。音声づくりはそのまま使えるよ。');return}enter(true)};
  skip.onclick=()=>{dock.style.visibility='visible';finishIntro({restoreFocus:true})};
  intro.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();skip.click()}else if(e.key==='Tab'){e.preventDefault();skip.focus()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden){hideChat();launch.focus({preventScroll:true})}});
@@ -122,6 +122,7 @@
  let touched=false;const noteTouch=()=>touched=true;
  for(const type of ['pointerdown','keydown','input','touchstart'])document.addEventListener(type,noteTouch,{once:true,capture:true,passive:true});
  const initial=performance.now();
+ const sceneLoad=Promise.all(['entrance-forest.webp','entrance-door-left.webp','entrance-door-right.webp'].map(name=>preload(new URL(name,assets).href))).then(urls=>{sceneReady=urls.every(Boolean)});
  preload(file('idle')).then(url=>{
    if(!url){available=false;finishIntro();return}
    idleImage=url;available=true;
@@ -130,8 +131,8 @@
    // Opening requires the idle and walk art; don't delay the speech editor waiting for assets.
    const loadGroup=(key,count)=>Promise.all(Array.from({length:count},(_,i)=>preload(file(key,i+1)))).then(urls=>{groups[key]=urls.filter(Boolean)});
    loadGroup('turn',4);loadGroup('threat',8);
-   loadGroup('walk',8).then(()=>{
-     if(!touched&&performance.now()-initial<2200&&groups.walk.length===8&&!previouslySeen()&&!document.hidden&&!location.hash&&!motion.matches)enter();
+   Promise.all([loadGroup('walk',8),sceneLoad]).then(()=>{
+     if(!touched&&performance.now()-initial<2200&&sceneReady&&groups.walk.length===8&&!previouslySeen()&&!document.hidden&&!location.hash&&!motion.matches)enter();
      else{markSeen();finishIntro()}
    });
  });
