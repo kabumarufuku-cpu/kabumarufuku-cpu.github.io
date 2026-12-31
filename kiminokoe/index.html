@@ -40,27 +40,22 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 <input type="hidden" id="voice" value="ja">
 <button id="listen16" aria-haspopup="dialog"><span id="who"></span><span>試聴・変更 ▾</span></button>
 <dialog id="bank" aria-labelledby="chooseTitle"><div class="row"><h2 id="chooseTitle">声を選ぶ</h2><button id="finish" aria-label="閉じる">×</button></div>
-<p class="small">▶ で試聴、名前を押して選択。緑の丸は追加済みです。</p>
+<p class="small">▶ で試聴、名前を押して選択。緑の丸は準備済みです。</p>
 <button class="textbtn" id="light">日本語ナレーションに戻す</button>
 <div class="cols" id="voices"></div></dialog>
 <div id="help" hidden><div class="row"><strong id="fileHint"></strong><button class="clear" id="forget">削除</button></div>
-<div id="newFile">
-<a id="fetchVoice" target="_blank" rel="noopener noreferrer"></a>
-<button id="add" class="textbtn">② 保存した .aivmx を選ぶ</button>
-<input id="pick" type="file" accept=".aivmx" multiple hidden>
-<p>声は1人約250MB。複数選択もできます。このブラウザに保存し、空き容量が足りないときは今回のみ使用します。</p>
-</div>
 <p role="status" id="notice"></p>
-<p>初回は共通データ約280MBを取得します。パソコンのChromeとWi-Fiを推奨。なりすまし・虚偽広告などの禁止事項をご確認ください。<a id="hub" target="_blank" rel="noopener">配布元</a>・<a href="credits.txt" target="_blank" rel="noopener">利用条件</a></p></div>
+<p>選んだ声だけ自動で準備します。初回は声ごとに約250MB、共通データ約280MBの通信が発生します。パソコンのChromeとWi-Fiを推奨します。</p>
+<p>なりすまし・虚偽広告などの禁止事項をご確認ください。<a id="hub" target="_blank" rel="noopener">配布元</a>・<a href="credits.txt" target="_blank" rel="noopener">利用条件</a></p></div>
 <div class="modes"><button>自然</button><button>ゆったり</button><button>ショート</button></div>
 <div id="sliders"></div>
-<button class="primary" id="make"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4"/></svg><span id="label">AIで読み上げる</span></button><p class="small" id="defaultHelp" style="margin:13px 0 0">「試聴・変更」から女性8人・男性8人を無料で追加できます。標準の音声と辞書の準備には約120MBの通信が必要です。Wi-Fi環境がおすすめです。</p><button id="cancelCast" hidden class="textbtn">読み上げを中止</button><p id="error" role="alert"></p></section></div>
+<button class="primary" id="make"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4"/></svg><span id="label">AIで読み上げる</span></button><p class="small" id="defaultHelp" style="margin:13px 0 0">「試聴・変更」から女性8人・男性8人を無料で選べます。標準の音声と辞書の準備には約120MBの通信が必要です。Wi-Fi環境がおすすめです。</p><button id="cancelCast" hidden class="textbtn">読み上げを中止</button><p id="error" role="alert"></p></section></div>
 <section class="player"><div class="row"><h2>AI音声</h2><small id="state" aria-live="polite">音声はまだありません</small></div><div class="row">
 <button class="play" id="play" disabled aria-label="再生または一時停止">▶</button><div class="wave"><canvas id="wave" aria-label="再生位置"></canvas></div><span class="clock" id="clock">0:00 / 0:00</span><a class="save" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>WAVを保存</a></div></section>
 <div class="booknote">
 <details><summary>使い方とプライバシー</summary><p>日本語の文章を入力し、声の速さや間を調整して「AIで読み上げる」を押します。AI音声はブラウザ上で作成し、WAV形式で保存できます。初回の準備には数分かかることがあります。最新版のChromeを推奨します。</p><p>AI版では、外部の配信元から音声モデルと辞書を取得します。原稿を当社のサーバーに送信しません。「端末の声で試す」はブラウザやOSの読み上げ機能を使うため、設定によっては音声サービスに文章が送られます。端末の声は保存できません。個人情報や機密情報は入力しないでください。</p></details>
-<details><summary>音声を使うときのお願い</summary><p>使用する文章の権利を確認してください。なりすましや誹謗中傷、虚偽広告など、第三者に害を与える使い方はお断りします。読み違いがないか、公開前に聞いてご確認ください。</p><p>標準の日本語ナレーションは <a href="https://github.com/ayutaz/piper-plus" target="_blank" rel="noopener">piper-plus</a> と <a href="https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang" target="_blank" rel="noopener">CSS10 Japanese</a> を使用しています。追加の16人は <a href="credits.txt">ACML 1.0・ライセンス一覧</a> をご確認ください。声の主が実際に発言したと誤認させる利用は禁止です。</p></details>
-<details id="castPanel"><summary>16人の声の使い方・Mac版のご案内</summary><p>「試聴・変更」で名前を選び、声をダウンロードしたら、保存したファイルをこの画面で選びます。アプリのインストールは不要です。原稿を入力して「AIで読み上げる」を押してください。端末によってはメモリ不足で作成できないことがあります。</p><p>声のファイルは外部に送信しません。選択中の声の「削除」でブラウザから消せます。保存した元ファイルは端末のダウンロードフォルダで管理してください。</p><p><a download href="kiminokoe-mac.zip">無料のMac版キットを保存</a>（Python 3.11以降・AivisSpeechが必要）</p><p>各モデルは <a href="https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md">ACML 1.0</a> の条件に従ってください。</p></details>
+<details><summary>音声を使うときのお願い</summary><p>使用する文章の権利を確認してください。なりすましや誹謗中傷、虚偽広告など、第三者に害を与える使い方はお断りします。読み違いがないか、公開前に聞いてご確認ください。</p><p>標準の日本語ナレーションは <a href="https://github.com/ayutaz/piper-plus" target="_blank" rel="noopener">piper-plus</a> と <a href="https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang" target="_blank" rel="noopener">CSS10 Japanese</a> を使用しています。16人の声は <a href="credits.txt">ACML 1.0・ライセンス一覧</a> をご確認ください。声の主が実際に発言したと誤認させる利用は禁止です。</p></details>
+<details id="castPanel"><summary>16人の声の使い方・Mac版のご案内</summary><p>「試聴・変更」で声を選び、原稿を入力して「AIで読み上げる」を押します。初回は準備に数分かかる場合があります。合成は端末内で行うため、メモリの少ない端末では動作しない場合があります。</p><p>声は可能な場合にこのブラウザに保存します。選択中の声の「削除」で保存データを消せます。プライベートブラウズや空き容量の不足により、次回もう一度データを取得することがあります。</p><p><a download href="kiminokoe-mac.zip">無料のMac版キットを保存</a>（Python 3.11以降・AivisSpeechが必要）</p><p>各モデルは <a href="https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md">ACML 1.0</a> の条件に従ってください。</p></details>
 </div><footer class="row"><a href="/">アップメンテナンス公式HP</a><span>きみの声　・　ブラウザ版</span></footer></main>
 <script>
 const $=id=>document.getElementById(id),txt=$('script'),p=new Audio(),c=$('wave'),ctx=c.getContext('2d'),buttons=[...document.querySelectorAll('.modes button')],ids=['speed','tone','pause']
@@ -82,7 +77,7 @@ $('make').onclick=async()=>{if(!txt.value.trim()){txt.focus();$('error').textCon
 let data=payload(),name=$('who').textContent;p.pause();busy=$('make').disabled=true;syncCast();$('label').textContent='音声を作成中…';$('state').textContent='初回は起動に時間がかかります';$('error').textContent=''
 try{const file=await makeFile(),a=new Int16Array(await file.arrayBuffer(),44);bars=[];let step=Math.max(1,Math.floor(a.length/720));for(let i=0;i<a.length;i+=step){let m=0;for(let j=i;j<Math.min(i+step,a.length);j++)m=Math.max(m,Math.abs(a[j]));bars.push(Math.sqrt(m/32768))}
 if(p.src)URL.revokeObjectURL(p.src);p.src=$('save').href=URL.createObjectURL(file);$('save').download='きみの声-'+name+'-'+Date.now()+'.wav';$('play').disabled=false;previous=data;current=name+' ・ 作成済み';draw();if(previous===payload()&&!utter&&sampler.paused)p.play().catch(()=>{})}
-catch(e){if(e.message==='cancel'){$('state').textContent='中止しました';return}console.warn(e.name);$('error').textContent='AI音声を作れませんでした。日本語の短い文章で再度お試しください。通信環境や端末によっては「端末の声で試す」も使えます。';$('state').textContent='作成できませんでした'}
+catch(e){if(e.message==='cancel'){$('state').textContent='中止しました';return}if(e.message==='transfer'){$('state').textContent='通信を確認してください';$('error').textContent='声を準備できませんでした。通信環境を確認して、もう一度「AIで読み上げる」を押してください。';return}console.warn(e.name);$('error').textContent='AI音声を作れませんでした。日本語の短い文章で再度お試しください。通信環境や端末によっては「端末の声で試す」も使えます。';$('state').textContent='作成できませんでした'}
 finally{$('cancelCast').hidden=true;busy=$('make').disabled=false;$('label').textContent='AIで読み上げる';syncCast()}}
 let engine,utter
 function reading(){
@@ -182,24 +177,20 @@ function syncCast(){
  $('who').textContent=normal?'日本語ナレーション':people[k]
  $('help').hidden=normal
  $('defaultHelp').hidden=!normal
- $('newFile').hidden=ready
  $('forget').hidden=!ready
- $('fileHint').textContent=ready?(cached.has(k)?'このブラウザに保存済み':'このページで使用中'):'初回だけ、声を追加します'
+ $('fileHint').textContent=ready?(cached.has(k)?'このブラウザに保存済み':'このページで準備済み'):'読み上げ時に自動で準備'
  if(!normal){
-  $('fetchVoice').href='https://api.aivis-project.com/v1/aivm-models/'+catalog[k][1]+'/download?model_type=AIVMX'
   $('hub').href='https://hub.aivis-project.com/aivm-models/'+catalog[k][1]
-  $('fetchVoice').textContent='① '+people[k]+' をダウンロード'
  }
  for(const b of document.querySelectorAll('.person')){
   b.setAttribute('aria-pressed',b.dataset.id===k)
   b.classList.toggle('loaded',cached.has(b.dataset.id)||files.has(b.dataset.id))
  }
- $('make').disabled=busy||readingFile||(!normal&&!ready)
+ $('make').disabled=busy||readingFile
  $('listen16').disabled=busy||readingFile
  $('reset').disabled=busy||readingFile
  $('forget').disabled=busy||readingFile
- $('add').disabled=busy||readingFile
- if(!busy)$('label').textContent=!normal&&!ready?'声を追加してから読み上げ':'AIで読み上げる'
+ if(!busy)$('label').textContent='AIで読み上げる'
  update()
 }
 function selectCast(k){
@@ -223,50 +214,88 @@ $('forget').onclick=async()=>{
  catch{$('error').textContent='ブラウザのサイトデータから削除してください。';return}
  files.delete(k);cached.delete(k);$('notice').textContent='';syncCast()
 }
-$('add').onclick=()=>$('pick').click()
-$('pick').onchange=async e=>{
- const selected=[...e.target.files];e.target.value=''
- if(!selected.length||busy||readingFile)return
- const k=$('voice').value
- readingFile=true;syncCast();$('error').textContent=''
+const sizes={"F": 251126564, "K": 255326987, "A": 258037076, "F4": 250837473, "F5": 252672654, "F6": 252769346, "F7": 256760730, "F8": 254667291, "M": 270174574, "M2": 251137086, "M3": 250240153, "M4": 252925401, "M5": 257451317, "M6": 260740301, "M7": 250712332, "M8": 250590310}
+const fileOrigin='https://kiminokoe-voices.glowingdance1.chatgpt.site/v1/'
+async function getVoice(id,signal,progress){
+ if(files.has(id))return files.get(id)
+ let cache
  try{
- for(const [i,file] of selected.entries()){
- $('notice').textContent='声を確認中… '+(i+1)+' / '+selected.length
- if(file.size>310000000||file.size<150000000)throw Error('invalid')
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
- const id=Object.keys(catalog).find(j=>catalog[j][3]===hash)
- if(!id)throw Error('invalid')
- files.set(id,file)
- try{
- const cache=await caches.open(cacheName)
- await cache.put(key(id),new Response(file))
- cached.add(id);files.delete(id)
+ cache=await caches.open(cacheName)
+ const hit=await cache.match(key(id))
+ if(hit){cached.add(id);return await hit.blob()}
  }catch{}
+ cached.delete(id)
+ const count=Math.ceil(sizes[id]/8000000),parts=Array(count)
+ let next=0,done=0
+ progress(0)
+ async function get(){
+ while(next<count){
+ const n=next++,expected=Math.min(8000000,sizes[id]-n*8000000)
+ for(let attempt=0;attempt<4;attempt++){
+ signal.throwIfAborted()
+ const ctl=new AbortController(),stop=()=>ctl.abort()
+ signal.addEventListener('abort',stop,{once:true})
+ const tm=setTimeout(stop,95000)
+ try{
+ const r=await fetch(fileOrigin+id+'/'+n,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'default'})
+ if(!r.ok)throw Error('transfer')
+ const bytes=await r.blob()
+ if(bytes.size!==expected+(n===0?10025:0))throw Error('transfer')
+ parts[n]=bytes.slice(bytes.size-expected)
+ done+=expected;progress(Math.floor(100*done/sizes[id]))
+ break
+ }catch{
+ signal.throwIfAborted()
+ if(attempt===3)throw Error('transfer')
+ await new Promise(r=>setTimeout(r,900*(attempt+1)))
+ }finally{clearTimeout(tm);signal.removeEventListener('abort',stop)}
  }
- $('notice').textContent=files.has(k)||cached.has(k)?'声の準備ができました。':'別の声を追加しました。「試聴・変更」で選べます。'
- }catch{$('notice').textContent='';$('error').textContent='対象の16人のファイルか確認してください。配布元のバージョン変更やダウンロードの中断で読み込めない場合があります。'}
- finally{readingFile=false;syncCast()}
+ }
+ }
+ await Promise.all([get(),get(),get()])
+ signal.throwIfAborted()
+ const file=new Blob(parts,{type:'application/octet-stream'})
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
+ if(hash!==catalog[id][3])throw Error('transfer')
+ signal.throwIfAborted()
+ try{
+ await cache.put(key(id),new Response(file))
+ cached.add(id)
+ }catch{files.clear();files.set(id,file)}
+ return file
 }
 async function renderCast(id,pieces,speed,tone,gap){
  if(!pieces.length)throw Error('empty')
- let file=files.get(id)
- if(!file){
- const result=await (await caches.open(cacheName)).match(key(id))
- if(!result){cached.delete(id);throw Error('missing')}
- file=await result.blob()
- }
- if(!reader)reader=new Worker('voices-worker.js',{type:'module'})
+ const controller=new AbortController()
+ if(!reader)reader=new Worker('cast-v2.js',{type:'module'})
+ const active=reader
  return new Promise((resolve,reject)=>{
- $('cancelCast').hidden=false
- $('cancelCast').onclick=()=>{reader?.terminate();reader=null;reject(Error('cancel'))}
- const fail=()=>{reader?.terminate();reader=null;reject(Error('voice'))}
- reader.onerror=fail
- reader.onmessage=({data})=>{
- if(data.message)say(data.message)
- else if(data.wav)resolve(new Blob([data.wav],{type:'audio/wav'}))
- else fail()
+ let voice=null,common=0,ready=false,file,sent=false
+ function show(){
+ if(!controller.signal.aborted&&!sent)say(voice===null?'共通データ '+common+'%':'声 '+voice+'% ・ 共通 '+common+'%')
  }
- reader.postMessage({id,pieces,speed,tone,gap,file})
+ function run(){
+ if(!file||!ready||sent||controller.signal.aborted)return
+ sent=true;say('声を準備中…')
+ active.postMessage({id,pieces,speed,tone,gap,file})
+ }
+ function fail(reason){
+ if(controller.signal.aborted)return
+ controller.abort();active.terminate();if(reader===active)reader=null;reject(Error(reason))
+ }
+ $('cancelCast').hidden=false
+ $('cancelCast').onclick=()=>fail('cancel')
+ active.onerror=()=>fail('voice')
+ active.onmessage=({data})=>{
+ if(data.ready){ready=true;common=100;show();run()}
+ else if(data.pct!==undefined){common=data.pct;show()}
+ else if(data.message)say(data.message)
+ else if(data.wav)resolve(new Blob([data.wav],{type:'audio/wav'}))
+ else fail('voice')
+ }
+ show()
+ active.postMessage({warm:true})
+ getVoice(id,controller.signal,n=>{voice=n;show()}).then(f=>{file=f;run()}).catch(()=>fail('transfer'))
  })
 }
 syncCast()
