@@ -30,22 +30,24 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 @media(max-width:760px){.hero{height:35vw;background-size:cover}.hero h1{width:48vw}.hero:after{height:10px;background-size:19px 10px}main{margin:10px auto 0}.greeting{font-size:12px;margin-bottom:12px;letter-spacing:0}section:not(.player){padding:17px 16px}.grid{gap:16px}#script{min-height:145px;font-size:16px;margin:8px 0;line-height:32px;background-size:100% 32px;background-image:linear-gradient(transparent 31px,#d7e5df 31px)}.paper details{margin-top:8px;padding-top:9px}.player{padding:17px}.booknote{padding:0 3px 15px}}
 @media(max-width:480px){.hero{height:42vw;background-size:112% 100%}.hero h1{width:51vw}.textbtn{font-size:12px}.hero h1{margin-top:0}}
 [hidden]{display:none!important}#listen16{display:flex;width:100%;justify-content:space-between;gap:8px;background:#e8f4ec;color:#14584f;font-size:14px;padding:12px;border-radius:13px;margin:15px 0}#listen16 span:last-child{font-size:12px;white-space:nowrap}#who{text-align:left}#bank{background:#fffdf5}#help{margin-bottom:14px;background:#fff5df;border-radius:12px;padding:13px;font-size:13px;line-height:1.65}#help p{margin:6px 0 0;font-size:12px}#help a{color:#115e55}#fetchVoice,#add{display:block;width:100%;padding:9px 6px;text-align:center;border-radius:10px;margin:8px 0;background:white;font-weight:bold}#add{background:#1f665c;color:white}#notice{color:#155849}.person.loaded:before{content:"";background:#328571;height:8px;width:8px;border-radius:50%;margin-right:6px;flex:none}#make:disabled{opacity:.65;cursor:default}#bank .row{background:#fffdf5}#bank{max-height:88dvh}#bank .person{word-break:break-word}
+#meter{display:block;width:100%;height:8px;margin:7px 0;accent-color:#246b5e}#meter[hidden]{display:none}#notice{font-size:13px}#help .row{flex-wrap:wrap}#fileHint{font-size:14px}#cancelCast{margin-top:10px}#help .clear{text-decoration:underline}
+.kanaOpt{display:flex;align-items:center;gap:6px;margin:12px 0;font-size:14px;color:#21594d;cursor:pointer}.kanaOpt input{width:17px;height:17px;accent-color:#21594d}#kanaPreview{font-size:14px;line-height:1.7;overflow:auto;overflow-wrap:anywhere;max-height:110px;border-radius:10px;padding:9px 12px;background:#edf6ed;color:#185749}#kanaPreview:before{content:"読み方　";font-size:12px;font-weight:bold}
 </style>
 <div class="hero"><h1><img src="logo.svg" alt="きみの声-AI読み上げスタジオ-"></h1></div>
 <main><p class="greeting">書いたことばを、声にしてみよう。　無料・登録不要</p>
 <div class="grid"><section class="paper"><div class="row"><h2>読む文章</h2><button class="textbtn" id="sample">絵本の例文</button></div>
 <textarea maxlength="600" id="script" placeholder="ここに読み上げたい文章を入力してください。&#10;改行すると、ひと呼吸おいて読みます。" aria-label="原稿"></textarea><div class="row"><small id="count"></small><button id="quick" class="textbtn">端末の声で試す</button><button class="clear" id="clear">クリア</button></div>
-<details><summary>読み方の指定</summary><p class="small">固有名詞などを「表記=よみ」の形で、1行ずつ入力します。</p><textarea id="dict" rows="3" placeholder="例）上通=かみとおり" aria-label="読み方の指定"></textarea></details></section>
+<label class="kanaOpt"><input id="autoKana" type="checkbox" checked>英語をカタカナで読む</label><div id="kanaPreview" hidden></div><details><summary>読み方の指定</summary><p class="small">固有名詞などを「表記=よみ」の形で、1行ずつ入力します。ここで指定した読み方が自動変換より優先されます。</p><textarea id="dict" rows="3" placeholder="例）上通=かみとおり" aria-label="読み方の指定"></textarea></details></section>
 <section class="settings"><div class="row"><h2>声の設定</h2><button id="reset" class="clear">初期値に戻す</button></div>
 <input type="hidden" id="voice" value="ja">
 <button id="listen16" aria-haspopup="dialog"><span id="who"></span><span>試聴・変更 ▾</span></button>
 <dialog id="bank" aria-labelledby="chooseTitle"><div class="row"><h2 id="chooseTitle">声を選ぶ</h2><button id="finish" aria-label="閉じる">×</button></div>
-<p class="small">▶ で試聴、名前を押して選択。緑の丸は準備済みです。</p>
-<button class="textbtn" id="light">日本語ナレーションに戻す</button>
+<p class="small">▶ で試聴、名前を押して選択。緑の丸は保存済みです。</p>
+<p class="small">声を選ぶと先読みを始めます。初回は共通約280MBと声ごとに約250MB。試聴だけなら先読みは始まりません。</p><button class="textbtn" id="light">日本語ナレーションに戻す</button>
 <div class="cols" id="voices"></div></dialog>
-<div id="help" hidden><div class="row"><strong id="fileHint"></strong><button class="clear" id="forget">削除</button></div>
-<p role="status" id="notice"></p>
-<p>選んだ声だけ自動で準備します。初回は声ごとに約250MB、共通データ約280MBの通信が発生します。パソコンのChromeとWi-Fiを推奨します。</p>
+<div id="help" hidden><div class="row"><strong id="fileHint"></strong><button class="clear" id="stopWarm" hidden>先読みを停止</button><button class="clear" id="forget">削除</button></div>
+<progress hidden id="meter" aria-label="声の準備" max="100"></progress><p role="status" id="notice"></p>
+<p>入力が落ち着くと、冒頭の短い一文を端末内で先に合成します。</p>
 <p>なりすまし・虚偽広告などの禁止事項をご確認ください。<a id="hub" target="_blank" rel="noopener">配布元</a>・<a href="credits.txt" target="_blank" rel="noopener">利用条件</a></p></div>
 <div class="modes"><button>自然</button><button>ゆったり</button><button>ショート</button></div>
 <div id="sliders"></div>
@@ -53,21 +55,21 @@ details{border-color:#ecdfc7}#dict{background:#f8f5ea}.booknote{margin:20px 0 0;
 <section class="player"><div class="row"><h2>AI音声</h2><small id="state" aria-live="polite">音声はまだありません</small></div><div class="row">
 <button class="play" id="play" disabled aria-label="再生または一時停止">▶</button><div class="wave"><canvas id="wave" aria-label="再生位置"></canvas></div><span class="clock" id="clock">0:00 / 0:00</span><a class="save" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>WAVを保存</a></div></section>
 <div class="booknote">
-<details><summary>使い方とプライバシー</summary><p>日本語の文章を入力し、声の速さや間を調整して「AIで読み上げる」を押します。AI音声はブラウザ上で作成し、WAV形式で保存できます。初回の準備には数分かかることがあります。最新版のChromeを推奨します。</p><p>AI版では、外部の配信元から音声モデルと辞書を取得します。原稿を当社のサーバーに送信しません。「端末の声で試す」はブラウザやOSの読み上げ機能を使うため、設定によっては音声サービスに文章が送られます。端末の声は保存できません。個人情報や機密情報は入力しないでください。</p></details>
+<details><summary>使い方とプライバシー</summary><p>日本語の文章を入力し、声の速さや間を調整して「AIで読み上げる」を押します。AI音声はブラウザ上で作成し、WAV形式で保存できます。初回の準備には数分かかることがあります。最新版のChromeを推奨します。</p><p>AI版では、外部の配信元から音声モデルと辞書を取得します。原稿を当社のサーバーに送信しません。英語は端末内の辞書でカタカナに変換します。固有名詞や略語は読み方を確認してください。<a href="cmu-license.txt" target="_blank" rel="noopener">発音辞書の出典</a>。「端末の声で試す」はブラウザやOSの読み上げ機能を使うため、設定によっては音声サービスに文章が送られます。端末の声は保存できません。個人情報や機密情報は入力しないでください。</p></details>
 <details><summary>音声を使うときのお願い</summary><p>使用する文章の権利を確認してください。なりすましや誹謗中傷、虚偽広告など、第三者に害を与える使い方はお断りします。読み違いがないか、公開前に聞いてご確認ください。</p><p>標準の日本語ナレーションは <a href="https://github.com/ayutaz/piper-plus" target="_blank" rel="noopener">piper-plus</a> と <a href="https://huggingface.co/ayousanz/piper-plus-css10-ja-6lang" target="_blank" rel="noopener">CSS10 Japanese</a> を使用しています。16人の声は <a href="credits.txt">ACML 1.0・ライセンス一覧</a> をご確認ください。声の主が実際に発言したと誤認させる利用は禁止です。</p></details>
-<details id="castPanel"><summary>16人の声の使い方・Mac版のご案内</summary><p>「試聴・変更」で声を選び、原稿を入力して「AIで読み上げる」を押します。初回は準備に数分かかる場合があります。合成は端末内で行うため、メモリの少ない端末では動作しない場合があります。</p><p>声は可能な場合にこのブラウザに保存します。選択中の声の「削除」で保存データを消せます。プライベートブラウズや空き容量の不足により、次回もう一度データを取得することがあります。</p><p><a download href="kiminokoe-mac.zip">無料のMac版キットを保存</a>（Python 3.11以降・AivisSpeechが必要）</p><p>各モデルは <a href="https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md">ACML 1.0</a> の条件に従ってください。</p></details>
+<details id="castPanel"><summary>16人の声の使い方・Mac版のご案内</summary><p>「試聴・変更」で声を選ぶとデータを先読みします。原稿を入力して「AIで読み上げる」を押します。初回は準備に数分かかる場合があります。合成は端末内で行うため、メモリの少ない端末では動作しない場合があります。</p><p>同じ声と設定なら、直近24文をメモリ内で再利用します。原稿をクリアするか別の声を選ぶと破棄します。声は可能な場合にこのブラウザに保存します。選択中の声の「削除」で保存データを消せます。プライベートブラウズや空き容量の不足により、次回もう一度データを取得することがあります。</p><p><a download href="kiminokoe-mac.zip">無料のMac版キットを保存</a>（Python 3.11以降・AivisSpeechが必要）</p><p>各モデルは <a href="https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md">ACML 1.0</a> の条件に従ってください。</p></details>
 </div><footer class="row"><a href="/">アップメンテナンス公式HP</a><span>きみの声　・　ブラウザ版</span></footer></main>
 <script>
 const $=id=>document.getElementById(id),txt=$('script'),p=new Audio(),c=$('wave'),ctx=c.getContext('2d'),buttons=[...document.querySelectorAll('.modes button')],ids=['speed','tone','pause']
 let bars=[],previous='',current='',busy=false
 ids.forEach((id,i)=>{$('sliders').insertAdjacentHTML('beforeend','<div class="setting"><label class="row" for="'+id+'">'+['話す速さ','抑揚','文の間'][i]+'<output id="v'+id+'"></output></label><input type="range" id="'+id+'" min="'+[.7,.5,.3][i]+'" max="'+[1.4,1.5,2][i]+'" step=".01"></div>')})
-function payload(){return JSON.stringify({text:txt.value,voice:$('voice').value,dictionary:$('dict').value,...Object.fromEntries(ids.map(id=>[id,+$(id).value]))})}
-function update(){ids.forEach(id=>$('v'+id).textContent=(+$(id).value).toFixed(2)+' ×');$('count').textContent=txt.value.length.toLocaleString()+' / 600 文字';if(!busy&&previous)$('state').textContent=previous===payload()?current:'変更前の音声です'}
+function payload(){return JSON.stringify({text:txt.value,voice:$('voice').value,dictionary:$('dict').value,kana:$('autoKana').checked,...Object.fromEntries(ids.map(id=>[id,+$(id).value]))})}
+function update(){updateReading();ensureEnglish();schedulePrime();ids.forEach(id=>$('v'+id).textContent=(+$(id).value).toFixed(2)+' ×');$('count').textContent=txt.value.length.toLocaleString()+' / 600 文字';if(!busy&&previous)$('state').textContent=previous===payload()?current:'変更前の音声です'}
 function preset(i){buttons.forEach((b,j)=>b.classList.toggle('active',i===j));ids.forEach((id,j)=>$(id).value=[[1,1,1],[.93,.95,1.27],[1.08,1.05,.82]][i][j]);update()}
 buttons.forEach((b,i)=>b.onclick=()=>preset(i));$('reset').onclick=()=>{preset(0)}
 document.oninput=e=>{if(ids.includes(e.target.id))buttons.forEach(b=>b.classList.remove('active'));update()}
 $('sample').onclick=()=>{if(!txt.value||confirm('今の原稿を例文に置き換えますか？')){txt.value='森のはずれに、小さな放送局がありました。\n今日は、うさぎさんからのお便りです。';update()}}
-$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';update();txt.focus()}}
+$('clear').onclick=()=>{if(txt.value&&confirm('原稿を消しますか？')){txt.value='';if(active?.loaded){active.last=null;active.worker.postMessage({op:'clear'})}update();txt.focus()}}
 function draw(){let w=c.width=c.clientWidth*2,h=c.height=112,r=p.currentTime/p.duration||0;for(let x=0;x<w;x+=8){let y=bars.length?Math.max(4,100*bars[Math.floor(x/w*bars.length)]):5;ctx.fillStyle=x/w<r?'#dbfa99':'#88aca3';ctx.fillRect(x,(h-y)/2,4,y)}}
 function time(t){return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
 p.ontimeupdate=p.onloadedmetadata=()=>{$('clock').textContent=time(p.currentTime)+' / '+time(p.duration||0);draw()}
@@ -80,15 +82,54 @@ if(p.src)URL.revokeObjectURL(p.src);p.src=$('save').href=URL.createObjectURL(fil
 catch(e){if(e.message==='cancel'){$('state').textContent='中止しました';return}if(e.message==='transfer'){$('state').textContent='通信を確認してください';$('error').textContent='声を準備できませんでした。通信環境を確認して、もう一度「AIで読み上げる」を押してください。';return}console.warn(e.name);$('error').textContent='AI音声を作れませんでした。日本語の短い文章で再度お試しください。通信環境や端末によっては「端末の声で試す」も使えます。';$('state').textContent='作成できませんでした'}
 finally{$('cancelCast').hidden=true;busy=$('make').disabled=false;$('label').textContent='AIで読み上げる';syncCast()}}
 let engine,utter
+const core={"welcome": "ウェルカム", "click": "クリック", "clicks": "クリック", "here": "ヒア", "hello": "ハロー", "hi": "ハイ", "hey": "ヘイ", "world": "ワールド", "everyone": "エブリワン", "everybody": "エブリバディ", "japan": "ジャパン", "japanese": "ジャパニーズ", "english": "イングリッシュ", "good": "グッド", "morning": "モーニング", "afternoon": "アフタヌーン", "evening": "イブニング", "night": "ナイト", "bye": "バイ", "thank": "サンキュー", "thanks": "サンクス", "please": "プリーズ", "sorry": "ソーリー", "let's": "レッツ", "lets": "レッツ", "go": "ゴー", "yes": "イエス", "no": "ノー", "ok": "オーケー", "okay": "オーケー", "nice": "ナイス", "great": "グレート", "amazing": "アメージング", "awesome": "オーサム", "cool": "クール", "enjoy": "エンジョイ", "happy": "ハッピー", "birthday": "バースデー", "christmas": "クリスマス", "new": "ニュー", "year": "イヤー", "a": "ア", "an": "アン", "the": "ザ", "this": "ディス", "that": "ザット", "these": "ジーズ", "it": "イット", "is": "イズ", "are": "アー", "was": "ワズ", "be": "ビー", "to": "トゥ", "for": "フォー", "in": "イン", "of": "オブ", "with": "ウィズ", "into": "イントゥー", "and": "アンド", "or": "オア", "on": "オン", "off": "オフ", "at": "アット", "as": "アズ", "by": "バイ", "from": "フロム", "up": "アップ", "down": "ダウン", "out": "アウト", "about": "アバウト", "how": "ハウ", "what": "ホワット", "when": "ウェン", "where": "ウェア", "why": "ホワイ", "who": "フー", "can": "キャン", "do": "ドゥ", "not": "ノット", "now": "ナウ", "today": "トゥデイ", "i": "アイ", "my": "マイ", "you": "ユー", "your": "ユア", "we": "ウィー", "our": "アワー", "me": "ミー", "us": "アス", "he": "ヒー", "she": "シー", "all": "オール", "more": "モア", "one": "ワン", "two": "ツー", "three": "スリー", "four": "フォー", "five": "ファイブ", "six": "シックス", "seven": "セブン", "eight": "エイト", "nine": "ナイン", "ten": "テン", "zero": "ゼロ", "number": "ナンバー", "first": "ファースト", "second": "セカンド", "third": "サード", "channel": "チャンネル", "subscribe": "サブスクライブ", "subscription": "サブスクリプション", "follow": "フォロー", "followers": "フォロワー", "share": "シェア", "like": "ライク", "comment": "コメント", "comments": "コメント", "link": "リンク", "check": "チェック", "start": "スタート", "stop": "ストップ", "play": "プレイ", "push": "プッシュ", "tap": "タップ", "swipe": "スワイプ", "scroll": "スクロール", "button": "ボタン", "next": "ネクスト", "back": "バック", "home": "ホーム", "page": "ページ", "homepage": "ホームページ", "website": "ウェブサイト", "web": "ウェブ", "site": "サイト", "info": "インフォ", "information": "インフォメーション", "open": "オープン", "close": "クローズ", "read": "リード", "watch": "ウォッチ", "watching": "ウォッチング", "see": "シー", "look": "ルック", "show": "ショー", "get": "ゲット", "set": "セット", "make": "メイク", "add": "アド", "save": "セーブ", "delete": "デリート", "edit": "エディット", "copy": "コピー", "paste": "ペースト", "cut": "カット", "select": "セレクト", "send": "センド", "search": "サーチ", "download": "ダウンロード", "upload": "アップロード", "log": "ログ", "login": "ログイン", "sign": "サイン", "account": "アカウント", "mail": "メール", "email": "イーメール", "password": "パスワード", "code": "コード", "data": "データ", "file": "ファイル", "folder": "フォルダ", "menu": "メニュー", "help": "ヘルプ", "video": "ビデオ", "videos": "ビデオ", "short": "ショート", "shorts": "ショート", "reel": "リール", "reels": "リール", "movie": "ムービー", "music": "ミュージック", "sound": "サウンド", "voice": "ボイス", "audio": "オーディオ", "studio": "スタジオ", "live": "ライブ", "streaming": "ストリーミング", "photo": "フォト", "image": "イメージ", "picture": "ピクチャー", "camera": "カメラ", "light": "ライト", "game": "ゲーム", "gaming": "ゲーミング", "creator": "クリエイター", "story": "ストーリー", "stories": "ストーリーズ", "text": "テキスト", "font": "フォント", "title": "タイトル", "thumbnail": "サムネイル", "design": "デザイン", "style": "スタイル", "color": "カラー", "logo": "ロゴ", "animation": "アニメーション", "free": "フリー", "sale": "セール", "shop": "ショップ", "shopping": "ショッピング", "store": "ストア", "online": "オンライン", "price": "プライス", "buy": "バイ", "order": "オーダー", "book": "ブック", "best": "ベスト", "special": "スペシャル", "service": "サービス", "business": "ビジネス", "brand": "ブランド", "plan": "プラン", "premium": "プレミアム", "pro": "プロ", "plus": "プラス", "product": "プロダクト", "project": "プロジェクト", "official": "オフィシャル", "contact": "コンタクト", "support": "サポート", "team": "チーム", "work": "ワーク", "smart": "スマート", "marketing": "マーケティング", "campaign": "キャンペーン", "event": "イベント", "news": "ニュース", "time": "タイム", "only": "オンリー", "point": "ポイント", "top": "トップ", "list": "リスト", "ranking": "ランキング", "gift": "ギフト", "love": "ラブ", "life": "ライフ", "day": "デイ", "days": "デイズ", "easy": "イージー", "fun": "ファン", "beauty": "ビューティー", "fashion": "ファッション", "food": "フード", "cafe": "カフェ", "coffee": "コーヒー", "restaurant": "レストラン", "hotel": "ホテル", "travel": "トラベル", "sports": "スポーツ", "car": "カー", "dog": "ドッグ", "cat": "キャット", "blue": "ブルー", "green": "グリーン", "black": "ブラック", "white": "ホワイト", "red": "レッド", "pink": "ピンク", "gold": "ゴールド", "google": "グーグル", "youtube": "ユーチューブ", "youtuber": "ユーチューバー", "vtuber": "ブイチューバー", "tiktok": "ティックトック", "instagram": "インスタグラム", "facebook": "フェイスブック", "line": "ライン", "twitter": "ツイッター", "threads": "スレッズ", "x": "エックス", "discord": "ディスコード", "twitch": "ツイッチ", "netflix": "ネットフリックス", "spotify": "スポティファイ", "zoom": "ズーム", "amazon": "アマゾン", "apple": "アップル", "iphone": "アイフォーン", "ipad": "アイパッド", "mac": "マック", "macbook": "マックブック", "android": "アンドロイド", "windows": "ウィンドウズ", "microsoft": "マイクロソフト", "excel": "エクセル", "word": "ワード", "powerpoint": "パワーポイント", "chrome": "クローム", "safari": "サファリ", "ai": "エーアイ", "chatgpt": "チャットジーピーティー", "gpt": "ジーピーティー", "openai": "オープンエーアイ", "gemini": "ジェミニ", "claude": "クロード", "codex": "コーデックス", "sora": "ソラ", "canva": "キャンバ", "capcut": "キャップカット", "adobe": "アドビ", "photoshop": "フォトショップ", "illustrator": "イラストレーター", "premiere": "プレミア", "after": "アフター", "effects": "エフェクツ", "notion": "ノーション", "github": "ギットハブ", "app": "アプリ", "apps": "アプリ", "application": "アプリケーション", "system": "システム", "update": "アップデート", "internet": "インターネット", "software": "ソフトウェア", "digital": "デジタル", "hp": "ホームページ", "lp": "エルピー", "url": "ユーアールエル", "sns": "エスエヌエス", "qr": "キューアール", "pr": "ピーアール", "faq": "エフエーキュー", "pc": "ピーシー", "id": "アイディー", "tv": "テレビ", "api": "エーピーアイ", "usb": "ユーエスビー", "wifi": "ワイファイ", "pdf": "ピーディーエフ", "html": "エイチティーエムエル", "css": "シーエスエス", "seo": "エスイーオー", "ui": "ユーアイ", "ux": "ユーエックス", "dm": "ディーエム", "bgm": "ビージーエム", "dj": "ディージェー", "wav": "ウェーブ", "mp3": "エムピースリー", "mp4": "エムピーフォー", "aivis": "アイビス", "aivisspeech": "アイビススピーチ"}
+const lex=new Map()
+const spelling='エー ビー シー ディー イー エフ ジー エイチ アイ ジェー ケー エル エム エヌ オー ピー キュー アール エス ティー ユー ブイ ダブリュー エックス ワイ ゼット'.split(' ')
+const spell=s=>[...s.toUpperCase()].map(x=>spelling[x.charCodeAt(0)-65]).join('')
+let extended
+function ensureEnglish(){
+ if(!$('autoKana').checked||!/[a-zＡ-Ｚａ-ｚ]/i.test(txt.value))return
+ if(!extended)extended=(async()=>{
+  const file=await fetch('kana.bin')
+  if(!file.ok)throw Error('dictionary')
+  const data=await new Response(file.body.pipeThrough(new DecompressionStream('gzip'))).text()
+  for(const row of data.split('\n---\n')[1].split('\n')){
+   const i=row.indexOf(' ');lex.set(row.slice(0,i),row.slice(i+1))
+  }
+ })().then(()=>{updateReading();schedulePrime()}).catch(()=>{extended=null})
+ return extended
+}
+function autoRead(s){
+ s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,x=>String.fromCharCode(x.charCodeAt(0)-65248)).replace(/’/g,"'")
+ s=s.replace(/\bthank\s+you\b/gi,'サンキュー').replace(/\bwi-fi\b/gi,'ワイファイ').replace(/\be-mail\b/gi,'イーメール')
+ return s.replace(/[a-z]+(?:'[a-z]+)?(?:[34](?!\d))?/gi,w=>{
+  const k=w.toLowerCase()
+  if(k==='mp4'||k==='mp3')return core[k]
+  if(/\d/.test(k))return w
+  if(['IT','US','UK','EU','CM','PR','EC','DIY','AI','PC','ID','TV','OK','CD','DVD','VR','AR','HD','PDF','SNS','API','USB','BGM','DM','DJ','UI','UX','LP','QR','SEO','URL','HTML','CSS','CPU','GPU','GPT','JP','MV','VTR'].includes(w))return core[k]&&k!=='it'&&k!=='us'?core[k]:spell(w)
+  if(Object.hasOwn(core,k))return core[k]
+  if(k.length===1||(/^[A-Z]{2,4}$/.test(w)&&!lex.has(k)))return spell(w)
+  if(lex.has(k))return lex.get(k)
+  const sub=w.split(/(?<=[a-z])(?=[A-Z])/)
+  if(sub.length>1&&sub.every(x=>Object.hasOwn(core,x.toLowerCase())||lex.has(x.toLowerCase())))return sub.map(x=>core[x.toLowerCase()]||lex.get(x.toLowerCase())).join('')
+  return w
+ })
+}
 function reading(){
  let t=txt.value.trim()
+ const manual=[]
  for(const line of $('dict').value.split('\n')){
   const i=line.indexOf('='),from=line.slice(0,i).trim(),to=line.slice(i+1).trim()
-  if(i>0&&from&&to)t=t.replaceAll(from,to)
+  if(i>0&&from&&to){t=t.replaceAll(from,()=>String.fromCodePoint(0xf0000+manual.length));manual.push(to)}
  }
- for(const [key,val] of Object.entries({HP:'ホームページ',SNS:'エスエヌエス',AI:'エーアイ',LINE:'ライン',YouTube:'ユーチューブ',TikTok:'ティックトック',Instagram:'インスタグラム'}))
-   t=t.replace(new RegExp('(?<![a-z])'+key+'(?![a-z])','gi'),val)
+ if($('autoKana').checked)t=autoRead(t)
+ t=t.replace(/[\u{f0000}-\u{ffffd}]/gu,c=>manual[c.codePointAt(0)-0xf0000]??c)
  return t.replace(/\n+/g,'。').replace(/([。！？])。/g,'$1')
+}
+function updateReading(){
+ const has=/[a-zＡ-Ｚａ-ｚ]/i.test(txt.value)
+ $('kanaPreview').hidden=!has
+ if(has)$('kanaPreview').textContent=reading().slice(0,600)
 }
 function stopQuick(){
  if(utter){utter.onend=utter.onerror=null;utter=null;speechSynthesis.cancel()}
@@ -109,7 +150,21 @@ $('quick').onclick=()=>{
 }
 p.addEventListener('play',stopQuick)
 function say(v){$('state').textContent=v;$('label').textContent=v}
+function splitText(t){
+ const pieces=[]
+ // Keep individual utterances short without interpreting user input as markup.
+ for(let chunk of t.replace(/[<>]/g,' ').split(/(?<=[。！？!?])/u)){
+  while(chunk.length>85){
+   let split=chunk.lastIndexOf('、',80)+1
+   if(split<25)split=76
+   pieces.push(chunk.slice(0,split));chunk=chunk.slice(split)
+  }
+  if(chunk.trim())pieces.push(chunk)
+ }
+ return pieces
+}
 async function makeFile(){
+ if(extended&&!lex.size&&/[a-zＡ-Ｚａ-ｚ]/i.test(reading())){const before=payload();await Promise.race([extended,new Promise(r=>setTimeout(r,400))]);if(before!==payload())throw Error('cancel')}
  resetSamples();const t=reading(),speed=+$('speed').value,tone=+$('tone').value,gap=+$('pause').value
  if(!/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(t))throw Error('日本語の文章を入力してください。')
  stopQuick()
@@ -124,16 +179,7 @@ async function makeFile(){
   }})
  }
  say('声を作成中…')
- const pieces=[]
- // Keep individual utterances short without interpreting user input as markup.
- for(let chunk of t.replace(/[<>]/g,' ').split(/(?<=[。！？!?])/u)){
-  while(chunk.length>85){
-   let split=chunk.lastIndexOf('、',80)+1
-   if(split<25)split=76
-   pieces.push(chunk.slice(0,split));chunk=chunk.slice(split)
-  }
-  if(chunk.trim())pieces.push(chunk)
- }
+ const pieces=splitText(t)
  if(id!=='ja')return renderCast(id,pieces.filter(t=>/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(t)),speed,tone,gap)
  let hz=0,audios=[]
  for(let i=0;i<pieces.length;i++){
@@ -178,7 +224,7 @@ function syncCast(){
  $('help').hidden=normal
  $('defaultHelp').hidden=!normal
  $('forget').hidden=!ready
- $('fileHint').textContent=ready?(cached.has(k)?'このブラウザに保存済み':'このページで準備済み'):'読み上げ時に自動で準備'
+ $('fileHint').textContent=ready?(cached.has(k)?'このブラウザに保存済み':'このページで準備済み'):'読み上げ時に準備'
  if(!normal){
   $('hub').href='https://hub.aivis-project.com/aivm-models/'+catalog[k][1]
  }
@@ -191,6 +237,7 @@ function syncCast(){
  $('reset').disabled=busy||readingFile
  $('forget').disabled=busy||readingFile
  if(!busy)$('label').textContent='AIで読み上げる'
+ describe()
  update()
 }
 function selectCast(k){
@@ -198,7 +245,11 @@ function selectCast(k){
  $('voice').value=k;$('error').textContent='';$('notice').textContent=''
  if($('bank').open)$('bank').close()
  resetSamples();stopQuick();p.pause()
- if(reader&&k==='ja'){reader.terminate();reader=null}
+ if(k!==active?.id)stopJob()
+ if(k!=='ja'&&!active){
+  $('notice').textContent='先読みを開始します…'
+  chooseTimer=setTimeout(()=>begin(k),300)
+ }
  syncCast()
 }
 $('listen16').onclick=()=>{$('bank').showModal();$('bank').scrollTop=0}
@@ -209,7 +260,7 @@ $('reset').onclick=()=>{selectCast('ja');preset(0)}
 $('forget').onclick=async()=>{
  const k=$('voice').value
  if(!confirm(people[k]+' の声をこのブラウザから削除しますか？'))return
- if(reader){reader.terminate();reader=null}
+ stopJob()
  try{if(cached.has(k))await (await caches.open(cacheName)).delete(key(k))}
  catch{$('error').textContent='ブラウザのサイトデータから削除してください。';return}
  files.delete(k);cached.delete(k);$('notice').textContent='';syncCast()
@@ -222,7 +273,7 @@ async function getVoice(id,signal,progress){
  try{
  cache=await caches.open(cacheName)
  const hit=await cache.match(key(id))
- if(hit){cached.add(id);return await hit.blob()}
+ if(hit){const f=await hit.blob();signal.throwIfAborted();cached.add(id);return f}
  }catch{}
  cached.delete(id)
  const count=Math.ceil(sizes[id]/8000000),parts=Array(count)
@@ -252,7 +303,7 @@ async function getVoice(id,signal,progress){
  }
  }
  }
- await Promise.all([get(),get(),get()])
+ await Promise.all([get(),get(),get(),get()])
  signal.throwIfAborted()
  const file=new Blob(parts,{type:'application/octet-stream'})
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
@@ -260,42 +311,99 @@ async function getVoice(id,signal,progress){
  signal.throwIfAborted()
  try{
  await cache.put(key(id),new Response(file))
+ if(signal.aborted)return file
  cached.add(id)
- }catch{files.clear();files.set(id,file)}
+ }catch{if(!signal.aborted){files.clear();files.set(id,file)}}
  return file
 }
+let active,primeTimer,chooseTimer
+function stopJob(){
+ clearTimeout(chooseTimer);clearTimeout(primeTimer)
+ const j=active;active=null
+ if(j){j.controller.abort();j.worker.terminate();j.reject?.(Error('cancel'))}
+ $('stopWarm').hidden=$('meter').hidden=true
+ $('notice').textContent=''
+}
+function describe(){
+ const j=active;if(!j)return
+ const hint=j.loaded?(j.priming?'冒頭を準備中…':'声の準備完了'):j.loading?'声を起動中…':'声 '+j.voice+'% ・ 共通 '+j.common+'%'
+ $('fileHint').textContent=hint
+ $('meter').hidden=j.loaded
+ $('meter').value=Math.floor((j.voice+j.common)/2)
+ $('stopWarm').hidden=busy||j.loaded
+ $('forget').hidden=busy||!j.loaded||(!cached.has(j.id)&&!files.has(j.id))
+ $('notice').textContent=j.loaded?(cached.has(j.id)?'ブラウザに保存済み':'このページで準備済み'):busy?'準備が終わり次第、読み上げます。':'原稿の入力や読み上げの予約ができます。'
+ if(busy&&!j.sent)say(hint)
+}
+function begin(id){
+ clearTimeout(chooseTimer)
+ if(active?.id===id)return active
+ stopJob()
+ const j=active={id,worker:new Worker('voice-start.js',{type:'module'}),controller:new AbortController(),common:0,voice:0}
+ function drive(){
+  if(active!==j)return
+  if(j.commonReady&&j.file&&!j.loading&&!j.loaded){
+   j.loading=true
+   j.worker.postMessage({op:'load',id,file:j.file})
+   j.file=null
+  }
+  describe()
+  if(j.loaded&&j.request&&!j.sent){j.sent=true;say('声を作成中…');j.worker.postMessage(j.request)}
+ }
+ j.drive=drive
+ function fail(reason){
+  if(active!==j)return
+  j.reject?.(Error(reason));stopJob();syncCast()
+  if(!busy)$('notice').textContent='先読みできませんでした。読み上げ時に再試行します。'
+ }
+ j.worker.onerror=()=>fail('voice')
+ j.worker.onmessage=({data})=>{
+  if(active!==j)return
+  if(data.failed)return fail('voice')
+  if(data.pct!==undefined)j.common=data.pct
+  if(data.common){j.commonReady=true;j.common=100}
+  if(data.loaded){j.loading=false;j.loaded=true;schedulePrime()}
+  if('primed' in data){j.priming=false;schedulePrime()}
+  if(data.message){say(data.message);return}
+  if(data.wav){
+   j.resolve(new Blob([data.wav],{type:'audio/wav'}))
+   j.sent=false;j.request=j.resolve=j.reject=null
+   return
+  }
+  drive()
+ }
+ j.worker.postMessage({op:'warm'})
+ getVoice(id,j.controller.signal,n=>{if(active===j){j.voice=n;describe()}}).then(file=>{
+  if(active!==j)return
+  j.voice=100;j.file=file;syncCast();drive()
+ }).catch(()=>fail('transfer'))
+ describe()
+ return j
+}
+function schedulePrime(){
+ clearTimeout(primeTimer)
+ const j=active
+ if(busy||!j?.loaded||j.priming||document.hidden)return
+ primeTimer=setTimeout(()=>{
+  if(active!==j||busy||!txt.value.trim()||document.hidden)return
+  const t=reading();if(t.length>1000)return
+  const first=splitText(t).find(x=>/[ぁ-んァ-ヶ一-龯a-z0-9０-９]/i.test(x))
+  if(!first||first.length>60)return
+  const req={op:'prime',id:j.id,pieces:[first],speed:+$('speed').value,tone:+$('tone').value,gap:+$('pause').value}
+  const sig=JSON.stringify(req)
+  if(j.last===sig)return
+  j.last=sig;j.priming=true;describe();j.worker.postMessage(req)
+ },900)
+}
+$('stopWarm').onclick=()=>{stopJob();syncCast();$('notice').textContent='先読みを停止しました。読み上げ時に再開します。'}
 async function renderCast(id,pieces,speed,tone,gap){
  if(!pieces.length)throw Error('empty')
- const controller=new AbortController()
- if(!reader)reader=new Worker('cast-v2.js',{type:'module'})
- const active=reader
+ const j=begin(id)
  return new Promise((resolve,reject)=>{
- let voice=null,common=0,ready=false,file,sent=false
- function show(){
- if(!controller.signal.aborted&&!sent)say(voice===null?'共通データ '+common+'%':'声 '+voice+'% ・ 共通 '+common+'%')
- }
- function run(){
- if(!file||!ready||sent||controller.signal.aborted)return
- sent=true;say('声を準備中…')
- active.postMessage({id,pieces,speed,tone,gap,file})
- }
- function fail(reason){
- if(controller.signal.aborted)return
- controller.abort();active.terminate();if(reader===active)reader=null;reject(Error(reason))
- }
- $('cancelCast').hidden=false
- $('cancelCast').onclick=()=>fail('cancel')
- active.onerror=()=>fail('voice')
- active.onmessage=({data})=>{
- if(data.ready){ready=true;common=100;show();run()}
- else if(data.pct!==undefined){common=data.pct;show()}
- else if(data.message)say(data.message)
- else if(data.wav)resolve(new Blob([data.wav],{type:'audio/wav'}))
- else fail('voice')
- }
- show()
- active.postMessage({warm:true})
- getVoice(id,controller.signal,n=>{voice=n;show()}).then(f=>{file=f;run()}).catch(()=>fail('transfer'))
+  $('cancelCast').hidden=false
+  $('cancelCast').onclick=stopJob
+  j.resolve=resolve;j.reject=reject;j.request={op:'render',id,pieces,speed,tone,gap}
+  j.drive()
  })
 }
 syncCast()
