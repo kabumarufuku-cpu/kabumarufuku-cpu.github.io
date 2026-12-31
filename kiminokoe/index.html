@@ -144,6 +144,8 @@ function reading(){
   const i=line.indexOf('='),from=line.slice(0,i).trim(),to=line.slice(i+1).trim()
   if(i>0&&from&&to){t=t.replaceAll(from,()=>String.fromCodePoint(0xf0000+manual.length));manual.push(to)}
  }
+ // This phrase should be read as かく; explicit user dictionary entries take priority.
+ t=t.replaceAll('輪郭を描くのではなく','輪郭をかくのではなく')
  if($('autoKana').checked)t=autoRead(t)
  t=t.replace(/[\u{f0000}-\u{ffffd}]/gu,c=>manual[c.codePointAt(0)-0xf0000]??c)
  return t.replace(/\n+/g,'。').replace(/([。！？])。/g,'$1')
